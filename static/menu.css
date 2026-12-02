@@ -1,0 +1,322 @@
+:root { /* Guarda valores reutilizables para los estilos */
+  /* Colores que comparte la navegación */
+  --color-vino: #741f3a; /* Guarda un color reutilizable */
+  --color-vino-oscuro: #3d1725; /* Guarda un color reutilizable */
+  --color-dorado: #e4b83f; /* Guarda un color reutilizable */
+  --color-dorado-claro: #ffdf79; /* Guarda un color reutilizable */
+  --color-carbon: #141a19; /* Guarda un color reutilizable */
+  --color-superficie: #1d2925; /* Guarda un color reutilizable */
+  --color-crema: #f7f5ec; /* Guarda un color reutilizable */
+  --color-texto-suave: #cbd2cc; /* Guarda un color reutilizable */
+} /* Cierra el bloque CSS */
+
+/* Barra superior con marca y enlaces */
+.barra-superior { /* Estilos para .barra-superior */
+  position: sticky; /* Define como se ubica el elemento en la pagina */
+  z-index: 20; /* Define que elemento queda delante */
+  top: 0; /* Define la distancia desde la parte superior */
+  display: flex; /* Define como se acomodan los elementos */
+  min-height: 82px; /* Define la altura minima del elemento */
+  align-items: center; /* Alinea los elementos en el eje transversal */
+  justify-content: space-between; /* Alinea los elementos en el eje principal */
+  gap: 24px; /* Define el espacio entre elementos */
+  padding: 9px clamp(20px, 6vw, 88px); /* Define el espacio interior del elemento */
+  border-bottom: 1px solid rgba(255, 223, 121, 0.18); /* Define el borde inferior */
+  background: rgba(20, 26, 25, 0.92); /* Define el fondo del elemento */
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.12); /* Agrega una sombra alrededor del elemento */
+  backdrop-filter: blur(16px); /* Aplica un efecto al fondo detras del elemento */
+} /* Cierra el bloque CSS */
+
+.grupo-marca { /* Estilos para .grupo-marca */
+  display: flex; /* Define como se acomodan los elementos */
+  min-width: 0; /* Define el ancho minimo del elemento */
+  align-items: center; /* Alinea los elementos en el eje transversal */
+  gap: 14px; /* Define el espacio entre elementos */
+} /* Cierra el bloque CSS */
+
+.marca { /* Estilos para .marca */
+  display: flex; /* Define como se acomodan los elementos */
+  align-items: center; /* Alinea los elementos en el eje transversal */
+  gap: 11px; /* Define el espacio entre elementos */
+  color: var(--color-dorado-claro); /* Define el color del texto */
+  font-size: 14px; /* Define el tamano de la letra */
+  font-weight: 800; /* Define el grosor de la letra */
+  letter-spacing: 1px; /* Define el espacio entre letras */
+  text-decoration: none; /* Agrega o quita la linea decorativa del texto */
+  text-transform: uppercase; /* Cambia mayusculas y minusculas del texto */
+} /* Cierra el bloque CSS */
+
+.marca img { /* Estilos para .marca img */
+  width: 58px; /* Define el ancho del elemento */
+  height: 58px; /* Define la altura del elemento */
+  padding: 3px; /* Define el espacio interior del elemento */
+  border: 1px solid rgba(228, 184, 63, 0.3); /* Define el borde, su grosor y su color */
+  border-radius: 12px; /* Redondea las esquinas */
+  background: #fff; /* Define el fondo del elemento */
+  object-fit: contain; /* Ajusta la imagen dentro de su espacio */
+} /* Cierra el bloque CSS */
+
+.boton-menu { /* Estilos para .boton-menu */
+  display: flex; /* Define como se acomodan los elementos */
+  width: 44px; /* Define el ancho del elemento */
+  height: 44px; /* Define la altura del elemento */
+  flex: 0 0 44px; /* Controla el espacio que ocupa el elemento flexible */
+  flex-direction: column; /* Define la direccion de los elementos flexibles */
+  align-items: center; /* Alinea los elementos en el eje transversal */
+  justify-content: center; /* Alinea los elementos en el eje principal */
+  gap: 5px; /* Define el espacio entre elementos */
+  padding: 8px; /* Define el espacio interior del elemento */
+  border: 1px solid rgba(255, 223, 121, 0.4); /* Define el borde, su grosor y su color */
+  border-radius: 12px; /* Redondea las esquinas */
+  background: rgba(255, 223, 121, 0.04); /* Define el fondo del elemento */
+  cursor: pointer; /* Cambia el cursor al pasar por el elemento */
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease; /* Suaviza los cambios de estilo */
+} /* Cierra el bloque CSS */
+
+.boton-menu:hover, /* Continua el selector o el valor CSS */
+.boton-menu:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
+  transform: translateY(-1px); /* Mueve o cambia la forma del elemento */
+  border-color: var(--color-dorado); /* Define el color del borde */
+  background: rgba(255, 223, 121, 0.12); /* Define el fondo del elemento */
+} /* Cierra el bloque CSS */
+
+.boton-menu span { /* Estilos para .boton-menu span */
+  display: block; /* Define como se acomodan los elementos */
+  width: 20px; /* Define el ancho del elemento */
+  height: 2px; /* Define la altura del elemento */
+  border-radius: 2px; /* Redondea las esquinas */
+  background: var(--color-dorado-claro); /* Define el fondo del elemento */
+} /* Cierra el bloque CSS */
+
+/* Fondo oscuro que cubre la página al abrir el menú */
+.fondo-menu { /* Estilos para .fondo-menu */
+  position: fixed; /* Define como se ubica el elemento en la pagina */
+  z-index: 29; /* Define que elemento queda delante */
+  inset: 0; /* Define la distancia a los bordes del contenedor */
+  border: 0; /* Define el borde, su grosor y su color */
+  background: rgba(5, 9, 8, 0.68); /* Define el fondo del elemento */
+  backdrop-filter: blur(4px); /* Aplica un efecto al fondo detras del elemento */
+  cursor: pointer; /* Cambia el cursor al pasar por el elemento */
+} /* Cierra el bloque CSS */
+
+/* Panel lateral con las opciones del sitio */
+.barra-lateral { /* Estilos para .barra-lateral */
+  position: fixed; /* Define como se ubica el elemento en la pagina */
+  z-index: 30; /* Define que elemento queda delante */
+  inset: 0 auto 0 0; /* Define la distancia a los bordes del contenedor */
+  display: flex; /* Define como se acomodan los elementos */
+  width: min(360px, 88vw); /* Define el ancho del elemento */
+  flex-direction: column; /* Define la direccion de los elementos flexibles */
+  padding: 28px 24px; /* Define el espacio interior del elemento */
+  border-right: 1px solid rgba(255, 223, 121, 0.2); /* Define el borde derecho */
+  background: /* Define el fondo del elemento */
+    radial-gradient(ellipse at 0 0, rgba(116, 31, 58, 0.2), transparent 48%), /* Continua el selector o el valor CSS */
+    var(--color-carbon); /* Continua la regla CSS */
+  box-shadow: 18px 0 50px rgba(0, 0, 0, 0.35); /* Agrega una sombra alrededor del elemento */
+  transform: translateX(-105%); /* Mueve o cambia la forma del elemento */
+  transition: transform 0.28s cubic-bezier(0.2, 0.75, 0.25, 1); /* Suaviza los cambios de estilo */
+} /* Cierra el bloque CSS */
+
+.barra-lateral.abierta { /* Estilos para .barra-lateral.abierta */
+  transform: translateX(0); /* Mueve o cambia la forma del elemento */
+} /* Cierra el bloque CSS */
+
+.encabezado-menu { /* Estilos para .encabezado-menu */
+  display: flex; /* Define como se acomodan los elementos */
+  align-items: center; /* Alinea los elementos en el eje transversal */
+  justify-content: space-between; /* Alinea los elementos en el eje principal */
+  gap: 15px; /* Define el espacio entre elementos */
+  padding-bottom: 20px; /* Define el espacio interior de abajo */
+  border-bottom: 1px solid rgba(255, 223, 121, 0.18); /* Define el borde inferior */
+} /* Cierra el bloque CSS */
+
+.encabezado-menu h2 { /* Estilos para .encabezado-menu h2 */
+  margin: 0; /* Define el espacio exterior del elemento */
+  color: var(--color-dorado-claro); /* Define el color del texto */
+  font-size: 20px; /* Define el tamano de la letra */
+} /* Cierra el bloque CSS */
+
+.cerrar-menu { /* Estilos para .cerrar-menu */
+  width: 40px; /* Define el ancho del elemento */
+  height: 40px; /* Define la altura del elemento */
+  border: 1px solid rgba(255, 223, 121, 0.35); /* Define el borde, su grosor y su color */
+  border-radius: 10px; /* Redondea las esquinas */
+  background: transparent; /* Define el fondo del elemento */
+  color: var(--color-crema); /* Define el color del texto */
+  font-size: 24px; /* Define el tamano de la letra */
+  line-height: 1; /* Define la separacion entre renglones */
+  cursor: pointer; /* Cambia el cursor al pasar por el elemento */
+  transition: background 0.18s ease; /* Suaviza los cambios de estilo */
+} /* Cierra el bloque CSS */
+
+.cerrar-menu:hover, /* Continua el selector o el valor CSS */
+.cerrar-menu:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
+  background: rgba(255, 223, 121, 0.12); /* Define el fondo del elemento */
+} /* Cierra el bloque CSS */
+
+.opciones-menu { /* Estilos para .opciones-menu */
+  display: grid; /* Define como se acomodan los elementos */
+  gap: 5px; /* Define el espacio entre elementos */
+  margin: 20px 0; /* Define el espacio exterior del elemento */
+  padding: 0; /* Define el espacio interior del elemento */
+  overflow-y: auto; /* Controla el contenido que sobresale arriba o abajo */
+  list-style: none; /* Define el estilo de las viñetas */
+} /* Cierra el bloque CSS */
+
+.opciones-menu li { /* Estilos para .opciones-menu li */
+  display: flex; /* Define como se acomodan los elementos */
+  align-items: center; /* Alinea los elementos en el eje transversal */
+  padding: 3px 4px; /* Define el espacio interior del elemento */
+  border-radius: 10px; /* Redondea las esquinas */
+  color: var(--color-crema); /* Define el color del texto */
+  font-size: 15px; /* Define el tamano de la letra */
+} /* Cierra el bloque CSS */
+
+.opciones-menu a { /* Estilos para .opciones-menu a */
+  display: block; /* Define como se acomodan los elementos */
+  flex: 1; /* Controla el espacio que ocupa el elemento flexible */
+  padding: 12px 10px; /* Define el espacio interior del elemento */
+  border-radius: 8px; /* Redondea las esquinas */
+  color: inherit; /* Define el color del texto */
+  text-decoration: none; /* Agrega o quita la linea decorativa del texto */
+  transition: color 0.18s ease, background 0.18s ease; /* Suaviza los cambios de estilo */
+} /* Cierra el bloque CSS */
+
+.opciones-menu a:hover, /* Continua el selector o el valor CSS */
+.opciones-menu a:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
+  background: rgba(255, 223, 121, 0.08); /* Define el fondo del elemento */
+  color: var(--color-dorado-claro); /* Define el color del texto */
+} /* Cierra el bloque CSS */
+
+.opciones-menu a[aria-current="page"] { /* Estilos para .opciones-menu a[aria-current="page"] */
+  background: rgba(228, 184, 63, 0.12); /* Define el fondo del elemento */
+  color: var(--color-dorado-claro); /* Define el color del texto */
+} /* Cierra el bloque CSS */
+
+.opciones-menu a:focus-visible, /* Continua el selector o el valor CSS */
+.cerrar-menu:focus-visible, /* Continua el selector o el valor CSS */
+.perfil-menu:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
+  outline: 2px solid var(--color-dorado-claro); /* Dibuja el contorno de enfoque */
+  outline-offset: 3px; /* Separa el contorno del borde */
+} /* Cierra el bloque CSS */
+
+.opciones-menu li::before { /* Agrega un detalle decorativo al elemento */
+  display: inline-block; /* Define como se acomodan los elementos */
+  width: 7px; /* Define el ancho del elemento */
+  height: 7px; /* Define la altura del elemento */
+  flex: 0 0 7px; /* Controla el espacio que ocupa el elemento flexible */
+  margin: 0 8px 0 9px; /* Define el espacio exterior del elemento */
+  border-radius: 50%; /* Redondea las esquinas */
+  background: var(--color-dorado); /* Define el fondo del elemento */
+  content: ""; /* Agrega contenido decorativo */
+} /* Cierra el bloque CSS */
+
+.perfil-menu { /* Estilos para .perfil-menu */
+  display: flex; /* Define como se acomodan los elementos */
+  align-items: center; /* Alinea los elementos en el eje transversal */
+  gap: 12px; /* Define el espacio entre elementos */
+  margin-top: auto; /* Define el espacio encima del elemento */
+  padding: 18px 13px 0; /* Define el espacio interior del elemento */
+  border-top: 1px solid rgba(255, 223, 121, 0.18); /* Define el borde superior */
+  color: var(--color-crema); /* Define el color del texto */
+  font-size: 15px; /* Define el tamano de la letra */
+  text-decoration: none; /* Agrega o quita la linea decorativa del texto */
+} /* Cierra el bloque CSS */
+
+.perfil-menu:hover { /* Aplica el estilo al pasar el cursor */
+  color: var(--color-dorado-claro); /* Define el color del texto */
+} /* Cierra el bloque CSS */
+
+.perfil-menu::before { /* Agrega un detalle decorativo al elemento */
+  width: 8px; /* Define el ancho del elemento */
+  height: 8px; /* Define la altura del elemento */
+  flex: 0 0 8px; /* Controla el espacio que ocupa el elemento flexible */
+  border-radius: 50%; /* Redondea las esquinas */
+  background: var(--color-dorado); /* Define el fondo del elemento */
+  content: ""; /* Agrega contenido decorativo */
+} /* Cierra el bloque CSS */
+
+/* Enlaces que aparecen junto a la marca */
+.navegacion { /* Estilos para .navegacion */
+  display: flex; /* Define como se acomodan los elementos */
+  align-items: center; /* Alinea los elementos en el eje transversal */
+  justify-content: flex-end; /* Alinea los elementos en el eje principal */
+  gap: clamp(12px, 2vw, 26px); /* Define el espacio entre elementos */
+} /* Cierra el bloque CSS */
+
+.navegacion a { /* Estilos para .navegacion a */
+  color: var(--color-crema); /* Define el color del texto */
+  font-size: 13px; /* Define el tamano de la letra */
+  font-weight: 600; /* Define el grosor de la letra */
+  text-decoration: none; /* Agrega o quita la linea decorativa del texto */
+  transition: color 0.18s ease, background 0.18s ease; /* Suaviza los cambios de estilo */
+} /* Cierra el bloque CSS */
+
+.navegacion a:hover, /* Continua el selector o el valor CSS */
+.navegacion a:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
+  color: var(--color-dorado-claro); /* Define el color del texto */
+} /* Cierra el bloque CSS */
+
+.navegacion .enlace-acceso { /* Estilos para .navegacion .enlace-acceso */
+  padding: 10px 13px; /* Define el espacio interior del elemento */
+  border: 1px solid var(--color-dorado); /* Define el borde, su grosor y su color */
+  border-radius: 8px; /* Redondea las esquinas */
+  color: var(--color-dorado-claro); /* Define el color del texto */
+  font-weight: 700; /* Define el grosor de la letra */
+} /* Cierra el bloque CSS */
+
+.navegacion .enlace-acceso:hover, /* Continua el selector o el valor CSS */
+.navegacion .enlace-acceso:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
+  background: var(--color-dorado); /* Define el fondo del elemento */
+  color: var(--color-vino-oscuro); /* Define el color del texto */
+} /* Cierra el bloque CSS */
+
+.navegacion .acceso-principal { /* Estilos para .navegacion .acceso-principal */
+  background: var(--color-dorado); /* Define el fondo del elemento */
+  color: var(--color-vino-oscuro); /* Define el color del texto */
+} /* Cierra el bloque CSS */
+
+[hidden] { /* Estilos para [hidden] */
+  display: none !important; /* Define como se acomodan los elementos */
+} /* Cierra el bloque CSS */
+
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 820px) { /* Aplica estos estilos hasta 820 px de ancho */
+  .barra-superior { /* Estilos para .barra-superior */
+    flex-wrap: wrap; /* Permite que los elementos flexibles pasen a otra fila */
+    gap: 10px 18px; /* Define el espacio entre elementos */
+    padding: 10px 5%; /* Define el espacio interior del elemento */
+  } /* Cierra el bloque CSS */
+
+  .grupo-marca { /* Estilos para .grupo-marca */
+    flex: 1 1 100%; /* Controla el espacio que ocupa el elemento flexible */
+  } /* Cierra el bloque CSS */
+
+  .marca img { /* Estilos para .marca img */
+    width: 48px; /* Define el ancho del elemento */
+    height: 48px; /* Define la altura del elemento */
+  } /* Cierra el bloque CSS */
+
+  .navegacion { /* Estilos para .navegacion */
+    width: 100%; /* Define el ancho del elemento */
+    justify-content: flex-start; /* Alinea los elementos en el eje principal */
+    gap: 9px 18px; /* Define el espacio entre elementos */
+    overflow-x: auto; /* Controla el contenido que sobresale a los lados */
+    padding: 2px 0 4px; /* Define el espacio interior del elemento */
+  } /* Cierra el bloque CSS */
+
+  .navegacion a { /* Estilos para .navegacion a */
+    flex: 0 0 auto; /* Controla el espacio que ocupa el elemento flexible */
+    font-size: 12px; /* Define el tamano de la letra */
+  } /* Cierra el bloque CSS */
+} /* Cierra el bloque CSS */
+
+/* Reduce los movimientos si la persona lo prefiere */
+@media (prefers-reduced-motion: reduce) { /* Respeta la preferencia de menos movimiento */
+  *, /* Continua el selector o el valor CSS */
+  *::before, /* Continua el selector o el valor CSS */
+  *::after { /* Agrega un detalle decorativo al elemento */
+    scroll-behavior: auto !important; /* Controla la suavidad del desplazamiento */
+    transition-duration: 0.01ms !important; /* Define cuanto dura el cambio de estilo */
+  } /* Cierra el bloque CSS */
+} /* Cierra el bloque CSS */

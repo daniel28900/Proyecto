@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deportivo Tepalcates | Prevención de drogas</title>
+  <meta name="description" content="Conoce cómo la actividad física puede apoyar la prevención del consumo de drogas y descubre ideas de rutinas sencillas">
+  <style>
+    /* Estilos de las secciones informativas y sus tarjetas */
+    * { /* Aplica esta regla a todos los elementos */
+      margin: 0; /* Define el espacio exterior del elemento */
+      padding: 0; /* Define el espacio interior del elemento */
+      box-sizing: border-box; /* Incluye el borde dentro del tamano total */
+    } /* Cierra el bloque CSS */
+
+    body { /* Estilos para body */
+      font-family: Arial, sans-serif; /* Elige el tipo de letra */
+      background: /* Define el fondo del elemento */
+        radial-gradient(ellipse at 12% 18%, rgba(35, 108, 78, 0.18), transparent 32rem), /* Continua el selector o el valor CSS */
+        #141a19; /* Continua la regla CSS */
+      color: #f7f5ec; /* Define el color del texto */
+      line-height: 1.65; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .seccion { /* Estilos para .seccion */
+      width: min(1200px, 100%); /* Define el ancho del elemento */
+      margin: 0 auto; /* Define el espacio exterior del elemento */
+      padding: clamp(48px, 7vw, 88px) clamp(20px, 6vw, 76px); /* Define el espacio interior del elemento */
+    } /* Cierra el bloque CSS */
+
+    .portada { /* Estilos para .portada */
+      display: grid; /* Define como se acomodan los elementos */
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); /* Define las columnas de la cuadricula */
+      gap: clamp(24px, 4vw, 48px); /* Define el espacio entre elementos */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      padding: clamp(22px, 4vw, 42px); /* Define el espacio interior del elemento */
+      border: 1px solid rgba(255, 223, 121, 0.16); /* Define el borde, su grosor y su color */
+      border-radius: 24px; /* Redondea las esquinas */
+      background: /* Define el fondo del elemento */
+        radial-gradient(ellipse at 100% 0, rgba(116, 31, 58, 0.24), transparent 42%), /* Continua el selector o el valor CSS */
+        #1d2925; /* Continua la regla CSS */
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24); /* Agrega una sombra alrededor del elemento */
+    } /* Cierra el bloque CSS */
+
+    .foto-drogas { /* Estilos para .foto-drogas */
+      border-radius: 12px; /* Redondea las esquinas */
+      overflow: hidden; /* Controla el contenido que sale del elemento */
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25); /* Agrega una sombra alrededor del elemento */
+      border: 1px solid rgba(255, 223, 121, 0.2); /* Define el borde, su grosor y su color */
+    } /* Cierra el bloque CSS */
+
+    .foto-drogas img { /* Estilos para .foto-drogas img */
+      width: 100%; /* Define el ancho del elemento */
+      min-height: 340px; /* Define la altura minima del elemento */
+      display: block; /* Define como se acomodan los elementos */
+      object-fit: cover; /* Ajusta la imagen dentro de su espacio */
+    } /* Cierra el bloque CSS */
+
+    .etiqueta { /* Estilos para .etiqueta */
+      display: inline-block; /* Define como se acomodan los elementos */
+      margin-bottom: 12px; /* Define el espacio debajo del elemento */
+      color: #a9d887; /* Define el color del texto */
+      font-size: 13px; /* Define el tamano de la letra */
+      font-weight: 700; /* Define el grosor de la letra */
+      letter-spacing: 0.13em; /* Define el espacio entre letras */
+      text-transform: uppercase; /* Cambia mayusculas y minusculas del texto */
+    } /* Cierra el bloque CSS */
+
+    .info-drogas h1 { /* Estilos para .info-drogas h1 */
+      font-size: clamp(30px, 4vw, 46px); /* Define el tamano de la letra */
+      line-height: 1.12; /* Define la separacion entre renglones */
+      letter-spacing: -1.5px; /* Define el espacio entre letras */
+      margin-bottom: 18px; /* Define el espacio debajo del elemento */
+      color: #ffdf79; /* Define el color del texto */
+      text-wrap: balance; /* Controla como se acomodan los renglones */
+    } /* Cierra el bloque CSS */
+
+    .info-drogas p { /* Estilos para .info-drogas p */
+      font-size: 17px; /* Define el tamano de la letra */
+      margin-bottom: 20px; /* Define el espacio debajo del elemento */
+      color: #cbd2cc; /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .boton-contenido { /* Estilos para .boton-contenido */
+      display: inline-flex; /* Define como se acomodan los elementos */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      justify-content: center; /* Alinea los elementos en el eje principal */
+      min-height: 46px; /* Define la altura minima del elemento */
+      padding: 11px 20px; /* Define el espacio interior del elemento */
+      border-radius: 999px; /* Redondea las esquinas */
+      background: #ffdf79; /* Define el fondo del elemento */
+      color: #1d2925; /* Define el color del texto */
+      font-weight: 700; /* Define el grosor de la letra */
+      text-decoration: none; /* Agrega o quita la linea decorativa del texto */
+      transition: transform 160ms ease, background-color 160ms ease; /* Suaviza los cambios de estilo */
+    } /* Cierra el bloque CSS */
+
+    .boton-contenido:hover { /* Aplica el estilo al pasar el cursor */
+      background: #ffe9a7; /* Define el fondo del elemento */
+      transform: translateY(-2px); /* Mueve o cambia la forma del elemento */
+    } /* Cierra el bloque CSS */
+    .acciones-informativas { /* Agrupa los enlaces de la portada */
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .boton-contenido-secundario { /* Variante para abrir la sección de deportes */
+      background: transparent;
+      border: 1px solid #a9d887;
+      color: #d9edc8;
+    }
+    .boton-contenido-secundario:hover { /* Cambia el aspecto al pasar el cursor */
+      background: rgba(169, 216, 135, 0.16);
+    }
+
+    .encabezado-seccion { /* Estilos para .encabezado-seccion */
+      max-width: 760px; /* Limita el ancho maximo del elemento */
+      margin: 0 auto 34px; /* Define el espacio exterior del elemento */
+      text-align: center; /* Alinea el texto */
+    } /* Cierra el bloque CSS */
+
+    .encabezado-seccion h2 { /* Estilos para .encabezado-seccion h2 */
+      margin-bottom: 12px; /* Define el espacio debajo del elemento */
+      color: #ffdf79; /* Define el color del texto */
+      font-size: clamp(28px, 4vw, 40px); /* Define el tamano de la letra */
+      line-height: 1.15; /* Define la separacion entre renglones */
+      text-wrap: balance; /* Controla como se acomodan los renglones */
+    } /* Cierra el bloque CSS */
+
+    .encabezado-seccion p { /* Estilos para .encabezado-seccion p */
+      color: #cbd2cc; /* Define el color del texto */
+      font-size: 17px; /* Define el tamano de la letra */
+    } /* Cierra el bloque CSS */
+
+    .rejilla-beneficios, /* Continua el selector o el valor CSS */
+    .rejilla-estrategias { /* Estilos para .rejilla-estrategias */
+      display: grid; /* Define como se acomodan los elementos */
+      grid-template-columns: repeat(2, minmax(0, 1fr)); /* Define las columnas de la cuadricula */
+      gap: 16px; /* Define el espacio entre elementos */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-beneficio, /* Continua el selector o el valor CSS */
+    .tarjeta-estrategia { /* Estilos para .tarjeta-estrategia */
+      padding: 24px; /* Define el espacio interior del elemento */
+      border: 1px solid rgba(255, 255, 255, 0.08); /* Define el borde, su grosor y su color */
+      border-radius: 18px; /* Redondea las esquinas */
+      background: linear-gradient(145deg, #1d2925, #19231f); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .numero-beneficio { /* Estilos para .numero-beneficio */
+      display: grid; /* Define como se acomodan los elementos */
+      width: 42px; /* Define el ancho del elemento */
+      height: 42px; /* Define la altura del elemento */
+      margin-bottom: 14px; /* Define el espacio debajo del elemento */
+      place-items: center; /* Alinea los elementos en ambos ejes */
+      border-radius: 13px; /* Redondea las esquinas */
+      background: rgba(169, 216, 135, 0.13); /* Define el fondo del elemento */
+      color: #a9d887; /* Define el color del texto */
+      font-weight: 700; /* Define el grosor de la letra */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-beneficio h3, /* Continua el selector o el valor CSS */
+    .tarjeta-estrategia h3 { /* Estilos para .tarjeta-estrategia h3 */
+      margin-bottom: 8px; /* Define el espacio debajo del elemento */
+      color: #f7f5ec; /* Define el color del texto */
+      font-size: 19px; /* Define el tamano de la letra */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-beneficio p, /* Continua el selector o el valor CSS */
+    .tarjeta-estrategia p { /* Estilos para .tarjeta-estrategia p */
+      color: #cbd2cc; /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .aviso-apoyo { /* Estilos para .aviso-apoyo */
+      margin-top: 20px; /* Define el espacio encima del elemento */
+      padding: 22px 24px; /* Define el espacio interior del elemento */
+      border-left: 4px solid #ffdf79; /* Define el borde izquierdo */
+      border-radius: 0 16px 16px 0; /* Redondea las esquinas */
+      background: rgba(255, 223, 121, 0.08); /* Define el fondo del elemento */
+      color: #e4e6df; /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .aviso-apoyo strong { /* Estilos para .aviso-apoyo strong */
+      color: #ffdf79; /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .seccion-rutinas { /* Estilos para .seccion-rutinas */
+      width: 100%; /* Define el ancho del elemento */
+      background: linear-gradient(180deg, rgba(29, 41, 37, 0.82), rgba(20, 26, 25, 0.2)); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .rejilla-rutinas { /* Estilos para .rejilla-rutinas */
+      display: grid; /* Define como se acomodan los elementos */
+      grid-template-columns: repeat(3, minmax(0, 1fr)); /* Define las columnas de la cuadricula */
+      gap: 20px; /* Define el espacio entre elementos */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-rutina { /* Estilos para .tarjeta-rutina */
+      overflow: hidden; /* Controla el contenido que sale del elemento */
+      border: 1px solid rgba(255, 223, 121, 0.14); /* Define el borde, su grosor y su color */
+      border-radius: 18px; /* Redondea las esquinas */
+      background: #1d2925; /* Define el fondo del elemento */
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.18); /* Agrega una sombra alrededor del elemento */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-rutina img { /* Estilos para .tarjeta-rutina img */
+      display: block; /* Define como se acomodan los elementos */
+      width: 100%; /* Define el ancho del elemento */
+      height: 300px; /* Define la altura del elemento */
+      padding: 8px; /* Define el espacio interior del elemento */
+      background: #f7f5ec; /* Define el fondo del elemento */
+      object-fit: contain; /* Ajusta la imagen dentro de su espacio */
+    } /* Cierra el bloque CSS */
+    .abrir-rutina { /* Convierte la imagen en un botón accesible */
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: #f7f5ec;
+      cursor: zoom-in;
+    } /* Cierra el bloque CSS */
+    .abrir-rutina:focus-visible { /* Hace visible el enfoque con teclado */
+      outline: 4px solid #ffdf79;
+      outline-offset: -4px;
+    } /* Cierra el bloque CSS */
+    .visor-rutina { /* Ventana emergente para ver la guía completa */
+      width: min(92vw, 1100px);
+      max-height: 92vh;
+      padding: 14px;
+      border: 1px solid rgba(255, 223, 121, 0.35);
+      border-radius: 18px;
+      background: #f7f5ec;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+    } /* Cierra el bloque CSS */
+    .visor-rutina::backdrop { /* Oscurece el fondo al abrir la imagen */
+      background: rgba(5, 10, 8, 0.88);
+    } /* Cierra el bloque CSS */
+    .visor-rutina img { /* Ajusta la imagen grande dentro de la pantalla */
+      display: block;
+      width: 100%;
+      max-height: calc(92vh - 74px);
+      object-fit: contain;
+      border-radius: 8px;
+    } /* Cierra el bloque CSS */
+    .cerrar-visor { /* Botón para cerrar el visor */
+      display: block;
+      margin: 12px auto 0;
+      min-width: 110px;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: #1d2925;
+      color: #ffdf79;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    } /* Cierra el bloque CSS */
+
+    .contenido-rutina { /* Estilos para .contenido-rutina */
+      padding: 20px; /* Define el espacio interior del elemento */
+    } /* Cierra el bloque CSS */
+
+    .contenido-rutina h3 { /* Estilos para .contenido-rutina h3 */
+      margin-bottom: 8px; /* Define el espacio debajo del elemento */
+      color: #ffdf79; /* Define el color del texto */
+      font-size: 20px; /* Define el tamano de la letra */
+    } /* Cierra el bloque CSS */
+
+    .contenido-rutina p { /* Estilos para .contenido-rutina p */
+      color: #cbd2cc; /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .nota-rutinas { /* Estilos para .nota-rutinas */
+      margin-top: 22px; /* Define el espacio encima del elemento */
+      color: #cbd2cc; /* Define el color del texto */
+      text-align: center; /* Alinea el texto */
+    } /* Cierra el bloque CSS */
+
+    .pie-contenido { /* Estilos para .pie-contenido */
+      padding-top: 0; /* Define el espacio interior de arriba */
+      color: #aeb8b0; /* Define el color del texto */
+      font-size: 14px; /* Define el tamano de la letra */
+      text-align: center; /* Alinea el texto */
+    } /* Cierra el bloque CSS */
+
+    /* Ajustes para pantallas pequeñas */
+    @media (max-width: 760px) { /* Aplica estos estilos hasta 760 px de ancho */
+      .portada { /* Estilos para .portada */
+        grid-template-columns: 1fr; /* Define las columnas de la cuadricula */
+      } /* Cierra el bloque CSS */
+
+      .foto-drogas img { /* Estilos para .foto-drogas img */
+        min-height: 0; /* Define la altura minima del elemento */
+        max-height: 380px; /* Limita la altura maxima del elemento */
+      } /* Cierra el bloque CSS */
+
+      .rejilla-rutinas { /* Estilos para .rejilla-rutinas */
+        grid-template-columns: 1fr; /* Define las columnas de la cuadricula */
+        max-width: 540px; /* Limita el ancho maximo del elemento */
+        margin: 0 auto; /* Define el espacio exterior del elemento */
+      } /* Cierra el bloque CSS */
+
+      .tarjeta-rutina img { /* Estilos para .tarjeta-rutina img */
+        height: auto; /* Define la altura del elemento */
+        max-height: 470px; /* Limita la altura maxima del elemento */
+        min-height: 250px; /* Define la altura minima del elemento */
+      } /* Cierra el bloque CSS */
+    } /* Cierra el bloque CSS */
+
+    @media (max-width: 540px) { /* Aplica estos estilos hasta 540 px de ancho */
+      .rejilla-beneficios, /* Continua el selector o el valor CSS */
+      .rejilla-estrategias { /* Estilos para .rejilla-estrategias */
+        grid-template-columns: 1fr; /* Define las columnas de la cuadricula */
+      } /* Cierra el bloque CSS */
+
+      .info-drogas p, /* Continua el selector o el valor CSS */
+      .encabezado-seccion p { /* Estilos para .encabezado-seccion p */
+        font-size: 16px; /* Define el tamano de la letra */
+      } /* Cierra el bloque CSS */
+    } /* Cierra el bloque CSS */
+
+    /* Respeta la preferencia de menos movimiento */
+    @media (prefers-reduced-motion: reduce) { /* Respeta la preferencia de menos movimiento */
+      *, /* Continua el selector o el valor CSS */
+      *::before, /* Continua el selector o el valor CSS */
+      *::after { /* Agrega un detalle decorativo al elemento */
+        scroll-behavior: auto !important; /* Controla la suavidad del desplazamiento */
+        transition-duration: 0.01ms !important; /* Define cuanto dura el cambio de estilo */
+      } /* Cierra el bloque CSS */
+    } /* Cierra el bloque CSS */
+  </style>
+  <link rel="stylesheet" href="/static/menu.css">
+</head>
+<body>
+
+  <div class="barra-superior">
+    <div class="grupo-marca">
+      <button class="boton-menu" id="abrir-menu" type="button" aria-label="Abrir menú" aria-controls="menu-lateral" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a class="marca" href="/#inicio">
+        <img src="/static/logo_imcunfidech.jpg" alt="Logo de IMCUFIDECH Chimalhuacán">
+        Deportivo Tepalcates
+      </a>
+    </div>
+    <div class="navegacion">
+      <a href="/#inicio">Inicio</a>
+      <a href="/#deportes">Deportes</a>
+      <a href="/#comunidad">Comunidad</a>
+      <a href="/#eventos">Eventos</a>
+      <a class="enlace-acceso" href="/registro">Registrarse</a>
+      <a class="enlace-acceso acceso-principal" href="/iniciar-sesion">Iniciar sesión</a>
+    </div>
+  </div>
+  <button class="fondo-menu" id="fondo-menu" type="button" aria-label="Cerrar menú" hidden></button>
+  <aside class="barra-lateral" id="menu-lateral" aria-label="Menú principal" aria-hidden="true" inert>
+    <div class="encabezado-menu">
+      <h2>Explora</h2>
+      <button class="cerrar-menu" id="cerrar-menu" type="button" aria-label="Cerrar menú">&times;</button>
+    </div>
+    <ul class="opciones-menu">
+      <li><a href="/croquis/">Croquis</a></li>
+      <li><a href="/agendar-cita">Agendar citas</a></li>
+      <li><a href="/registro-deporte">Registrarme a un deporte</a></li>
+      <li><a href="/memorama/">Juego</a></li>
+      <li><a href="/saber-mas/" aria-current="page">Saber más</a></li>
+      <li>Videos</li>
+      <li><a href="/ingles/">Inglés</a></li>
+    </ul>
+    <a class="perfil-menu" id="perfil-menu" href="/perfil/">Yo</a>
+  </aside>
+
+  <!-- Presentación del tema y acceso directo a las rutinas -->
+  <section class="seccion" id="drogas">
+    <div class="portada">
+      <div class="foto-drogas">
+        <img src="/saber-mas/imagen-medicamentos.jpg" alt="Medicamentos y prevención">
+      </div>
+
+      <div class="info-drogas">
+        <span class="etiqueta">Cuidar tu bienestar también es prevenir</span>
+        <h1>El ejercicio, una opción más saludable que las drogas</h1>
+        <p>
+          Elegir moverte en vez de consumir drogas es una opción más saludable:
+          la actividad física ayuda a cuidar el cuerpo, manejar el estrés y
+          conectar con otras personas. No hace falta ser atleta; cada paso cuenta
+          y puedes empezar a tu ritmo.
+        </p>
+        <div class="acciones-informativas">
+          <a class="boton-contenido" href="#prevencion">Aprender a prevenir</a>
+          <a class="boton-contenido boton-contenido-secundario" href="/#deportes">Ver deportes</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Información para prevenir riesgos y tomar decisiones -->
+  <section class="seccion" id="prevencion">
+    <div class="encabezado-seccion">
+      <span class="etiqueta">Prevenir también es cuidarte</span>
+      <h2>Cómo protegerte del consumo de drogas</h2>
+      <p>
+        Conocer los riesgos, identificar situaciones peligrosas y pedir apoyo
+        pueden ayudarte a tomar mejores decisiones para ti y para tu comunidad.
+      </p>
+    </div>
+
+    <div class="rejilla-beneficios">
+      <article class="tarjeta-beneficio">
+        <span class="numero-beneficio">01</span>
+        <h3>Conoce los riesgos</h3>
+        <p>
+          Las drogas pueden afectar el cerebro, el cuerpo, los estudios, la familia
+          y tu seguridad. Mezclarlas o usarlas sin saber qué contienen puede ser
+          todavía más peligroso.
+        </p>
+      </article>
+      <article class="tarjeta-beneficio">
+        <span class="numero-beneficio">02</span>
+        <h3>Busca presión positiva</h3>
+        <p>
+          Puedes decir “no, prefiero cuidarme”, alejarte de la situación o acudir
+          con un adulto de confianza. No tienes que enfrentar una presión sola o solo.
+        </p>
+      </article>
+      <article class="tarjeta-beneficio">
+        <span class="numero-beneficio">03</span>
+        <h3>Elige actividades saludables</h3>
+        <p>
+          Entrenar, jugar en equipo, caminar, bailar o practicar artes marciales
+          ocupan tu tiempo con experiencias positivas y ayudan a manejar el estrés.
+        </p>
+      </article>
+      <article class="tarjeta-beneficio">
+        <span class="numero-beneficio">04</span>
+        <h3>Pide ayuda a tiempo</h3>
+        <p>
+          Habla con una persona adulta, familiar, docente o profesional de salud si
+          alguien insiste, te ofrece sustancias o ya estás teniendo dificultades.
+        </p>
+      </article>
+    </div>
+
+    <div class="aviso-apoyo">
+      <strong>Si alguien está inconsciente, tiene convulsiones o dificultades para respirar:</strong>
+      llama a los servicios de emergencia, no lo dejes solo y avisa a un adulto.
+      No esperes a que la situación empeore.
+    </div>
+  </section>
+
+  <!-- Beneficios del ejercicio y opciones para pedir apoyo -->
+  <section class="seccion" id="beneficios">
+    <div class="encabezado-seccion">
+      <span class="etiqueta">Una elección que suma</span>
+      <h2>¿Qué aporta el ejercicio?</h2>
+      <p>
+        El deporte no resuelve todo por sí solo, pero puede formar parte de una
+        vida con más bienestar, hábitos saludables y apoyo de la comunidad.
+      </p>
+    </div>
+
+    <div class="rejilla-beneficios">
+      <article class="tarjeta-beneficio">
+        <span class="numero-beneficio">01</span>
+        <h3>Bienestar y manejo del estrés</h3>
+        <p>
+          Caminar, bailar o entrenar puede ayudar a despejar la mente y cuidar el
+          ánimo. Es una opción saludable para ocupar el tiempo y liberar tensión.
+        </p>
+      </article>
+      <article class="tarjeta-beneficio">
+        <span class="numero-beneficio">02</span>
+        <h3>Hábitos que fortalecen</h3>
+        <p>
+          Una rutina realista ayuda a practicar constancia, descanso y cuidado
+          personal, sin necesitar equipo costoso ni competir con nadie.
+        </p>
+      </article>
+      <article class="tarjeta-beneficio">
+        <span class="numero-beneficio">03</span>
+        <h3>Amistades y comunidad</h3>
+        <p>
+          Practicar una actividad con otras personas puede crear redes de apoyo,
+          mejorar la convivencia y hacer que sea más fácil mantener la motivación.
+        </p>
+      </article>
+      <article class="tarjeta-beneficio">
+        <span class="numero-beneficio">04</span>
+        <h3>Más opciones para elegir</h3>
+        <p>
+          Tener actividades que disfrutas y personas de confianza cerca puede
+          ayudarte a responder con más seguridad ante la presión o una situación
+          de riesgo.
+        </p>
+      </article>
+    </div>
+
+    <div class="aviso-apoyo">
+      <strong>Importante:</strong> hacer ejercicio no garantiza evitar una
+      adicción ni sustituye atención profesional. Si tú o alguien cercano tiene
+      dificultades con el consumo, hablar con una persona adulta de confianza o
+      buscar orientación en un centro de salud es un buen primer paso.
+    </div>
+  </section>
+
+  <!-- Ideas para crear una rutina de forma segura -->
+  <section class="seccion" id="ideas">
+    <div class="encabezado-seccion">
+      <span class="etiqueta">Empieza poco a poco</span>
+      <h2>Ideas para convertirlo en un hábito</h2>
+      <p>
+        No necesitas hacerlo perfecto. Elige algo que te guste, adapta el esfuerzo
+        a tu condición y busca una persona con quien compartir la actividad.
+      </p>
+    </div>
+
+    <div class="rejilla-estrategias">
+      <article class="tarjeta-estrategia">
+        <h3>Elige algo que disfrutes</h3>
+        <p>
+          Puedes caminar, bailar, andar en bicicleta, jugar básquetbol o practicar
+          un deporte en el Deportivo. Lo importante es que te den ganas de volver.
+        </p>
+      </article>
+      <article class="tarjeta-estrategia">
+        <h3>Ponte metas alcanzables</h3>
+        <p>
+          Comienza con sesiones cortas y aumenta el tiempo gradualmente. Reconocer
+          tus avances, incluso los pequeños, ayuda a mantener la motivación.
+        </p>
+      </article>
+      <article class="tarjeta-estrategia">
+        <h3>Arma un plan para momentos difíciles</h3>
+        <p>
+          Si sientes presión o estrés, piensa con anticipación en una alternativa:
+          salir a caminar, llamar a alguien de confianza o acercarte a un espacio
+          seguro.
+        </p>
+      </article>
+      <article class="tarjeta-estrategia">
+        <h3>Cuida tu descanso y seguridad</h3>
+        <p>
+          Calienta antes de empezar, toma agua, descansa y adapta los movimientos.
+          Detente si sientes dolor, mareo o falta de aire fuera de lo habitual.
+        </p>
+      </article>
+    </div>
+
+    <div class="aviso-apoyo">
+      <strong>Convierte el movimiento en una decisión personal:</strong>
+      prueba una clase muestra, inscríbete en el deporte que te llame la atención
+      o comienza con diez minutos de actividad al día. Dar el primer paso también
+      es una forma de prevenir y cuidar tu futuro.
+      <div class="acciones-informativas" style="margin-top: 16px;">
+        <a class="boton-contenido" href="/registro-deporte">Registrarme a un deporte</a>
+        <a class="boton-contenido boton-contenido-secundario" href="/#deportes">Conocer todas las actividades</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guías visuales con ejercicios para practicar -->
+  <section class="seccion seccion-rutinas" id="rutinas">
+    <div class="encabezado-seccion">
+      <span class="etiqueta">Actívate a tu manera</span>
+      <h2>Rutinas sencillas para inspirarte</h2>
+      <p>
+        Aquí tienes tres guías visuales para moverte en casa o planear tu semana.
+        Puedes hacer una versión más ligera, tomar pausas y elegir los ejercicios
+        que se adapten a ti.
+      </p>
+    </div>
+
+    <div class="rejilla-rutinas">
+      <article class="tarjeta-rutina">
+        <button class="abrir-rutina" type="button" aria-label="Abrir en grande: Tonificación en casa">
+          <img src="/static/ejercicio.png" alt="Guía visual de una rutina de tonificación de diez minutos">
+        </button>
+        <div class="contenido-rutina">
+          <h3>Tonificación en casa</h3>
+          <p>
+            Una propuesta breve para combinar movimientos de fuerza. Empieza con
+            pocas repeticiones y prioriza hacer cada ejercicio con control.
+          </p>
+        </div>
+      </article>
+      <article class="tarjeta-rutina">
+        <button class="abrir-rutina" type="button" aria-label="Abrir en grande: Cardio con energía">
+          <img src="/static/ejercicio2.png" alt="Guía visual de ejercicios de cardio de diez minutos">
+        </button>
+        <div class="contenido-rutina">
+          <h3>Cardio con energía</h3>
+          <p>
+            Prueba movimientos para elevar poco a poco el ritmo. Si saltar no es
+            cómodo, cambia los saltos por pasos suaves en el mismo lugar.
+          </p>
+        </div>
+      </article>
+      <article class="tarjeta-rutina">
+        <button class="abrir-rutina" type="button" aria-label="Abrir en grande: Una semana más activa">
+          <img src="/static/ejercicio3.png" alt="Calendario semanal con ideas de ejercicios para distintos días">
+        </button>
+        <div class="contenido-rutina">
+          <h3>Una semana más activa</h3>
+          <p>
+            Usa este calendario como inspiración, no como obligación. Alterna
+            actividad y descanso, y ajusta los ejercicios a tu experiencia.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <p class="nota-rutinas">
+      Antes de empezar, haz un calentamiento suave. Si tienes una lesión o una
+      condición de salud, consulta con un profesional qué actividad es adecuada
+      para ti.
+    </p>
+  </section>
+
+  <footer class="seccion pie-contenido">
+    Muévete, pide apoyo cuando lo necesites y recuerda que cada persona puede
+    avanzar a su propio ritmo.
+  </footer>
+
+  <dialog class="visor-rutina" id="visor-rutina" aria-label="Imagen ampliada">
+    <img id="imagen-rutina-ampliada" src="" alt="">
+    <button class="cerrar-visor" id="cerrar-visor" type="button">Cerrar</button>
+  </dialog>
+
+  <script src="/static/menu.js"></script>
+  <script>
+    const visorRutina = document.getElementById("visor-rutina");
+    const imagenAmpliada = document.getElementById("imagen-rutina-ampliada");
+    const cerrarVisor = document.getElementById("cerrar-visor");
+
+    document.querySelectorAll(".abrir-rutina").forEach((boton) => {
+      boton.addEventListener("click", () => {
+        const imagen = boton.querySelector("img");
+        imagenAmpliada.src = imagen.src;
+        imagenAmpliada.alt = imagen.alt;
+        visorRutina.showModal();
+      });
+    });
+
+    cerrarVisor.addEventListener("click", () => visorRutina.close());
+
+    visorRutina.addEventListener("click", (evento) => {
+      if (evento.target === visorRutina) {
+        visorRutina.close();
+      }
+    });
+  </script>
+</body>
+</html>

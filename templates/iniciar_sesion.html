@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión | Deportivo Tepalcates</title>
+  <style>
+    /* Estilos de la tarjeta y sus dos columnas */
+    * { /* Aplica esta regla a todos los elementos */
+      box-sizing: border-box; /* Incluye el borde dentro del tamano total */
+    } /* Cierra el bloque CSS */
+
+    body { /* Estilos para body */
+      display: flex; /* Define como se acomodan los elementos */
+      min-height: 100vh; /* Define la altura minima del elemento */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      justify-content: center; /* Alinea los elementos en el eje principal */
+      margin: 0; /* Define el espacio exterior del elemento */
+      padding: 24px; /* Define el espacio interior del elemento */
+      background: #101216; /* Define el fondo del elemento */
+      color: #24231f; /* Define el color del texto */
+      font-family: Arial, Helvetica, sans-serif; /* Elige el tipo de letra */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-inicio-sesion { /* Estilos para .tarjeta-inicio-sesion */
+      display: grid; /* Define como se acomodan los elementos */
+      grid-template-columns: 1fr 0.9fr; /* Define las columnas de la cuadricula */
+      width: min(100%, 850px); /* Define el ancho del elemento */
+      overflow: hidden; /* Controla el contenido que sale del elemento */
+      border-radius: 12px; /* Redondea las esquinas */
+      background: #f5f0e2; /* Define el fondo del elemento */
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35); /* Agrega una sombra alrededor del elemento */
+    } /* Cierra el bloque CSS */
+
+    .formulario-inicio-sesion { /* Estilos para .formulario-inicio-sesion */
+      padding: 48px; /* Define el espacio interior del elemento */
+    } /* Cierra el bloque CSS */
+
+    .marca-texto { /* Estilos para .marca-texto */
+      display: flex; /* Define como se acomodan los elementos */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      gap: 10px; /* Define el espacio entre elementos */
+      margin: 0 0 35px; /* Define el espacio exterior del elemento */
+      color: #53543e; /* Define el color del texto */
+      font-size: 13px; /* Define el tamano de la letra */
+      font-weight: 700; /* Define el grosor de la letra */
+      text-transform: uppercase; /* Cambia mayusculas y minusculas del texto */
+    } /* Cierra el bloque CSS */
+
+    .marca-texto img { /* Estilos para .marca-texto img */
+      width: 43px; /* Define el ancho del elemento */
+      height: 43px; /* Define la altura del elemento */
+      border-radius: 50%; /* Redondea las esquinas */
+      object-fit: cover; /* Ajusta la imagen dentro de su espacio */
+    } /* Cierra el bloque CSS */
+
+    h1 { /* Estilos para h1 */
+      margin: 0 0 10px; /* Define el espacio exterior del elemento */
+      color: #24231f; /* Define el color del texto */
+      font-size: 34px; /* Define el tamano de la letra */
+    } /* Cierra el bloque CSS */
+
+    .texto-introductorio { /* Estilos para .texto-introductorio */
+      margin: 0 0 27px; /* Define el espacio exterior del elemento */
+      color: #69665e; /* Define el color del texto */
+      font-size: 14px; /* Define el tamano de la letra */
+      line-height: 1.6; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .aviso { /* Estilos para .aviso */
+      margin: 0 0 18px; /* Define el espacio exterior del elemento */
+      padding: 10px 12px; /* Define el espacio interior del elemento */
+      border-radius: 5px; /* Redondea las esquinas */
+      background: #e8dfc7; /* Define el fondo del elemento */
+      color: #465638; /* Define el color del texto */
+      font-size: 13px; /* Define el tamano de la letra */
+      line-height: 1.5; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .aviso.error { /* Estilos para .aviso.error */
+      background: #f7e1dc; /* Define el fondo del elemento */
+      color: #792c20; /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    /* Campos y botón para entrar a la cuenta */
+    .campo-formulario { /* Estilos para .campo-formulario */
+      display: block; /* Define como se acomodan los elementos */ 
+      margin-bottom: 17px; /* Define el espacio debajo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .campo-formulario span { /* Estilos para .campo-formulario span */
+      display: block; /* Define como se acomodan los elementos */
+      margin-bottom: 8px; /* Define el espacio debajo del elemento */
+      color: #39382f; /* Define el color del texto */
+      font-size: 13px; /* Define el tamano de la letra */
+      font-weight: 700; /* Define el grosor de la letra */
+    } /* Cierra el bloque CSS */
+
+    .campo-formulario input { /* Estilos para .campo-formulario input */
+      width: 100%; /* Define el ancho del elemento */
+      height: 44px; /* Define la altura del elemento */
+      padding: 0 12px; /* Define el espacio interior del elemento */
+      border: 1px solid #d5d0c3; /* Define el borde, su grosor y su color */
+      border-radius: 5px; /* Redondea las esquinas */
+      background: #fffefa; /* Define el fondo del elemento */
+      color: #24231f; /* Define el color del texto */
+      font: inherit; /* Agrupa varias opciones de la fuente */
+    } /* Cierra el bloque CSS */
+
+    .boton-iniciar-sesion { /* Estilos para .boton-iniciar-sesion */
+      width: 100%; /* Define el ancho del elemento */
+      min-height: 45px; /* Define la altura minima del elemento */
+      margin-top: 5px; /* Define el espacio encima del elemento */
+      border: 0; /* Define el borde, su grosor y su color */
+      border-radius: 5px; /* Redondea las esquinas */
+      background: #e9c43d; /* Define el fondo del elemento */
+      color: #24231f; /* Define el color del texto */
+      font: inherit; /* Agrupa varias opciones de la fuente */
+      font-size: 14px; /* Define el tamano de la letra */
+      font-weight: 700; /* Define el grosor de la letra */
+      cursor: pointer; /* Cambia el cursor al pasar por el elemento */
+    } /* Cierra el bloque CSS */
+
+    .boton-iniciar-sesion:hover, /* Continua el selector o el valor CSS */
+    .boton-iniciar-sesion:focus { /* Aplica el estilo cuando el elemento recibe el foco */
+      background: #f5cf48; /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .pregunta-cuenta { /* Estilos para .pregunta-cuenta */
+      margin: 21px 0 10px; /* Define el espacio exterior del elemento */
+      color: #69665e; /* Define el color del texto */
+      font-size: 13px; /* Define el tamano de la letra */
+    } /* Cierra el bloque CSS */
+
+    .acciones-secundarias { /* Estilos para .acciones-secundarias */
+      display: grid; /* Define como se acomodan los elementos */
+      gap: 10px; /* Define el espacio entre elementos */
+    } /* Cierra el bloque CSS */
+
+    a { /* Estilos para a */
+      color: #465638; /* Define el color del texto */
+      font-weight: 700; /* Define el grosor de la letra */
+      text-underline-offset: 3px; /* Separa el subrayado del texto */
+    } /* Cierra el bloque CSS */
+
+    .boton-secundario { /* Estilos para .boton-secundario */
+      display: block; /* Define como se acomodan los elementos */
+      padding: 12px; /* Define el espacio interior del elemento */
+      border: 1px solid #b29437; /* Define el borde, su grosor y su color */
+      border-radius: 5px; /* Redondea las esquinas */
+      color: #465638; /* Define el color del texto */
+      font-size: 14px; /* Define el tamano de la letra */
+      text-align: center; /* Alinea el texto */
+      text-decoration: none; /* Agrega o quita la linea decorativa del texto */
+      transition: background 0.2s, color 0.2s; /* Suaviza los cambios de estilo */
+    } /* Cierra el bloque CSS */
+
+    .boton-secundario:hover, /* Continua el selector o el valor CSS */
+    .boton-secundario:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
+      background: #e9c43d; /* Define el fondo del elemento */
+      color: #24231f; /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .panel-bienvenida { /* Estilos para .panel-bienvenida */
+      display: flex; /* Define como se acomodan los elementos */
+      min-height: 480px; /* Define la altura minima del elemento */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      justify-content: center; /* Alinea los elementos en el eje principal */
+      padding: 35px; /* Define el espacio interior del elemento */
+      background: #e8dfc7; /* Define el fondo del elemento */
+      text-align: center; /* Alinea el texto */
+    } /* Cierra el bloque CSS */
+
+    .panel-bienvenida img { /* Estilos para .panel-bienvenida img */
+      display: block; /* Define como se acomodan los elementos */
+      width: min(100%, 300px); /* Define el ancho del elemento */
+      margin: 0 auto 22px; /* Define el espacio exterior del elemento */
+      border-radius: 5px; /* Redondea las esquinas */
+    } /* Cierra el bloque CSS */
+
+    .panel-bienvenida h2 { /* Estilos para .panel-bienvenida h2 */
+      margin: 0 0 10px; /* Define el espacio exterior del elemento */
+      color: #433c2e; /* Define el color del texto */
+      font-size: 23px; /* Define el tamano de la letra */
+    } /* Cierra el bloque CSS */
+
+    .panel-bienvenida p { /* Estilos para .panel-bienvenida p */
+      margin: 0; /* Define el espacio exterior del elemento */
+      color: #69665e; /* Define el color del texto */
+      font-size: 14px; /* Define el tamano de la letra */
+      line-height: 1.6; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    @media (max-width: 650px) { /* Aplica estos estilos hasta 650 px de ancho */
+      body { /* Estilos para body */
+        padding: 16px; /* Define el espacio interior del elemento */
+      } /* Cierra el bloque CSS */
+
+      .tarjeta-inicio-sesion { /* Estilos para .tarjeta-inicio-sesion */
+        grid-template-columns: 1fr; /* Define las columnas de la cuadricula */
+      } /* Cierra el bloque CSS */
+
+      .formulario-inicio-sesion { /* Estilos para .formulario-inicio-sesion */
+        padding: 34px 27px; /* Define el espacio interior del elemento */
+      } /* Cierra el bloque CSS */
+
+      .panel-bienvenida { /* Estilos para .panel-bienvenida */
+        min-height: 300px; /* Define la altura minima del elemento */
+      } /* Cierra el bloque CSS */
+    } /* Cierra el bloque CSS */
+
+    body { /* Estilos para body */
+      display: block; /* Define como se acomodan los elementos */
+      min-height: 100vh; /* Define la altura minima del elemento */
+      padding: 28px 20px 48px; /* Define el espacio interior del elemento */
+      background: /* Define el fondo del elemento */
+        radial-gradient(ellipse at 12% 18%, rgba(116, 31, 58, 0.3), transparent 34%), /* Continua el selector o el valor CSS */
+        #141a19; /* Continua la regla CSS */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-inicio-sesion { /* Estilos para .tarjeta-inicio-sesion */
+      width: min(100%, 980px); /* Define el ancho del elemento */
+      margin: clamp(24px, 5vh, 60px) auto; /* Define el espacio exterior del elemento */
+      border: 1px solid rgba(255, 223, 121, 0.16); /* Define el borde, su grosor y su color */
+      border-radius: 20px; /* Redondea las esquinas */
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35); /* Agrega una sombra alrededor del elemento */
+    } /* Cierra el bloque CSS */
+
+    .formulario-inicio-sesion { /* Estilos para .formulario-inicio-sesion */
+      padding: clamp(28px, 5vw, 56px); /* Define el espacio interior del elemento */
+    } /* Cierra el bloque CSS */
+
+    .campo-formulario input { /* Estilos para .campo-formulario input */
+      min-height: 48px; /* Define la altura minima del elemento */
+      border-color: #d3c8ae; /* Define el color del borde */
+    } /* Cierra el bloque CSS */
+
+    .campo-formulario input:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
+      outline: 2px solid #741f3a; /* Dibuja el contorno de enfoque */
+      outline-offset: 2px; /* Separa el contorno del borde */
+    } /* Cierra el bloque CSS */
+
+    .boton-iniciar-sesion { /* Estilos para .boton-iniciar-sesion */
+      min-height: 49px; /* Define la altura minima del elemento */
+      border-radius: 8px; /* Redondea las esquinas */
+      background: #e4b83f; /* Define el fondo del elemento */
+      color: #3d1725; /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .panel-bienvenida { /* Estilos para .panel-bienvenida */
+      background: linear-gradient(145deg, #f7f5ec, #e8dfc7); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    @media (max-width: 650px) { /* Aplica estos estilos hasta 650 px de ancho */
+      body { /* Estilos para body */
+        padding: 20px 14px 36px; /* Define el espacio interior del elemento */
+      } /* Cierra el bloque CSS */
+
+      .tarjeta-inicio-sesion { /* Estilos para .tarjeta-inicio-sesion */
+        margin-top: 24px; /* Define el espacio encima del elemento */
+      } /* Cierra el bloque CSS */
+    } /* Cierra el bloque CSS */
+  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+</head>
+<body>
+  {% include "_site_navigation.html" %}
+  <div class="tarjeta-inicio-sesion">
+    <div class="formulario-inicio-sesion">
+      <p class="marca-texto">
+        <img src="{{ url_for('static', filename='logo_imcunfidech.jpg') }}" alt="">
+        Deportivo Tepalcates
+      </p>
+      <h1>Inicia sesion para continuar</h1>
+      
+
+      <!-- Muestro avisos de error o información del inicio de sesión -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <p class="aviso {{ category }}" role="alert">{{ message }}</p>
+        {% endfor %}
+      {% endwith %}
+
+      <!-- Formulario para validar correo y contraseña -->
+      <form method="post" action="{{ url_for('iniciar_sesion') }}">
+        <!-- Token que protege el envío del formulario -->
+        <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
+        <label class="campo-formulario">
+          <span>Correo electrónico</span>
+          <input type="email" name="correo" placeholder="tu@correo.com" autocomplete="email" maxlength="254" required>
+        </label>
+
+        <label class="campo-formulario">
+          <span>Contraseña</span>
+          <input type="password" name="contrasena" placeholder="Escribe tu contraseña" autocomplete="current-password" required>
+        </label>
+
+        <button class="boton-iniciar-sesion" type="submit">Iniciar sesión</button>
+      </form>
+      <p class="pregunta-cuenta">¿Aún no tienes cuenta?</p>
+      <div class="acciones-secundarias">
+        <a class="boton-secundario" href="{{ url_for('registro') }}">Regístrate</a>
+        <a class="boton-secundario" href="{{ url_for('principal') }}">Ir al menú principal</a>
+      </div>
+    </div>
+
+    <!-- Panel de bienvenida que acompaña al formulario -->
+    <div class="panel-bienvenida">
+      <div>
+        <img src="{{ url_for('static', filename='ft_perfil.jpg') }}" alt="La ardilla con el trébol de The Clover's">
+        <h2>Deporte y comunidad</h2>
+        <p>En Deportivo Tepalcates siempre hay un lugar para ti.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

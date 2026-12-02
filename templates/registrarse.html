@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear cuenta | The Clovers</title>
+  <style>
+    /* Colores y fondo de la página de registro */
+    :root { /* Guarda valores reutilizables para los estilos */
+      color-scheme: light; /* Indica el tema claro u oscuro del navegador */
+      font-family: Arial, Helvetica, sans-serif; /* Elige el tipo de letra */
+      color: #242a1e; /* Define el color del texto */
+      background: #27311f; /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    * { /* Aplica esta regla a todos los elementos */
+      box-sizing: border-box; /* Incluye el borde dentro del tamano total */
+    } /* Cierra el bloque CSS */
+
+    body { /* Estilos para body */
+      min-height: 100vh; /* Define la altura minima del elemento */
+      margin: 0; /* Define el espacio exterior del elemento */
+      display: grid; /* Define como se acomodan los elementos */
+      place-items: center; /* Alinea los elementos en ambos ejes */
+      padding: 28px; /* Define el espacio interior del elemento */
+      background: /* Define el fondo del elemento */
+        linear-gradient(rgba(14, 23, 9, 0.62), rgba(14, 23, 9, 0.62)), /* Continua el selector o el valor CSS */
+        url("/static/fondo_sesion.jpg") center / cover fixed; /* Continua la regla CSS */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-registro { /* Estilos para .tarjeta-registro */
+      position: relative; /* Define como se ubica el elemento en la pagina */
+      display: grid; /* Define como se acomodan los elementos */
+      grid-template-columns: 1.11fr 1fr; /* Define las columnas de la cuadricula */
+      width: min(100%, 756px); /* Define el ancho del elemento */
+      min-height: 676px; /* Define la altura minima del elemento */
+      overflow: hidden; /* Controla el contenido que sale del elemento */
+      border-radius: 15px; /* Redondea las esquinas */
+      background: rgba(209, 219, 187, 0.94); /* Define el fondo del elemento */
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.22); /* Agrega una sombra alrededor del elemento */
+    } /* Cierra el bloque CSS */
+
+    .formulario-registro { /* Estilos para .formulario-registro */
+      padding: 39px 46px 32px; /* Define el espacio interior del elemento */
+      background: rgba(183, 197, 158, 0.77); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .marca-texto { /* Estilos para .marca-texto */
+      margin: 0 0 27px; /* Define el espacio exterior del elemento */
+      color: #45533a; /* Define el color del texto */
+      font-size: 11px; /* Define el tamano de la letra */
+      font-weight: 700; /* Define el grosor de la letra */
+      letter-spacing: 1.1px; /* Define el espacio entre letras */
+      text-transform: uppercase; /* Cambia mayusculas y minusculas del texto */
+    } /* Cierra el bloque CSS */
+
+    .marca-texto span { /* Estilos para .marca-texto span */
+      padding: 0 3px; /* Define el espacio interior del elemento */
+      color: #627551; /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    h1 { /* Estilos para h1 */
+      margin: 0 0 10px; /* Define el espacio exterior del elemento */
+      font-size: 32px; /* Define el tamano de la letra */
+      line-height: 1.2; /* Define la separacion entre renglones */
+      letter-spacing: -0.8px; /* Define el espacio entre letras */
+    } /* Cierra el bloque CSS */
+
+    .texto-introductorio { /* Estilos para .texto-introductorio */
+      max-width: 290px; /* Limita el ancho maximo del elemento */
+      margin: 0 0 25px; /* Define el espacio exterior del elemento */
+      color: #59614f; /* Define el color del texto */
+      font-size: 12px; /* Define el tamano de la letra */
+      line-height: 1.6; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .aviso { /* Estilos para .aviso */
+      margin: 0 0 18px; /* Define el espacio exterior del elemento */
+      padding: 10px 12px; /* Define el espacio interior del elemento */
+      border-radius: 6px; /* Redondea las esquinas */
+      background: rgba(255, 255, 255, 0.62); /* Define el fondo del elemento */
+      color: #35442b; /* Define el color del texto */
+      font-size: 12px; /* Define el tamano de la letra */
+      line-height: 1.5; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .aviso.error { /* Estilos para .aviso.error */
+      background: #f7e1dc; /* Define el fondo del elemento */
+      color: #792c20; /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .campo-formulario { /* Estilos para .campo-formulario */
+      display: block; /* Define como se acomodan los elementos */
+      margin-bottom: 14px; /* Define el espacio debajo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .etiqueta-campo { /* Estilos para .etiqueta-campo */
+      display: block; /* Define como se acomodan los elementos */
+      margin-bottom: 8px; /* Define el espacio debajo del elemento */
+      color: #3e4735; /* Define el color del texto */
+      font-size: 11px; /* Define el tamano de la letra */
+      font-weight: 700; /* Define el grosor de la letra */
+    } /* Cierra el bloque CSS */
+
+    .campo-formulario input { /* Estilos para .campo-formulario input */
+      width: 100%; /* Define el ancho del elemento */
+      height: 36px; /* Define la altura del elemento */
+      padding: 0 11px; /* Define el espacio interior del elemento */
+      border: 1px solid rgba(80, 91, 67, 0.24); /* Define el borde, su grosor y su color */
+      border-radius: 7px; /* Redondea las esquinas */
+      outline: none; /* Dibuja el contorno de enfoque */
+      background: rgba(249, 250, 243, 0.78); /* Define el fondo del elemento */
+      color: #333a2d; /* Define el color del texto */
+      font: inherit; /* Agrupa varias opciones de la fuente */
+      font-size: 12px; /* Define el tamano de la letra */
+    } /* Cierra el bloque CSS */
+
+    .campo-formulario input::placeholder { /* Estilos para .campo-formulario input::placeholder */
+      color: #858b7d; /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .boton-crear-cuenta { /* Estilos para .boton-crear-cuenta */
+      width: 100%; /* Define el ancho del elemento */
+      min-height: 38px; /* Define la altura minima del elemento */
+      margin-top: -1px; /* Define el espacio encima del elemento */
+      border: 0; /* Define el borde, su grosor y su color */
+      border-radius: 7px; /* Redondea las esquinas */
+      background: #475b3a; /* Define el fondo del elemento */
+      color: #f5f6ef; /* Define el color del texto */
+      font: inherit; /* Agrupa varias opciones de la fuente */
+      font-size: 11px; /* Define el tamano de la letra */
+      font-weight: 700; /* Define el grosor de la letra */
+      cursor: pointer; /* Cambia el cursor al pasar por el elemento */
+    } /* Cierra el bloque CSS */
+
+    .pregunta-cuenta { /* Estilos para .pregunta-cuenta */
+      margin: 17px 0 8px; /* Define el espacio exterior del elemento */
+      color: #5d6653; /* Define el color del texto */
+      font-size: 11px; /* Define el tamano de la letra */
+    } /* Cierra el bloque CSS */
+
+    .acciones-secundarias { /* Estilos para .acciones-secundarias */
+      display: grid; /* Define como se acomodan los elementos */
+      gap: 9px; /* Define el espacio entre elementos */
+    } /* Cierra el bloque CSS */
+
+    .boton-secundario { /* Estilos para .boton-secundario */
+      display: block; /* Define como se acomodan los elementos */
+      padding: 10px 12px; /* Define el espacio interior del elemento */
+      border: 1px solid #475b3a; /* Define el borde, su grosor y su color */
+      border-radius: 7px; /* Redondea las esquinas */
+      color: #405438; /* Define el color del texto */
+      font-size: 11px; /* Define el tamano de la letra */
+      font-weight: 700; /* Define el grosor de la letra */
+      text-align: center; /* Alinea el texto */
+      text-decoration: none; /* Agrega o quita la linea decorativa del texto */
+      transition: background 0.2s, color 0.2s; /* Suaviza los cambios de estilo */
+    } /* Cierra el bloque CSS */
+
+    .boton-secundario:hover, /* Continua el selector o el valor CSS */
+    .boton-secundario:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
+      background: #475b3a; /* Define el fondo del elemento */
+      color: #f5f6ef; /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .panel-bienvenida { /* Estilos para .panel-bienvenida */
+      display: flex; /* Define como se acomodan los elementos */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      justify-content: center; /* Alinea los elementos en el eje principal */
+      padding: 35px; /* Define el espacio interior del elemento */
+      border-left: 1px solid rgba(255, 255, 255, 0.38); /* Define el borde izquierdo */
+      background: rgba(216, 225, 197, 0.74); /* Define el fondo del elemento */
+      text-align: center; /* Alinea el texto */
+    } /* Cierra el bloque CSS */
+
+    .contenido-bienvenida { /* Estilos para .contenido-bienvenida */
+      width: 100%; /* Define el ancho del elemento */
+      max-width: 270px; /* Limita el ancho maximo del elemento */
+      transform: translateY(-2px); /* Mueve o cambia la forma del elemento */
+    } /* Cierra el bloque CSS */
+
+    .imagen-perfil { /* Estilos para .imagen-perfil */
+      display: block; /* Define como se acomodan los elementos */
+      width: 185px; /* Define el ancho del elemento */
+      height: 185px; /* Define la altura del elemento */
+      margin: 0 auto 17px; /* Define el espacio exterior del elemento */
+      border: 2px solid #35442b; /* Define el borde, su grosor y su color */
+      object-fit: cover; /* Ajusta la imagen dentro de su espacio */
+    } /* Cierra el bloque CSS */
+
+    h2 { /* Estilos para h2 */
+      margin: 0 0 6px; /* Define el espacio exterior del elemento */
+      font-size: 17px; /* Define el tamano de la letra */
+      letter-spacing: -0.25px; /* Define el espacio entre letras */
+    } /* Cierra el bloque CSS */
+
+    .texto-bienvenida { /* Estilos para .texto-bienvenida */
+      margin: 0; /* Define el espacio exterior del elemento */
+      color: #626b58; /* Define el color del texto */
+      font-size: 12px; /* Define el tamano de la letra */
+      line-height: 1.55; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    @media (max-width: 650px) { /* Aplica estos estilos hasta 650 px de ancho */
+      body { /* Estilos para body */
+        padding: 18px; /* Define el espacio interior del elemento */
+        background-attachment: scroll; /* Define si el fondo se mueve con la pagina */
+      } /* Cierra el bloque CSS */
+
+      .tarjeta-registro { /* Estilos para .tarjeta-registro */
+        grid-template-columns: 1fr; /* Define las columnas de la cuadricula */
+        min-height: auto; /* Define la altura minima del elemento */
+      } /* Cierra el bloque CSS */
+
+      .formulario-registro { /* Estilos para .formulario-registro */
+        padding: 34px 28px 30px; /* Define el espacio interior del elemento */
+      } /* Cierra el bloque CSS */
+
+      .panel-bienvenida { /* Estilos para .panel-bienvenida */
+        min-height: 300px; /* Define la altura minima del elemento */
+        padding: 30px 24px; /* Define el espacio interior del elemento */
+        border-top: 1px solid rgba(255, 255, 255, 0.38); /* Define el borde superior */
+        border-left: 0; /* Define el borde izquierdo */
+      } /* Cierra el bloque CSS */
+
+      .imagen-perfil { /* Estilos para .imagen-perfil */
+        width: 140px; /* Define el ancho del elemento */
+        height: 140px; /* Define la altura del elemento */
+      } /* Cierra el bloque CSS */
+    } /* Cierra el bloque CSS */
+
+    body { /* Estilos para body */
+      display: block; /* Define como se acomodan los elementos */
+      padding: 28px 20px 48px; /* Define el espacio interior del elemento */
+      background: /* Define el fondo del elemento */
+        linear-gradient(rgba(14, 23, 9, 0.62), rgba(14, 23, 9, 0.62)), /* Continua el selector o el valor CSS */
+        url("/static/fondo_sesion.jpg") center / cover fixed; /* Continua la regla CSS */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-registro { /* Estilos para .tarjeta-registro */
+      width: min(100%, 900px); /* Define el ancho del elemento */
+      margin: clamp(24px, 5vh, 60px) auto; /* Define el espacio exterior del elemento */
+      border: 1px solid rgba(255, 223, 121, 0.2); /* Define el borde, su grosor y su color */
+      border-radius: 20px; /* Redondea las esquinas */
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35); /* Agrega una sombra alrededor del elemento */
+    } /* Cierra el bloque CSS */
+
+    .formulario-registro { /* Estilos para .formulario-registro */
+      padding: clamp(28px, 5vw, 48px); /* Define el espacio interior del elemento */
+      background: rgba(247, 245, 236, 0.94); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .boton-crear-cuenta { /* Estilos para .boton-crear-cuenta */
+      min-height: 46px; /* Define la altura minima del elemento */
+      border-radius: 8px; /* Redondea las esquinas */
+      background: #741f3a; /* Define el fondo del elemento */
+      color: #f7f5ec; /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    @media (max-width: 650px) { /* Aplica estos estilos hasta 650 px de ancho */
+      body { /* Estilos para body */
+        padding: 18px 14px 36px; /* Define el espacio interior del elemento */
+        background-attachment: scroll; /* Define si el fondo se mueve con la pagina */
+      } /* Cierra el bloque CSS */
+
+      .tarjeta-registro { /* Estilos para .tarjeta-registro */
+        margin-top: 24px; /* Define el espacio encima del elemento */
+      } /* Cierra el bloque CSS */
+    } /* Cierra el bloque CSS */
+  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+</head>
+<body>
+  {% include "_site_navigation.html" %}
+  <main class="tarjeta-registro" aria-label="Crear cuenta">
+    <section class="formulario-registro">
+      <p class="marca-texto"> Tepalcates <span>●</span> Registro con invitación</p>
+      <h1>Crea tu cuenta</h1>
+      <p class="texto-introductorio">Las cuentas se crean con invitación de un administrador.</p>
+
+      <!-- Muestro avisos que envía Flask -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <p class="aviso {{ category }}" role="alert">{{ message }}</p>
+        {% endfor %}
+      {% endwith %}
+
+      <!-- Formulario de alta con código de invitación -->
+      <form method="post" action="{{ url_for('registro') }}">
+        <!-- Token que protege el envío del formulario -->
+        <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
+        <label class="campo-formulario">
+          <span class="etiqueta-campo">Nombre</span>
+          <input type="text" name="nombre" placeholder="Tu nombre" autocomplete="name" maxlength="80" required>
+        </label>
+
+        <label class="campo-formulario">
+          <span class="etiqueta-campo">Correo electrónico</span>
+          <input type="email" name="correo" placeholder="tu@correo.com" autocomplete="email" maxlength="254" required>
+        </label>
+
+        <label class="campo-formulario">
+          <span class="etiqueta-campo">Código de invitación</span>
+          <input type="text" name="codigo_invitacion" placeholder="Pide el código a un administrador" autocomplete="off" required>
+        </label>
+
+        <label class="campo-formulario">
+          <span class="etiqueta-campo">Contraseña</span>
+          <input type="password" name="contrasena" placeholder="Al menos 10 caracteres" autocomplete="new-password" minlength="10" maxlength="128" required>
+        </label>
+
+        <label class="campo-formulario">
+          <span class="etiqueta-campo">Confirma tu contraseña</span>
+          <input type="password" name="confirmar_contrasena" placeholder="Escribe de nuevo tu contraseña" autocomplete="new-password" minlength="10" maxlength="128" required>
+        </label>
+
+        <button class="boton-crear-cuenta" type="submit">Crear cuenta</button>
+      </form>
+      <p class="pregunta-cuenta">¿Ya tienes una cuenta?</p>
+      <div class="acciones-secundarias">
+        <a class="boton-secundario" href="{{ url_for('iniciar_sesion') }}">Iniciar sesión</a>
+        <a class="boton-secundario" href="{{ url_for('principal') }}">Ir al menú principal</a>
+      </div>
+    </section>
+
+    <!-- Panel visual que acompaña al formulario -->
+    <section class="panel-bienvenida" aria-label="Bienvenida">
+      <div class="contenido-bienvenida">
+        <img class="imagen-perfil" src="/static/ft_perfil.jpg" alt="Ilustración de perfil">
+        <h2>Bienvenido al equipo</h2>
+        <p class="texto-bienvenida">Elige tu foto de perfil.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

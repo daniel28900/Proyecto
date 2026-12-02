@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consulta el croquis orientativo y la ubicación del Deportivo Tepalcates en Chimalhuacán.">
+  <title>Croquis | Deportivo Tepalcates</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+  <style>
+    /* Colores y estilos base del croquis */
+    :root { /* Guarda valores reutilizables para los estilos */
+      --color-vino: #741f3a; /* Guarda un color reutilizable */
+      --color-vino-oscuro: #3d1725; /* Guarda un color reutilizable */
+      --color-dorado: #e4b83f; /* Guarda un color reutilizable */
+      --color-dorado-claro: #ffdf79; /* Guarda un color reutilizable */
+      --color-carbon: #141a19; /* Guarda un color reutilizable */
+      --color-superficie: #1d2925; /* Guarda un color reutilizable */
+      --color-tarjeta: #263630; /* Guarda un color reutilizable */
+      --color-cancha: #35664c; /* Guarda un color reutilizable */
+      --color-cancha-oscuro: #1c3b2d; /* Guarda un color reutilizable */
+      --color-crema: #f7f5ec; /* Guarda un color reutilizable */
+      --color-texto-suave: #cbd2cc; /* Guarda un color reutilizable */
+    } /* Cierra el bloque CSS */
+
+    * { /* Aplica esta regla a todos los elementos */
+      box-sizing: border-box; /* Incluye el borde dentro del tamano total */
+    } /* Cierra el bloque CSS */
+
+    body { /* Estilos para body */
+      margin: 0; /* Define el espacio exterior del elemento */
+      background: var(--color-carbon); /* Define el fondo del elemento */
+      color: var(--color-crema); /* Define el color del texto */
+      font-family: Arial, Helvetica, sans-serif; /* Elige el tipo de letra */
+    } /* Cierra el bloque CSS */
+
+    html { /* Estilos para html */
+      scroll-behavior: smooth; /* Controla la suavidad del desplazamiento */
+    } /* Cierra el bloque CSS */
+
+    a { /* Estilos para a */
+      color: inherit; /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .pagina-croquis { /* Estilos para .pagina-croquis */
+      width: min(1120px, 86%); /* Define el ancho del elemento */
+      margin: 0 auto; /* Define el espacio exterior del elemento */
+      padding: 58px 0 76px; /* Define el espacio interior del elemento */
+    } /* Cierra el bloque CSS */
+
+    .intro-croquis { /* Estilos para .intro-croquis */
+      position: relative; /* Define como se ubica el elemento en la pagina */
+      padding: clamp(26px, 4vw, 44px); /* Define el espacio interior del elemento */
+      border: 1px solid rgba(255, 223, 121, 0.15); /* Define el borde, su grosor y su color */
+      border-radius: 20px; /* Redondea las esquinas */
+      background: /* Define el fondo del elemento */
+        radial-gradient(ellipse at 92% 10%, rgba(116, 31, 58, 0.35), transparent 42%), /* Continua el selector o el valor CSS */
+        var(--color-superficie); /* Continua la regla CSS */
+    } /* Cierra el bloque CSS */
+
+    .intro-croquis { /* Estilos para .intro-croquis */
+      display: grid; /* Define como se acomodan los elementos */
+      grid-template-columns: minmax(0, 1fr) auto; /* Define las columnas de la cuadricula */
+      align-items: end; /* Alinea los elementos en el eje transversal */
+      gap: 30px; /* Define el espacio entre elementos */
+      margin-bottom: 34px; /* Define el espacio debajo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .etiqueta { /* Estilos para .etiqueta */
+      margin: 0 0 12px; /* Define el espacio exterior del elemento */
+      color: var(--color-dorado-claro); /* Define el color del texto */
+      font-size: 12px; /* Define el tamano de la letra */
+      font-weight: 800; /* Define el grosor de la letra */
+      letter-spacing: 2px; /* Define el espacio entre letras */
+      text-transform: uppercase; /* Cambia mayusculas y minusculas del texto */
+    } /* Cierra el bloque CSS */
+
+    h1, /* Continua el selector o el valor CSS */
+    h2, /* Continua el selector o el valor CSS */
+    p { /* Estilos para p */
+      margin-top: 0; /* Define el espacio encima del elemento */
+    } /* Cierra el bloque CSS */
+
+    h1 { /* Estilos para h1 */
+      margin-bottom: 14px; /* Define el espacio debajo del elemento */
+      font-size: clamp(36px, 6vw, 62px); /* Define el tamano de la letra */
+      letter-spacing: -2px; /* Define el espacio entre letras */
+      line-height: 1.04; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .intro-texto { /* Estilos para .intro-texto */
+      max-width: 670px; /* Limita el ancho maximo del elemento */
+      margin-bottom: 0; /* Define el espacio debajo del elemento */
+      color: var(--color-texto-suave); /* Define el color del texto */
+      font-size: 17px; /* Define el tamano de la letra */
+      line-height: 1.7; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .boton { /* Estilos para .boton */
+      display: inline-flex; /* Define como se acomodan los elementos */
+      min-height: 46px; /* Define la altura minima del elemento */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      justify-content: center; /* Alinea los elementos en el eje principal */
+      padding: 12px 19px; /* Define el espacio interior del elemento */
+      border: 1px solid var(--color-dorado); /* Define el borde, su grosor y su color */
+      border-radius: 4px; /* Redondea las esquinas */
+      background: var(--color-dorado); /* Define el fondo del elemento */
+      color: var(--color-vino-oscuro); /* Define el color del texto */
+      font-size: 14px; /* Define el tamano de la letra */
+      font-weight: 700; /* Define el grosor de la letra */
+      text-align: center; /* Alinea el texto */
+      text-decoration: none; /* Agrega o quita la linea decorativa del texto */
+      transition: background 0.2s ease, color 0.2s ease; /* Suaviza los cambios de estilo */
+    } /* Cierra el bloque CSS */
+
+    .boton:hover, /* Continua el selector o el valor CSS */
+    .boton:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
+      background: var(--color-dorado-claro); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .boton-contorno { /* Estilos para .boton-contorno */
+      background: transparent; /* Define el fondo del elemento */
+      color: var(--color-dorado-claro); /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .boton-contorno:hover, /* Continua el selector o el valor CSS */
+    .boton-contorno:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
+      background: var(--color-dorado); /* Define el fondo del elemento */
+      color: var(--color-vino-oscuro); /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .bloque-croquis, /* Continua el selector o el valor CSS */
+    .bloque-mapa { /* Estilos para .bloque-mapa */
+      margin-top: 28px; /* Define el espacio encima del elemento */
+      padding: clamp(20px, 4vw, 36px); /* Define el espacio interior del elemento */
+      border: 1px solid rgba(255, 223, 121, 0.16); /* Define el borde, su grosor y su color */
+      border-radius: 18px; /* Redondea las esquinas */
+      background: linear-gradient(145deg, rgba(38, 54, 48, 0.68), var(--color-superficie)); /* Define el fondo del elemento */
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14); /* Agrega una sombra alrededor del elemento */
+    } /* Cierra el bloque CSS */
+
+    /* Imagen del plano y lista de espacios deportivos */
+    .encabezado-bloque { /* Estilos para .encabezado-bloque */
+      display: flex; /* Define como se acomodan los elementos */
+      align-items: end; /* Alinea los elementos en el eje transversal */
+      justify-content: space-between; /* Alinea los elementos en el eje principal */
+      gap: 18px; /* Define el espacio entre elementos */
+      margin-bottom: 22px; /* Define el espacio debajo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .encabezado-bloque h2 { /* Estilos para .encabezado-bloque h2 */
+      margin-bottom: 7px; /* Define el espacio debajo del elemento */
+      font-size: clamp(24px, 3.2vw, 34px); /* Define el tamano de la letra */
+    } /* Cierra el bloque CSS */
+
+    .encabezado-bloque p, /* Continua el selector o el valor CSS */
+    .nota-croquis { /* Estilos para .nota-croquis */
+      margin-bottom: 0; /* Define el espacio debajo del elemento */
+      color: var(--color-texto-suave); /* Define el color del texto */
+      line-height: 1.6; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .plano-contenedor { /* Estilos para .plano-contenedor */
+      overflow: hidden; /* Controla el contenido que sale del elemento */
+      border: 5px solid rgba(228, 184, 63, 0.3); /* Define el borde, su grosor y su color */
+      border-radius: 12px; /* Redondea las esquinas */
+      background: var(--color-crema); /* Define el fondo del elemento */
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2); /* Agrega una sombra alrededor del elemento */
+    } /* Cierra el bloque CSS */
+
+    .bloque-croquis figure { /* Estilos para .bloque-croquis figure */
+      margin: 0; /* Define el espacio exterior del elemento */
+    } /* Cierra el bloque CSS */
+
+    .plano { /* Estilos para .plano */
+      display: block; /* Define como se acomodan los elementos */
+      width: 100%; /* Define el ancho del elemento */
+      height: auto; /* Define la altura del elemento */
+    } /* Cierra el bloque CSS */
+
+    .nota-croquis { /* Estilos para .nota-croquis */
+      margin-top: 16px; /* Define el espacio encima del elemento */
+      font-size: 13px; /* Define el tamano de la letra */
+    } /* Cierra el bloque CSS */
+
+    .lista-espacios { /* Estilos para .lista-espacios */
+      display: grid; /* Define como se acomodan los elementos */
+      grid-template-columns: repeat(4, minmax(0, 1fr)); /* Define las columnas de la cuadricula */
+      gap: 14px; /* Define el espacio entre elementos */
+      margin-top: 22px; /* Define el espacio encima del elemento */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-espacio { /* Estilos para .tarjeta-espacio */
+      padding: 17px; /* Define el espacio interior del elemento */
+      border: 1px solid rgba(255, 223, 121, 0.14); /* Define el borde, su grosor y su color */
+      border-radius: 12px; /* Redondea las esquinas */
+      background: var(--color-tarjeta); /* Define el fondo del elemento */
+      transition: transform 0.2s ease, border-color 0.2s ease; /* Suaviza los cambios de estilo */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-espacio:hover { /* Aplica el estilo al pasar el cursor */
+      transform: translateY(-3px); /* Mueve o cambia la forma del elemento */
+      border-color: rgba(255, 223, 121, 0.45); /* Define el color del borde */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-espacio h3 { /* Estilos para .tarjeta-espacio h3 */
+      margin: 0 0 8px; /* Define el espacio exterior del elemento */
+      color: var(--color-dorado-claro); /* Define el color del texto */
+      font-size: 16px; /* Define el tamano de la letra */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-espacio p { /* Estilos para .tarjeta-espacio p */
+      margin: 0; /* Define el espacio exterior del elemento */
+      color: var(--color-texto-suave); /* Define el color del texto */
+      font-size: 14px; /* Define el tamano de la letra */
+      line-height: 1.5; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .mapa-marco { /* Estilos para .mapa-marco */
+      overflow: hidden; /* Controla el contenido que sale del elemento */
+      min-height: 400px; /* Define la altura minima del elemento */
+      border: 1px solid rgba(255, 223, 121, 0.2); /* Define el borde, su grosor y su color */
+      border-radius: 12px; /* Redondea las esquinas */
+      background: var(--color-carbon); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    /* Marco adaptable para el mapa de Google */
+    .mapa-marco iframe { /* Estilos para .mapa-marco iframe */
+      display: block; /* Define como se acomodan los elementos */
+      width: 100%; /* Define el ancho del elemento */
+      height: 440px; /* Define la altura del elemento */
+      border: 0; /* Define el borde, su grosor y su color */
+    } /* Cierra el bloque CSS */
+
+    .mapa-pie { /* Estilos para .mapa-pie */
+      display: flex; /* Define como se acomodan los elementos */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      justify-content: space-between; /* Alinea los elementos en el eje principal */
+      gap: 18px; /* Define el espacio entre elementos */
+      margin-top: 17px; /* Define el espacio encima del elemento */
+    } /* Cierra el bloque CSS */
+
+    .mapa-pie p { /* Estilos para .mapa-pie p */
+      margin: 0; /* Define el espacio exterior del elemento */
+      color: var(--color-texto-suave); /* Define el color del texto */
+      line-height: 1.6; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .mapa-acciones { /* Estilos para .mapa-acciones */
+      display: flex; /* Define como se acomodan los elementos */
+      flex-wrap: wrap; /* Permite que los elementos flexibles pasen a otra fila */
+      gap: 10px; /* Define el espacio entre elementos */
+    } /* Cierra el bloque CSS */
+
+    .pie-pagina { /* Estilos para .pie-pagina */
+      padding: 23px 7%; /* Define el espacio interior del elemento */
+      border-top: 1px solid rgba(255, 223, 121, 0.16); /* Define el borde superior */
+      background: var(--color-vino-oscuro); /* Define el fondo del elemento */
+      color: var(--color-texto-suave); /* Define el color del texto */
+      font-size: 13px; /* Define el tamano de la letra */
+      text-align: center; /* Alinea el texto */
+    } /* Cierra el bloque CSS */
+
+    /* Acomodo del croquis y el mapa en pantallas pequeñas */
+    @media (max-width: 760px) { /* Aplica estos estilos hasta 760 px de ancho */
+      .pagina-croquis { /* Estilos para .pagina-croquis */
+        width: 90%; /* Define el ancho del elemento */
+        padding-top: 42px; /* Define el espacio interior de arriba */
+      } /* Cierra el bloque CSS */
+
+      .intro-croquis { /* Estilos para .intro-croquis */
+        grid-template-columns: 1fr; /* Define las columnas de la cuadricula */
+        align-items: start; /* Alinea los elementos en el eje transversal */
+      } /* Cierra el bloque CSS */
+
+      .intro-croquis .boton { /* Estilos para .intro-croquis .boton */
+        justify-self: start; /* Alinea este elemento dentro de su espacio */
+      } /* Cierra el bloque CSS */
+
+      .lista-espacios { /* Estilos para .lista-espacios */
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Define las columnas de la cuadricula */
+      } /* Cierra el bloque CSS */
+
+      .encabezado-bloque, /* Continua el selector o el valor CSS */
+      .mapa-pie { /* Estilos para .mapa-pie */
+        align-items: flex-start; /* Alinea los elementos en el eje transversal */
+        flex-direction: column; /* Define la direccion de los elementos flexibles */
+      } /* Cierra el bloque CSS */
+
+      .mapa-marco, /* Continua el selector o el valor CSS */
+      .mapa-marco iframe { /* Estilos para .mapa-marco iframe */
+        min-height: 350px; /* Define la altura minima del elemento */
+        height: 350px; /* Define la altura del elemento */
+      } /* Cierra el bloque CSS */
+    } /* Cierra el bloque CSS */
+
+    @media (max-width: 440px) { /* Aplica estos estilos hasta 440 px de ancho */
+      .lista-espacios { /* Estilos para .lista-espacios */
+        grid-template-columns: 1fr; /* Define las columnas de la cuadricula */
+      } /* Cierra el bloque CSS */
+
+      .plano-contenedor { /* Estilos para .plano-contenedor */
+        overflow-x: auto; /* Controla el contenido que sobresale a los lados */
+      } /* Cierra el bloque CSS */
+
+      .plano { /* Estilos para .plano */
+        width: 700px; /* Define el ancho del elemento */
+        max-width: none; /* Limita el ancho maximo del elemento */
+      } /* Cierra el bloque CSS */
+    } /* Cierra el bloque CSS */
+  </style>
+</head>
+<body>
+  {% include "_site_navigation.html" %}
+
+  <main class="pagina-croquis">
+    <!-- Presentación y acceso directo al mapa -->
+    <section class="intro-croquis" aria-labelledby="titulo-croquis">
+      <div>
+        <p class="etiqueta">Explora Cómo esta estructurado el deportivo teplcates</p>
+        <h1 id="titulo-croquis">Croquis del deportivo</h1>
+        <p class="intro-texto">
+          Ubica de manera sencilla algunas de las áreas deportyivas de Tepalcate.
+          El esquema es una guía visual; más abajo puedes consultar la ubicación 
+          del deportivo directamente en Google Maps.
+        </p>
+      </div>
+      <a class="boton" href="#mapa">Ver ubicación en el mapa</a>
+    </section>
+
+    <!-- Plano del deportivo y descripción de sus espacios -->
+    <section class="bloque-croquis" aria-labelledby="titulo-plano">
+      <div class="encabezado-bloque">
+        <div>
+          <p class="etiqueta">Guía de espacios</p>
+          <h2 id="titulo-plano">Un lugar para cada deporte</h2>
+          <p>Un esquema general para orientarte antes de tu visita.</p>
+        </div>
+      </div>
+
+      <figure>
+        <div class="plano-contenedor">
+          <img
+            class="plano"
+            src="{{ url_for('static', filename='croquis.jpg') }}"
+            alt="Croquis orientativo de las áreas deportivas del Deportivo Tepalcates">
+        </div>
+        <figcaption class="nota-croquis">
+          Esquema ilustrativo, no está a escala y si reprecenta las posiciones exacta.
+          La disponibilidad de las instalaciones puede variar según las actividades.
+        </figcaption>
+      </figure>
+
+      <div class="lista-espacios">
+        <article class="tarjeta-espacio">
+          <h3>Alberca</h3>
+          <p>Consulta las actividades acuáticas y la disponibilidad en el deportivo.</p>
+        </article>
+        <article class="tarjeta-espacio">
+          <h3>Canchas</h3>
+          <p>Espacios para practicar basquetbol y otras actividades deportivas.</p>
+        </article>
+        <article class="tarjeta-espacio">
+          <h3>Gimnasio y boxeo</h3>
+          <p>Áreas para entrenar, activarte y participar en clases deportivas.</p>
+        </article>
+        <article class="tarjeta-espacio">
+          <h3>Estadio</h3>
+          <p>Instalaciones para disfrutar el deporte y mantenerte en movimiento.</p>
+        </article>
+        <article class="tarjeta-espacio">
+          <h3>Pista</h3>
+          <p>Una pista donde se puede entrenar movimiento motriz y desarrollar una buena condicion fisica</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Mapa de Google con botones para rutas y tráfico -->
+    <section class="bloque-mapa" id="mapa" aria-labelledby="titulo-mapa">
+      <div class="encabezado-bloque">
+        <div>
+          <p class="etiqueta">Cómo llegar</p>
+          <h2 id="titulo-mapa">Deportivo Tepalcates en Google Maps</h2>
+          <p>Consulta el mapa actualizado y revisa las condiciones de tráfico antes de salir.</p>
+        </div>
+      </div>
+      <div class="mapa-marco">
+        <iframe
+          title="Mapa de Google Maps del Deportivo Tepalcates en Chimalhuacán"
+          src="https://maps.google.com/maps?q=Deportivo%20Tepalcates%2C%20Chimalhuac%C3%A1n%2C%20Estado%20de%20M%C3%A9xico&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="mapa-pie">
+        <p>El mapa es proporcionado por Google. Abre Google Maps para consultar rutas tiempo real.</p>
+        <div class="mapa-acciones">
+          <a
+            class="boton boton-contorno"
+            href="https://www.google.com/maps?layer=t&amp;q=Deportivo+Tepalcates%2C+Chimalhuac%C3%A1n%2C+Estado+de+M%C3%A9xico"
+            target="_blank"
+            rel="noopener noreferrer">
+            Ver mapa en tiempo real
+          </a>
+          <a
+            class="boton"
+            href="https://www.google.com/maps/dir/?api=1&amp;destination=Deportivo%20Tepalcates%2C%20Chimalhuac%C3%A1n%2C%20Estado%20de%20M%C3%A9xico"
+            target="_blank"
+            rel="noopener noreferrer">
+            Abrir rutas en Google Maps
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    Deportivo Tepalcates · Chimalhuacán · Deporte y comunidad
+  </footer>
+</body>
+</html>

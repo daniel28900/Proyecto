@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil | {{ usuario["name"] }}</title>
+  <style>
+    body { /* Estilos para body */
+        background: #121212; /* Define el fondo del elemento */ 
+        color: #ffffff; /* Define el color del texto */
+        font-family: Arial, Helvetica, sans-serif; /* Elige el tipo de letra */
+    } /* Cierra el bloque CSS */
+    /* Cabecera superior del perfil */
+    .cabecera-perfil { /* Estilos para .cabecera-perfil */
+        background: #c8c8c8; /* Define el fondo del elemento */ 
+        height: 160px; /* Define la altura del elemento */ 
+        padding: 20px; /* Define el espacio interior del elemento */ 
+        display: flex; /* Define como se acomodan los elementos */ 
+        justify-content: flex-end  /* Alinea los elementos en el eje principal */
+    } /* Cierra el bloque CSS */
+    .zona-agregar-imagen { /* Estilos para .zona-agregar-imagen */ 
+        display: flex; /* Define como se acomodan los elementos */
+        flex-direction: column; /* Define la direccion de los elementos flexibles */
+        align-items: center /* Alinea los elementos en el eje transversal */
+    }     /* Cierra el bloque CSS */
+    /* Datos básicos de la cuenta */
+    .datos-perfil { /* Estilos para .datos-perfil */
+        background: #7c7d80; /* Define el fondo del elemento */
+        padding: 15px 30px 30px /* Define el espacio interior del elemento */
+    } /* Cierra el bloque CSS */
+    .datos-basicos-perfil { /* Estilos para .datos-basicos-perfil */
+        display: flex; /* Define como se acomodan los elementos */
+        gap: 25px /* Define el espacio entre elementos */
+    } /* Cierra el bloque CSS */
+    .foto-perfil { /* Estilos para .foto-perfil */
+        width: 130px; /* Define el ancho del elemento */
+        height: 130px; /* Define la altura del elemento */
+        border-radius: 50%; /* Redondea las esquinas */
+        background: #a6ac9c; /* Define el fondo del elemento */
+        margin-top: -80px; /* Define el espacio encima del elemento */
+        display: flex; /* Define como se acomodan los elementos */
+        align-items: flex-end; /* Alinea los elementos en el eje transversal */
+        justify-content: center; /* Alinea los elementos en el eje principal */
+        overflow: hidden; /* Controla el contenido que sale del elemento */
+        flex-shrink: 0; /* Controla cuanto puede reducirse el elemento flexible */
+        cursor: pointer /* Cambia el cursor al pasar por el elemento */
+    } /* Cierra el bloque CSS */
+    .nombre-perfil { /* Estilos para .nombre-perfil */
+        font-size: 1.3rem; /* Define el tamano de la letra */
+        margin-top: -50px; /* Define el espacio encima del elemento */
+        margin-bottom: 20px /* Define el espacio debajo del elemento */
+    } /* Cierra el bloque CSS */
+    .estadisticas-perfil { /* Estilos para .estadisticas-perfil */
+        display: flex; /* Define como se acomodan los elementos */
+        gap: 45px; /* Define el espacio entre elementos */
+        text-align: center /* Alinea el texto */
+    } /* Cierra el bloque CSS */
+    .estadisticas-perfil b { /* Estilos para .estadisticas-perfil b */
+        display: block; /* Define como se acomodan los elementos */
+        font-size: 1.1rem /* Define el tamano de la letra */
+    } /* Cierra el bloque CSS */
+    .correo-perfil { margin: 25px 0 0 20px; /* Define el espacio exterior del elemento */ }
+    .aviso-perfil { /* Estilos para .aviso-perfil */
+        max-width: 1000px; /* Limita el ancho maximo del elemento */
+        margin: 20px auto 0; /* Define el espacio exterior del elemento */
+        padding: 14px 18px; /* Define el espacio interior del elemento */
+        border-radius: 6px; /* Redondea las esquinas */
+        background: #dcebd4; /* Define el fondo del elemento */
+        color: #263b25; /* Define el color del texto */
+        font-weight: bold; /* Define el grosor de la letra */
+    } /* Cierra el bloque CSS */
+
+    /* Acciones y publicaciones del perfil */
+    main { /* Estilos para main */
+        max-width: 1000px; /* Limita el ancho maximo del elemento */
+        margin: 0 auto; /* Define el espacio exterior del elemento */
+        padding: 25px 15px /* Define el espacio interior del elemento */
+    } /* Cierra el bloque CSS */
+    .acciones-perfil { /* Estilos para .acciones-perfil */
+        display: grid; /* Define como se acomodan los elementos */
+        grid-template-columns: 1fr 1fr; /* Define las columnas de la cuadricula */
+        gap: 12px; /* Define el espacio entre elementos */
+        margin-bottom: 20px /* Define el espacio debajo del elemento */
+    } /* Cierra el bloque CSS */
+    .acciones-perfil button, /* Continua el selector o el valor CSS */
+    .acciones-perfil a { /* Estilos para .acciones-perfil a */
+        display: block; /* Define como se acomodan los elementos */
+        background: #adb898; /* Define el fondo del elemento */
+        color: #fff; /* Define el color del texto */
+        border: none; /* Define el borde, su grosor y su color */
+        padding: 12px; /* Define el espacio interior del elemento */
+        font-size: 1rem; /* Define el tamano de la letra */
+        font-weight: bold; /* Define el grosor de la letra */
+        text-align: center; /* Alinea el texto */
+        text-decoration: none; /* Agrega o quita la linea decorativa del texto */
+        cursor: pointer; /* Cambia el cursor al pasar por el elemento */
+    } /* Cierra el bloque CSS */
+    .acciones-perfil a { /* Estilos para .acciones-perfil a */
+        background: #475b3a; /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+    .acciones-perfil form { /* Estilos para .acciones-perfil form */
+        margin: 0; /* Define el espacio exterior del elemento */
+    } /* Cierra el bloque CSS */
+    .acciones-perfil form button { /* Estilos para .acciones-perfil form button */
+        width: 100%; /* Define el ancho del elemento */
+    } /* Cierra el bloque CSS */
+    nav { /* Estilos para nav */
+        display: grid; /* Define como se acomodan los elementos */
+        grid-template-columns: repeat(4, 1fr); /* Define las columnas de la cuadricula */
+        border-bottom: 1px solid #26282c; /* Define el borde inferior */
+        padding-bottom: 10px; /* Define el espacio interior de abajo */
+        margin-bottom: 15px /* Define el espacio debajo del elemento */
+    } /* Cierra el bloque CSS */
+    .pestanas-perfil button { /* Estilos para .pestanas-perfil button */
+        background: none; /* Define el fondo del elemento */
+        border: none; /* Define el borde, su grosor y su color */
+        color: #7c7d80; /* Define el color del texto */
+        display: flex; /* Define como se acomodan los elementos */
+        justify-content: center /* Alinea los elementos en el eje principal */
+    } /* Cierra el bloque CSS */
+    .rejilla-publicaciones { /* Estilos para .rejilla-publicaciones */
+        display: grid; /* Define como se acomodan los elementos */
+        grid-template-columns: repeat(3, 1fr); /* Define las columnas de la cuadricula */
+        gap: 12px /* Define el espacio entre elementos */
+    } /* Cierra el bloque CSS */
+    .aviso-sin-publicaciones { /* Estilos para .aviso-sin-publicaciones */
+        grid-column: 1 / -1; /* Define las columnas que ocupa el elemento */
+        text-align: center; /* Alinea el texto */
+        padding: 50px; /* Define el espacio interior del elemento */
+        color: #7c7d80; /* Define el color del texto */
+        border: 2px dashed #26282c /* Define el borde, su grosor y su color */
+    } /* Cierra el bloque CSS */
+
+    body { /* Estilos para body */
+        margin: 0; /* Define el espacio exterior del elemento */
+        background: /* Define el fondo del elemento */
+            radial-gradient(ellipse at 82% 10%, rgba(116, 31, 58, 0.18), transparent 34%), /* Continua el selector o el valor CSS */
+            #141a19; /* Continua la regla CSS */
+        color: #f7f5ec; /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .cabecera-perfil { /* Estilos para .cabecera-perfil */
+        min-height: 210px; /* Define la altura minima del elemento */
+        align-items: flex-start; /* Alinea los elementos en el eje transversal */
+        background: /* Define el fondo del elemento */
+            linear-gradient(110deg, rgba(61, 23, 37, 0.92), rgba(20, 26, 25, 0.42)), /* Continua el selector o el valor CSS */
+            url("{{ url_for('static', filename='fondo_sesion.jpg') }}") center 45% / cover; /* Continua la regla CSS */
+    } /* Cierra el bloque CSS */
+
+    .datos-perfil { /* Estilos para .datos-perfil */
+        background: #1d2925; /* Define el fondo del elemento */
+        border-bottom: 1px solid rgba(255, 223, 121, 0.14); /* Define el borde inferior */
+    } /* Cierra el bloque CSS */
+
+    .foto-perfil { /* Estilos para .foto-perfil */
+        border: 4px solid #e4b83f; /* Define el borde, su grosor y su color */
+        background: #263630; /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .nombre-perfil { /* Estilos para .nombre-perfil */
+        color: #ffdf79; /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    main { /* Estilos para main */
+        width: min(100%, 1050px); /* Define el ancho del elemento */
+        padding: 34px 20px 60px; /* Define el espacio interior del elemento */
+    } /* Cierra el bloque CSS */
+
+    .acciones-perfil { /* Estilos para .acciones-perfil */
+        gap: 14px; /* Define el espacio entre elementos */
+    } /* Cierra el bloque CSS */
+
+    .acciones-perfil button, /* Continua el selector o el valor CSS */
+    .acciones-perfil a { /* Estilos para .acciones-perfil a */
+        border-radius: 9px; /* Redondea las esquinas */
+        background: #263630; /* Define el fondo del elemento */
+        color: #f7f5ec; /* Define el color del texto */
+        transition: transform 0.18s ease, background 0.18s ease; /* Suaviza los cambios de estilo */
+    } /* Cierra el bloque CSS */
+
+    .acciones-perfil a, /* Continua el selector o el valor CSS */
+    .acciones-perfil form button { /* Estilos para .acciones-perfil form button */
+        background: #741f3a; /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .acciones-perfil button:hover, /* Continua el selector o el valor CSS */
+    .acciones-perfil a:hover { /* Aplica el estilo al pasar el cursor */
+        transform: translateY(-2px); /* Mueve o cambia la forma del elemento */
+        background: #35664c; /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .pestanas-perfil { /* Estilos para .pestanas-perfil */
+        border-color: rgba(255, 223, 121, 0.2); /* Define el color del borde */
+    } /* Cierra el bloque CSS */
+
+    .pestanas-perfil button { /* Estilos para .pestanas-perfil button */
+        min-height: 48px; /* Define la altura minima del elemento */
+        color: #cbd2cc; /* Define el color del texto */
+        cursor: pointer; /* Cambia el cursor al pasar por el elemento */
+    } /* Cierra el bloque CSS */
+
+    .rejilla-publicaciones { /* Estilos para .rejilla-publicaciones */
+        gap: 16px; /* Define el espacio entre elementos */
+    } /* Cierra el bloque CSS */
+
+    .aviso-sin-publicaciones { /* Estilos para .aviso-sin-publicaciones */
+        border-color: rgba(255, 223, 121, 0.25); /* Define el color del borde */
+        border-radius: 12px; /* Redondea las esquinas */
+    } /* Cierra el bloque CSS */
+
+    @media (max-width: 600px) { /* Aplica estos estilos hasta 600 px de ancho */
+        .datos-basicos-perfil { /* Estilos para .datos-basicos-perfil */
+            flex-wrap: wrap; /* Permite que los elementos flexibles pasen a otra fila */
+            gap: 14px; /* Define el espacio entre elementos */
+        } /* Cierra el bloque CSS */
+
+        .nombre-perfil { /* Estilos para .nombre-perfil */
+            margin-top: 0; /* Define el espacio encima del elemento */
+        } /* Cierra el bloque CSS */
+
+        .estadisticas-perfil { /* Estilos para .estadisticas-perfil */
+            gap: 22px; /* Define el espacio entre elementos */
+        } /* Cierra el bloque CSS */
+
+        .acciones-perfil { /* Estilos para .acciones-perfil */
+            grid-template-columns: 1fr; /* Define las columnas de la cuadricula */
+        } /* Cierra el bloque CSS */
+    } /* Cierra el bloque CSS */
+  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+</head>
+<body>
+  {% include "_site_navigation.html" %}
+  <header class="cabecera-perfil">
+    <div class="zona-agregar-imagen">
+      <!-- Icono decorativo de cámara -->
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+      <circle cx="12" cy="13" r="4"/>
+      </svg> 
+      <p>añade una imagen</p>
+    </div>
+  </header>
+  <section class="datos-perfil">
+    <div class="datos-basicos-perfil">
+      <div class="foto-perfil"></div>
+      <div>
+        <h1 class="nombre-perfil">{{ usuario["name"] }}</h1>
+        {% if usuario["role"] == "admin" %}
+          <p>Administrador</p>
+        {% endif %}
+        <div class="estadisticas-perfil">
+          <div><b>0</b>publicaciones</div>
+          <div><b>0</b>eventos</div>
+        </div>
+      </div>
+    </div>
+    <p class="correo-perfil">{{ usuario["email"] }}</p>
+  </section>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="aviso-perfil {{ category }}" role="status">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+    <!-- Acciones disponibles para la cuenta -->
+    <div class="acciones-perfil">
+      <button>editar perfil</button>
+      <button>añadir publicación</button>
+      {% if usuario["role"] == "admin" %}
+        <a href="{{ url_for('invitaciones_admin') }}">Generar invitación</a>
+      {% endif %}
+      <form method="post" action="{{ url_for('cerrar_sesion') }}">
+        <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
+        <button type="submit">Cerrar sesión</button>
+      </form>
+    </div>
+    <!-- Iconos que representan las pestañas del perfil -->
+    <nav class="pestanas-perfil">
+      <button>
+        <!-- Vista de publicaciones -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 3h4v4H3zm7 0h4v4h-4zm7 0h4v4h-4zM3 10h4v4H3zm7 0h4v4h-4zm7 0h4v4h-4zM3 17h4v4H3zm7 0h4v4h-4zm7 0h4v4h-4z"/>
+        </svg>
+      </button>
+      <button>
+        <!-- Vista de videos -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <polygon points="10 8 16 12 10 16" fill="currentColor"/>
+        </svg>
+      </button>
+      <button>
+        <!-- Vista de eventos -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <path d="M16 2v4M8 2v4M3 10h18"/>
+        </svg>
+      </button>
+      <button>
+        <!-- Vista de la cuenta -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="4"/>
+            <circle cx="12" cy="8" r="3"/>
+            <path d="M6 20v-1a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v1"/>
+        </svg>
+      </button>
+    </nav>
+    <div class="rejilla-publicaciones">
+      <div class="aviso-sin-publicaciones">Sin publicaciones</div>
+    </div>
+  </main>
+</body>
+</html>

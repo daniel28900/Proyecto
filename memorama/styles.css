@@ -1,0 +1,238 @@
+/* Fondo y zona principal del juego */
+body { /* Estilos para body */
+    margin: 0; /* Define el espacio exterior del elemento */
+    min-height: 100vh; /* Define la altura minima del elemento */
+    background: #ffefc7; /* Define el fondo del elemento */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Elige el tipo de letra */
+    color: #f7f7f2; /* Define el color del texto */
+} /* Cierra el bloque CSS */
+
+.area-juego { /* Estilos para .area-juego */
+    display: flex; /* Define como se acomodan los elementos */
+    justify-content: center; /* Alinea los elementos en el eje principal */
+    align-items: center; /* Alinea los elementos en el eje transversal */
+    min-height: calc(100vh - 80px); /* Define la altura minima del elemento */
+    padding: 30px 20px; /* Define el espacio interior del elemento */
+    box-sizing: border-box; /* Incluye el borde dentro del tamano total */
+} /* Cierra el bloque CSS */
+
+.contenedor-juego { /* Estilos para .contenedor-juego */
+    display: flex; /* Define como se acomodan los elementos */
+    align-items: center; /* Alinea los elementos en el eje transversal */
+    background: #011b2f; /* Define el fondo del elemento */
+    border:1px solid rgba(1, 27, 47, 0.3); /* Define el borde, su grosor y su color */
+    border-radius: 24px; /* Redondea las esquinas */
+    box-shadow: 0 18px 40px rgba(1, 27, 47, 0.18); /* Agrega una sombra alrededor del elemento */
+    padding: 22px; /* Define el espacio interior del elemento */
+    gap: 24px; /* Define el espacio entre elementos */
+} /* Cierra el bloque CSS */
+
+.marco-tablero { /* Estilos para .marco-tablero */
+    background:#003F66; /* Define el fondo del elemento */
+    border-radius: 18px; /* Redondea las esquinas */
+    padding: 18px 18px 12px; /* Define el espacio interior del elemento */
+    border: 1px solid rgba(255, 239, 199, 0.12); /* Define el borde, su grosor y su color */
+} /* Cierra el bloque CSS */
+
+h1 { /* Estilos para h1 */
+    margin: 0 0 18px; /* Define el espacio exterior del elemento */
+    text-align: center; /* Alinea el texto */
+    font-size: clamp(2.4rem, 3vw, 3.2rem); /* Define el tamano de la letra */
+    line-height: 1.1; /* Define la separacion entre renglones */
+    letter-spacing: 1px; /* Define el espacio entre letras */
+    color: #ffefc7; /* Define el color del texto */
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Agrega sombra al texto */
+} /* Cierra el bloque CSS */
+
+/* Distribución de las tarjetas del tablero */
+.tablero { /* Estilos para .tablero */
+    border-spacing: 10px; /* Define el espacio entre celdas de una tabla */
+} /* Cierra el bloque CSS */
+
+.tablero button { /* Estilos para .tablero button */
+    height: 100px; /* Define la altura del elemento */
+    width: 100px; /* Define el ancho del elemento */
+    font-size: 40px; /* Define el tamano de la letra */
+    color:#011B2F; /* Define el color del texto */
+    font-weight: bold; /* Define el grosor de la letra */
+    border: 2px solid rgba(1, 27, 47, 0.25); /* Define el borde, su grosor y su color */
+    border-radius: 16px; /* Redondea las esquinas */
+    background: #FFB915; /* Define el fondo del elemento */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12); /* Agrega una sombra alrededor del elemento */
+    transition: transform 0.15s ease, box-shadow 0.15s ease; /* Suaviza los cambios de estilo */
+} /* Cierra el bloque CSS */
+
+.tablero button:hover { /* Aplica el estilo al pasar el cursor */
+    cursor: pointer; /* Cambia el cursor al pasar por el elemento */
+    transform: translateY(-2px); /* Mueve o cambia la forma del elemento */
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.18); /* Agrega una sombra alrededor del elemento */
+} /* Cierra el bloque CSS */
+
+/* Espacio para los marcadores de la partida */
+.panel-estadisticas { /* Estilos para .panel-estadisticas */
+    width: 250px; /* Define el ancho del elemento */
+    background: transparent; /* Define el fondo del elemento */
+    border: none; /* Define el borde, su grosor y su color */
+    border-radius: 18px; /* Redondea las esquinas */
+    padding: 14px 16px 18px; /* Define el espacio interior del elemento */
+    box-shadow: none; /* Agrega una sombra alrededor del elemento */
+} /* Cierra el bloque CSS */
+
+.estadisticas { /* Estilos para .estadisticas */
+    background: #FFD358; /* Define el fondo del elemento */
+    border: 1px solid rgba(1, 27, 47, 0.15); /* Define el borde, su grosor y su color */
+    min-height: 92px; /* Define la altura minima del elemento */
+    border-radius: 12px; /* Redondea las esquinas */
+    padding: 12px 16px; /* Define el espacio interior del elemento */
+    box-sizing: border-box; /* Incluye el borde dentro del tamano total */
+    margin: 14px 0; /* Define el espacio exterior del elemento */
+    display: flex; /* Define como se acomodan los elementos */
+    align-items: center; /* Alinea los elementos en el eje transversal */
+    font-size: 1.05rem; /* Define el tamano de la letra */
+    color:#011B2F; /* Define el color del texto */
+} /* Cierra el bloque CSS */
+
+.boton-reiniciar { /* Estilos para .boton-reiniciar */
+    width: 100%; /* Define el ancho del elemento */
+    height: 54px; /* Define la altura del elemento */
+    font-size: 18px; /* Define el tamano de la letra */
+    border: 2px solid rgba(255, 239, 199, 0.18); /* Define el borde, su grosor y su color */
+    border-radius: 14px; /* Redondea las esquinas */
+    background: #003F66; /* Define el fondo del elemento */
+    color: #FFEFC7; /* Define el color del texto */
+    margin-top: 18px; /* Define el espacio encima del elemento */
+    font-weight: 900; /* Define el grosor de la letra */
+    cursor: pointer; /* Cambia el cursor al pasar por el elemento */
+    box-shadow: 0 10px 22px rgba(1, 27, 47, 0.35); /* Agrega una sombra alrededor del elemento */
+    transition: all 0.2s ease; /* Suaviza los cambios de estilo */
+} /* Cierra el bloque CSS */
+
+.boton-reiniciar:hover { /* Aplica el estilo al pasar el cursor */
+    transform: translateY(-2px) scale(1.02); /* Mueve o cambia la forma del elemento */
+    box-shadow: 0 14px 28px rgba(1, 27, 47, 0.45); /* Agrega una sombra alrededor del elemento */
+} /* Cierra el bloque CSS */
+
+footer { /* Estilos para footer */
+    text-align: center; /* Alinea el texto */
+    color: #ffeec7; /* Define el color del texto */
+    font-weight: 600; /* Define el grosor de la letra */
+    letter-spacing: 0.5px; /* Define el espacio entre letras */
+    padding-bottom: 18px; /* Define el espacio interior de abajo */
+} /* Cierra el bloque CSS */
+
+img { /* Estilos para img */
+    width: 78%; /* Define el ancho del elemento */
+    display: block; /* Define como se acomodan los elementos */
+    margin: 0 auto; /* Define el espacio exterior del elemento */
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2)); /* Aplica un efecto visual */
+} /* Cierra el bloque CSS */
+
+body { /* Estilos para body */
+    background: /* Define el fondo del elemento */
+        radial-gradient(ellipse at 82% 12%, rgba(116, 31, 58, 0.2), transparent 34%), /* Continua el selector o el valor CSS */
+        #141a19; /* Continua la regla CSS */
+} /* Cierra el bloque CSS */
+
+.area-juego { /* Estilos para .area-juego */
+    min-height: calc(100vh - 82px); /* Define la altura minima del elemento */
+} /* Cierra el bloque CSS */
+
+.contenedor-juego { /* Estilos para .contenedor-juego */
+    width: min(100%, 1120px); /* Define el ancho del elemento */
+    justify-content: center; /* Alinea los elementos en el eje principal */
+    flex-wrap: wrap; /* Permite que los elementos flexibles pasen a otra fila */
+    padding: clamp(16px, 3vw, 30px); /* Define el espacio interior del elemento */
+    gap: clamp(16px, 3vw, 30px); /* Define el espacio entre elementos */
+    border: 1px solid rgba(255, 223, 121, 0.16); /* Define el borde, su grosor y su color */
+    border-radius: 22px; /* Redondea las esquinas */
+    background: linear-gradient(145deg, #1d2925, #3d1725); /* Define el fondo del elemento */
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28); /* Agrega una sombra alrededor del elemento */
+} /* Cierra el bloque CSS */
+
+.marco-tablero { /* Estilos para .marco-tablero */
+    padding: clamp(15px, 2.5vw, 24px); /* Define el espacio interior del elemento */
+    border: 1px solid rgba(255, 223, 121, 0.16); /* Define el borde, su grosor y su color */
+    border-radius: 18px; /* Redondea las esquinas */
+    background: #263630; /* Define el fondo del elemento */
+} /* Cierra el bloque CSS */
+
+h1 { /* Estilos para h1 */
+    font-size: clamp(1.8rem, 3.5vw, 3rem); /* Define el tamano de la letra */
+} /* Cierra el bloque CSS */
+
+.tablero { /* Estilos para .tablero */
+    width: 100%; /* Define el ancho del elemento */
+    border-spacing: clamp(5px, 1vw, 10px); /* Define el espacio entre celdas de una tabla */
+} /* Cierra el bloque CSS */
+
+.tablero td { /* Estilos para .tablero td */
+    padding: 0; /* Define el espacio interior del elemento */
+} /* Cierra el bloque CSS */
+
+.tablero button { /* Estilos para .tablero button */
+    width: clamp(58px, 10vw, 100px); /* Define el ancho del elemento */
+    height: clamp(58px, 10vw, 100px); /* Define la altura del elemento */
+    border: 2px solid rgba(61, 23, 37, 0.24); /* Define el borde, su grosor y su color */
+    border-radius: 15px; /* Redondea las esquinas */
+    background: #e4b83f; /* Define el fondo del elemento */
+} /* Cierra el bloque CSS */
+
+.tablero button img { /* Estilos para .tablero button img */
+    width: 78%; /* Define el ancho del elemento */
+    max-height: 78%; /* Limita la altura maxima del elemento */
+    object-fit: contain; /* Ajusta la imagen dentro de su espacio */
+} /* Cierra el bloque CSS */
+
+.panel-estadisticas { /* Estilos para .panel-estadisticas */
+    width: min(100%, 250px); /* Define el ancho del elemento */
+} /* Cierra el bloque CSS */
+
+.estadisticas { /* Estilos para .estadisticas */
+    border: 1px solid rgba(61, 23, 37, 0.12); /* Define el borde, su grosor y su color */
+    background: #f7f5ec; /* Define el fondo del elemento */
+} /* Cierra el bloque CSS */
+
+.boton-reiniciar { /* Estilos para .boton-reiniciar */
+    border-color: var(--color-dorado, #e4b83f); /* Define el color del borde */
+    background: #741f3a; /* Define el fondo del elemento */
+    color: #f7f5ec; /* Define el color del texto */
+} /* Cierra el bloque CSS */
+
+.boton-reiniciar:hover { /* Aplica el estilo al pasar el cursor */
+    background: #8d2b4a; /* Define el fondo del elemento */
+} /* Cierra el bloque CSS */
+
+footer { /* Estilos para footer */
+    padding: 22px 7%; /* Define el espacio interior del elemento */
+    color: #cbd2cc; /* Define el color del texto */
+} /* Cierra el bloque CSS */
+
+/* Acomodo del tablero en pantallas pequeñas */
+@media (max-width: 650px) { /* Aplica estos estilos hasta 650 px de ancho */
+    .area-juego { /* Estilos para .area-juego */
+        padding: 22px 10px; /* Define el espacio interior del elemento */
+    } /* Cierra el bloque CSS */
+
+    .contenedor-juego { /* Estilos para .contenedor-juego */
+        flex-direction: column; /* Define la direccion de los elementos flexibles */
+    } /* Cierra el bloque CSS */
+
+    .panel-estadisticas { /* Estilos para .panel-estadisticas */
+        display: grid; /* Define como se acomodan los elementos */
+        width: min(100%, 430px); /* Define el ancho del elemento */
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Define las columnas de la cuadricula */
+        gap: 8px; /* Define el espacio entre elementos */
+        padding: 0; /* Define el espacio interior del elemento */
+    } /* Cierra el bloque CSS */
+
+    .estadisticas { /* Estilos para .estadisticas */
+        min-height: 66px; /* Define la altura minima del elemento */
+        margin: 0; /* Define el espacio exterior del elemento */
+        padding: 10px; /* Define el espacio interior del elemento */
+        font-size: 0.9rem; /* Define el tamano de la letra */
+    } /* Cierra el bloque CSS */
+
+    .boton-reiniciar { /* Estilos para .boton-reiniciar */
+        grid-column: 1 / -1; /* Define las columnas que ocupa el elemento */
+    } /* Cierra el bloque CSS */
+} /* Cierra el bloque CSS */

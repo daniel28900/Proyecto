@@ -1,0 +1,66 @@
+(() => {
+  // Busco los botones, el fondo y el panel del menú
+  const botonAbrirMenu = document.getElementById("abrir-menu");
+  const botonCerrarMenu = document.getElementById("cerrar-menu");
+  const fondoMenu = document.getElementById("fondo-menu");
+  const menuLateral = document.getElementById("menu-lateral");
+  const enlacePerfil = document.getElementById("perfil-menu");
+
+  // No activo el menú si la página no tiene todos sus elementos
+  if (!botonAbrirMenu || !botonCerrarMenu || !fondoMenu || !menuLateral) {
+    return;
+  }
+
+  // Pido el nombre de la cuenta para actualizar los enlaces
+  if (enlacePerfil) {
+    fetch("/api/usuario-actual")
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error("No se pudo cargar el nombre de la cuenta.");
+        }
+        return response.json();
+      })
+      .then(function (usuario) {
+        if (usuario.authenticated) {
+          enlacePerfil.textContent = usuario.name;
+          document.querySelectorAll(".navegacion .enlace-acceso").forEach(function (enlace) {
+            enlace.hidden = true;
+          });
+        }
+      })
+      .catch(function (error) {
+        console.error(error);
+      });
+  }
+
+  // Actualizo el panel, el fondo y el estado accesible
+  function cambiarEstadoMenu(abierto) {
+    menuLateral.classList.toggle("abierta", abierto);
+    menuLateral.setAttribute("aria-hidden", String(!abierto));
+    menuLateral.inert = !abierto;
+    botonAbrirMenu.setAttribute("aria-expanded", String(abierto));
+    fondoMenu.hidden = !abierto;
+
+    if (abierto) {
+      botonCerrarMenu.focus();
+    } else {
+      botonAbrirMenu.focus();
+    }
+  }
+
+  // Abro y cierro el panel con los botones, el fondo o Escape
+  botonAbrirMenu.addEventListener("click", function () {
+    cambiarEstadoMenu(true);
+  });
+  botonCerrarMenu.addEventListener("click", function () {
+    cambiarEstadoMenu(false);
+  });
+  fondoMenu.addEventListener("click", function () {
+    cambiarEstadoMenu(false);
+  });
+  document.addEventListener("keydown", function (evento) {
+    if (evento.key === "Escape" && !menuLateral.inert) {
+      cambiarEstadoMenu(false);
+    }
+  });
+})();

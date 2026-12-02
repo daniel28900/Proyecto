@@ -1,0 +1,47 @@
+{% extends "formulario_base.html" %}
+
+{% block titulo %}Agendar cita{% endblock %}
+{% block etiqueta %}Estamos para ayudarte{% endblock %}
+{% block encabezado %}Solicita una cita{% endblock %}
+{% block descripcion %}Cuéntanos qué necesitas y dinos qué día y hora te vienen bien. El formulario envía una solicitud; el horario queda sujeto a confirmación del deportivo.{% endblock %}
+
+{% block formulario %}
+  <!-- Formulario para pedir una fecha y explicar el motivo de la cita -->
+  <form method="post" action="{{ url_for('agendar_cita') }}">
+    <!-- Token que valida que el envío viene de este formulario -->
+    <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
+    <!-- Datos de contacto y horario que prefiere la persona -->
+    <div class="campos-formulario">
+      <div class="campo">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" name="nombre" type="text" maxlength="100" autocomplete="name" required value="{{ request.form.get('nombre', '') }}">
+      </div>
+      <div class="campo">
+        <label for="telefono">Teléfono</label>
+        <input id="telefono" name="telefono" type="tel" maxlength="20" autocomplete="tel" required value="{{ request.form.get('telefono', '') }}">
+      </div>
+      <div class="campo campo-completo">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" type="email" maxlength="254" autocomplete="email" required value="{{ request.form.get('correo', '') }}">
+      </div>
+      <div class="campo">
+        <label for="fecha">Fecha que prefieres</label>
+        <input id="fecha" name="fecha" type="date" min="{{ fecha_minima }}" required value="{{ request.form.get('fecha', '') }}">
+      </div>
+      <div class="campo">
+        <label for="hora">Hora que prefieres</label>
+        <input id="hora" name="hora" type="time" required value="{{ request.form.get('hora', '') }}">
+      </div>
+      <div class="campo campo-completo">
+        <label for="motivo">¿Sobre qué te gustaría conversar?</label>
+        <textarea id="motivo" name="motivo" maxlength="500" rows="4" required>{{ request.form.get('motivo', '') }}</textarea>
+        <p class="ayuda-campo">Máximo 500 caracteres</p>
+      </div>
+    </div>
+    <!-- Acciones para enviar la solicitud o ver el croquis -->
+    <div class="acciones-formulario">
+      <button class="boton-formulario" type="submit">Enviar solicitud</button>
+      <a class="boton-formulario boton-secundario" href="{{ url_for('croquis') }}">Ver croquis</a>
+    </div>
+  </form>
+{% endblock %}

@@ -1,0 +1,44 @@
+<!-- Barra superior con el logo y los enlaces principales -->
+<div class="barra-superior">
+  <div class="grupo-marca">
+    <button class="boton-menu" id="abrir-menu" type="button" aria-label="Abrir menú" aria-controls="menu-lateral" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <a class="marca" href="{{ url_for('principal') }}#inicio">
+      <img src="{{ url_for('static', filename='logo_imcunfidech.jpg') }}" alt="Logo del Deportivo Tepalcates e IMCUFIDECH Chimalhuacán">
+      Deportivo Tepalcates
+    </a>
+  </div>
+  <div class="navegacion">
+    <a href="{{ url_for('principal') }}#inicio">Inicio</a>
+    <a href="{{ url_for('principal') }}#deportes">Deportes</a>
+    <a href="{{ url_for('principal') }}#comunidad">Comunidad</a>
+    <a href="{{ url_for('principal') }}#eventos">Eventos</a>
+    {% if not usuario_actual %}
+      <a class="enlace-acceso" href="{{ url_for('registro') }}">Registrarse</a>
+      <a class="enlace-acceso acceso-principal" href="{{ url_for('iniciar_sesion') }}">Iniciar sesión</a>
+    {% endif %}
+  </div>
+</div>
+<!-- Fondo y panel lateral que se abren con el botón de menú -->
+<button class="fondo-menu" id="fondo-menu" type="button" aria-label="Cerrar menú" hidden></button>
+<aside class="barra-lateral" id="menu-lateral" aria-label="Menú principal" aria-hidden="true" inert>
+  <div class="encabezado-menu">
+    <h2>Explora</h2>
+    <button class="cerrar-menu" id="cerrar-menu" type="button" aria-label="Cerrar menú">&times;</button>
+  </div>
+  <ul class="opciones-menu">
+    <li><a href="{{ url_for('croquis') }}" {% if request.endpoint == 'croquis' %}aria-current="page"{% endif %}>Croquis</a></li>
+    <li><a href="{{ url_for('agendar_cita') }}" {% if request.endpoint == 'agendar_cita' %}aria-current="page"{% endif %}>Agendar citas</a></li>
+    <li><a href="{{ url_for('registro_deporte') }}" {% if request.endpoint == 'registro_deporte' %}aria-current="page"{% endif %}>Registrarme a un deporte</a></li>
+    <li><a href="{{ url_for('memorama') }}" {% if request.endpoint in ('memorama', 'archivo_memorama') %}aria-current="page"{% endif %}>Juego</a></li>
+    <li><a href="{{ url_for('saber_mas') }}" {% if request.endpoint in ('saber_mas', 'archivo_saber_mas') %}aria-current="page"{% endif %}>Saber más</a></li>
+    <li>Videos</li>
+    <li><a href="{{ url_for('ingles_espanol') }}" {% if request.endpoint in ('ingles_espanol', 'archivo_ingles') %}aria-current="page"{% endif %}>Inglés</a></li>
+  </ul>
+  <!-- Este enlace muestra el nombre de la cuenta si inició sesión -->
+  <a class="perfil-menu" id="perfil-menu" href="{{ url_for('perfil') }}" {% if request.endpoint == 'perfil' %}aria-current="page"{% endif %}>Yo</a>
+</aside>
+<script src="{{ url_for('static', filename='menu.js') }}"></script>

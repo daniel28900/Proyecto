@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/memorama/styles.css">
+    <link rel="stylesheet" href="/static/menu.css">
+    <title>Juego de Memoria</title>
+</head>
+<body>
+    <!-- Barra superior y menú del sitio -->
+    <div class="barra-superior">
+        <div class="grupo-marca">
+            <button class="boton-menu" id="abrir-menu" type="button" aria-label="Abrir menú" aria-controls="menu-lateral" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <a class="marca" href="/#inicio">
+                <img src="/static/logo_imcunfidech.jpg" alt="Logo de IMCUFIDECH Chimalhuacán">
+                Deportivo Tepalcates
+            </a>
+        </div>
+        <div class="navegacion">
+            <a href="/#inicio">Inicio</a>
+            <a href="/#deportes">Deportes</a>
+            <a href="/#comunidad">Comunidad</a>
+            <a href="/#eventos">Eventos</a>
+            <a class="enlace-acceso" href="/registro">Registrarse</a>
+            <a class="enlace-acceso acceso-principal" href="/iniciar-sesion">Iniciar sesión</a>
+        </div>
+    </div>
+    <button class="fondo-menu" id="fondo-menu" type="button" aria-label="Cerrar menú" hidden></button>
+    <aside class="barra-lateral" id="menu-lateral" aria-label="Menú principal" aria-hidden="true" inert>
+        <div class="encabezado-menu">
+            <h2>Explora</h2>
+            <button class="cerrar-menu" id="cerrar-menu" type="button" aria-label="Cerrar menú">&times;</button>
+        </div>
+        <ul class="opciones-menu">
+            <li><a href="/croquis/">Croquis</a></li>
+            <li><a href="/agendar-cita">Agendar citas</a></li>
+            <li><a href="/registro-deporte">Registrarme a un deporte</a></li>
+            <li><a href="/memorama/" aria-current="page">Juego</a></li>
+            <li><a href="/saber-mas/">Saber más</a></li>
+            <li>Videos</li>
+            <li><a href="/ingles/">Inglés</a></li>
+        </ul>
+        <a class="perfil-menu" id="perfil-menu" href="/perfil/">Yo</a>
+    </aside>
+    <main class="area-juego">
+        <div class="contenedor-juego">
+            <!-- Tablero con las 16 tarjetas del memorama -->
+            <section class="marco-tablero">
+                <h1>Memorama deportivo</h1>
+                <table class="tablero">
+                    <tr>
+                        <td><button id="btn0" onclick="destapar(0)"></button></td>
+                        <td><button id="btn1" onclick="destapar(1)"></button></td>
+                        <td><button id="btn2" onclick="destapar(2)"></button></td>
+                        <td><button id="btn3" onclick="destapar(3)"></button></td>
+                    </tr>
+
+                    <tr>
+                        <td><button id="btn4" onclick="destapar(4)"></button></td>
+                        <td><button id="btn5" onclick="destapar(5)"></button></td>
+                        <td><button id="btn6" onclick="destapar(6)"></button></td>
+                        <td><button id="btn7" onclick="destapar(7)"></button></td>
+                    </tr>
+
+                    <tr>
+                        <td><button id="btn8" onclick="destapar(8)"></button></td>
+                        <td><button id="btn9" onclick="destapar(9)"></button></td>
+                        <td><button id="btn10" onclick="destapar(10)"></button></td>
+                        <td><button id="btn11" onclick="destapar(11)"></button></td>
+                    </tr>
+
+                    <tr>
+                        <td><button id="btn12" onclick="destapar(12)"></button></td>
+                        <td><button id="btn13" onclick="destapar(13)"></button></td>
+                        <td><button id="btn14" onclick="destapar(14)"></button></td>
+                        <td><button id="btn15" onclick="destapar(15)"></button></td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- Marcadores y botón para iniciar otra partida -->
+            <aside class="panel-estadisticas">
+                <h2 id="aciertos" class="estadisticas">Aciertos: 0</h2>
+                <h2 id="tiempo" class="estadisticas">Tiempo: 60 segundos</h2>
+                <h2 id="movimientos" class="estadisticas">Movimientos: 0</h2>
+                <button id="reiniciar" class="boton-reiniciar">Volver a jugar</button>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <p>Juego deportivo :3</p>
+    </footer>
+    <!-- Cargo la lógica del juego y el menú compartido -->
+    <script src="/memorama/main.js"></script>
+    <script src="/static/menu.js"></script>
+</body>
+</html>

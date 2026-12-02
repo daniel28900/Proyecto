@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Información del Deportivo Tepalcates en inglés y español, con vocabulario deportivo y pronunciación.">
+    <title>Inglés y español | Deportivo Tepalcates</title>
+    <link rel="stylesheet" href="/static/menu.css">
+    <style>
+        /* Colores y estilo de la página bilingüe */
+        :root { /* Guarda valores reutilizables para los estilos */
+            --color-vino: #741f3a; /* Guarda un color reutilizable */
+            --color-vino-oscuro: #3d1725; /* Guarda un color reutilizable */
+            --color-dorado: #e4b83f; /* Guarda un color reutilizable */
+            --color-dorado-claro: #ffdf79; /* Guarda un color reutilizable */
+            --color-carbon: #141a19; /* Guarda un color reutilizable */
+            --color-superficie: #1d2925; /* Guarda un color reutilizable */
+            --color-tarjeta: #263630; /* Guarda un color reutilizable */
+            --color-cancha: #35664c; /* Guarda un color reutilizable */
+            --color-crema: #f7f5ec; /* Guarda un color reutilizable */
+            --color-texto-suave: #cbd2cc; /* Guarda un color reutilizable */
+        } /* Cierra el bloque CSS */
+
+        * { /* Aplica esta regla a todos los elementos */
+            box-sizing: border-box; /* Incluye el borde dentro del tamano total */
+        } /* Cierra el bloque CSS */
+
+        html { /* Estilos para html */
+            scroll-behavior: smooth; /* Controla la suavidad del desplazamiento */
+        } /* Cierra el bloque CSS */
+
+        body { /* Estilos para body */
+            min-width: 320px; /* Define el ancho minimo del elemento */
+            min-height: 100vh; /* Define la altura minima del elemento */
+            margin: 0; /* Define el espacio exterior del elemento */
+            background: /* Define el fondo del elemento */
+                radial-gradient(ellipse at 86% 16%, rgba(116, 31, 58, 0.2), transparent 34%), /* Continua el selector o el valor CSS */
+                var(--color-carbon); /* Continua la regla CSS */
+            color: var(--color-crema); /* Define el color del texto */
+            font-family: Arial, Helvetica, sans-serif; /* Elige el tipo de letra */
+        } /* Cierra el bloque CSS */
+
+        .contenedor { /* Estilos para .contenedor */
+            width: min(1120px, 90%); /* Define el ancho del elemento */
+            margin: 0 auto; /* Define el espacio exterior del elemento */
+            padding: clamp(36px, 6vw, 72px) 0; /* Define el espacio interior del elemento */
+        } /* Cierra el bloque CSS */
+
+        .encabezado-ingles { /* Estilos para .encabezado-ingles */
+            max-width: 760px; /* Limita el ancho maximo del elemento */
+            margin: 0 auto 34px; /* Define el espacio exterior del elemento */
+            text-align: center; /* Alinea el texto */
+        } /* Cierra el bloque CSS */
+
+        .etiqueta-ingles { /* Estilos para .etiqueta-ingles */
+            margin: 0 0 12px; /* Define el espacio exterior del elemento */
+            color: var(--color-dorado-claro); /* Define el color del texto */
+            font-size: 12px; /* Define el tamano de la letra */
+            font-weight: 800; /* Define el grosor de la letra */
+            letter-spacing: 2px; /* Define el espacio entre letras */
+            text-transform: uppercase; /* Cambia mayusculas y minusculas del texto */
+        } /* Cierra el bloque CSS */
+
+        .encabezado-ingles h1 { /* Estilos para .encabezado-ingles h1 */
+            margin: 0 0 14px; /* Define el espacio exterior del elemento */
+            font-size: clamp(34px, 6vw, 56px); /* Define el tamano de la letra */
+            letter-spacing: -1.5px; /* Define el espacio entre letras */
+            line-height: 1.08; /* Define la separacion entre renglones */
+            text-wrap: balance; /* Controla como se acomodan los renglones */
+        } /* Cierra el bloque CSS */
+
+        .encabezado-ingles > p:last-child { /* Estilos para .encabezado-ingles > p:last-child */
+            margin: 0; /* Define el espacio exterior del elemento */
+            color: var(--color-texto-suave); /* Define el color del texto */
+            font-size: 16px; /* Define el tamano de la letra */
+            line-height: 1.65; /* Define la separacion entre renglones */
+        } /* Cierra el bloque CSS */
+
+        /* Acomoda la información en inglés y español */
+        .rejilla-informacion { /* Estilos para .rejilla-informacion */
+            display: grid; /* Define como se acomodan los elementos */
+            grid-template-columns: repeat(2, minmax(0, 1fr)); /* Define las columnas de la cuadricula */
+            gap: 18px; /* Define el espacio entre elementos */
+        } /* Cierra el bloque CSS */
+
+        .informacion { /* Estilos para .informacion */
+            padding: clamp(22px, 3.5vw, 34px); /* Define el espacio interior del elemento */
+            border: 1px solid rgba(255, 223, 121, 0.17); /* Define el borde, su grosor y su color */
+            border-radius: 18px; /* Redondea las esquinas */
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.18); /* Agrega una sombra alrededor del elemento */
+        } /* Cierra el bloque CSS */
+
+        .informacion h2 { /* Estilos para .informacion h2 */
+            margin: 0 0 14px; /* Define el espacio exterior del elemento */
+            font-size: 13px; /* Define el tamano de la letra */
+            font-weight: 800; /* Define el grosor de la letra */
+            letter-spacing: 2px; /* Define el espacio entre letras */
+        } /* Cierra el bloque CSS */
+
+        .informacion p { /* Estilos para .informacion p */
+            margin: 0; /* Define el espacio exterior del elemento */
+            font-size: 16px; /* Define el tamano de la letra */
+            line-height: 1.75; /* Define la separacion entre renglones */
+        } /* Cierra el bloque CSS */
+
+        .ingles { /* Estilos para .ingles */
+            border-top: 4px solid var(--color-dorado); /* Define el borde superior */
+            background: linear-gradient(145deg, #263630, #1d2925); /* Define el fondo del elemento */
+            color: var(--color-crema); /* Define el color del texto */
+        } /* Cierra el bloque CSS */
+
+        .español { /* Estilos para .español */
+            border-top: 4px solid var(--color-vino); /* Define el borde superior */
+            background: linear-gradient(145deg, #fff4ca, #f7f5ec); /* Define el fondo del elemento */
+            color: #30272a; /* Define el color del texto */
+        } /* Cierra el bloque CSS */
+
+        .español h2 { /* Estilos para .español h2 */
+            color: var(--color-vino); /* Define el color del texto */
+        } /* Cierra el bloque CSS */
+
+        /* Estilo de las palabras que tienen audio */
+        .seccion-vocabulario { /* Estilos para .seccion-vocabulario */
+            margin-top: 30px; /* Define el espacio encima del elemento */
+            padding: clamp(22px, 4vw, 36px); /* Define el espacio interior del elemento */
+            border: 1px solid rgba(255, 223, 121, 0.17); /* Define el borde, su grosor y su color */
+            border-radius: 18px; /* Redondea las esquinas */
+            background: var(--color-superficie); /* Define el fondo del elemento */
+        } /* Cierra el bloque CSS */
+
+        .seccion-vocabulario h2 { /* Estilos para .seccion-vocabulario h2 */
+            margin: 0 0 8px; /* Define el espacio exterior del elemento */
+            font-size: clamp(22px, 3.5vw, 30px); /* Define el tamano de la letra */
+        } /* Cierra el bloque CSS */
+
+        .seccion-vocabulario > p { /* Estilos para .seccion-vocabulario > p */
+            margin: 0; /* Define el espacio exterior del elemento */
+            color: var(--color-texto-suave); /* Define el color del texto */
+            line-height: 1.6; /* Define la separacion entre renglones */
+        } /* Cierra el bloque CSS */
+
+        .contenedor-botones { /* Estilos para .contenedor-botones */
+            display: grid; /* Define como se acomodan los elementos */
+            grid-template-columns: repeat(4, minmax(0, 1fr)); /* Define las columnas de la cuadricula */
+            gap: 13px; /* Define el espacio entre elementos */
+            margin-top: 22px; /* Define el espacio encima del elemento */
+        } /* Cierra el bloque CSS */
+
+        .boton-palabra { /* Estilos para .boton-palabra */
+            display: flex; /* Define como se acomodan los elementos */
+            min-height: 94px; /* Define la altura minima del elemento */
+            align-items: center; /* Alinea los elementos en el eje transversal */
+            padding: 17px; /* Define el espacio interior del elemento */
+            border: 1px solid rgba(255, 223, 121, 0.16); /* Define el borde, su grosor y su color */
+            border-radius: 12px; /* Redondea las esquinas */
+            background: var(--color-tarjeta); /* Define el fondo del elemento */
+            color: var(--color-crema); /* Define el color del texto */
+            font: inherit; /* Agrupa varias opciones de la fuente */
+            font-size: 14px; /* Define el tamano de la letra */
+            font-weight: 700; /* Define el grosor de la letra */
+            line-height: 1.5; /* Define la separacion entre renglones */
+            text-align: left; /* Alinea el texto */
+            cursor: pointer; /* Cambia el cursor al pasar por el elemento */
+            transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease; /* Suaviza los cambios de estilo */
+        } /* Cierra el bloque CSS */
+
+        .boton-palabra:hover { /* Aplica el estilo al pasar el cursor */
+            transform: translateY(-3px); /* Mueve o cambia la forma del elemento */
+            border-color: var(--color-dorado); /* Define el color del borde */
+            background: #30443a; /* Define el fondo del elemento */
+        } /* Cierra el bloque CSS */
+
+        .boton-palabra:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
+            outline: 2px solid var(--color-dorado-claro); /* Dibuja el contorno de enfoque */
+            outline-offset: 3px; /* Separa el contorno del borde */
+        } /* Cierra el bloque CSS */
+
+        .pie-ingles { /* Estilos para .pie-ingles */
+            padding: 24px 7%; /* Define el espacio interior del elemento */
+            border-top: 1px solid rgba(255, 223, 121, 0.17); /* Define el borde superior */
+            background: var(--color-vino-oscuro); /* Define el fondo del elemento */
+            color: var(--color-texto-suave); /* Define el color del texto */
+            font-size: 13px; /* Define el tamano de la letra */
+            text-align: center; /* Alinea el texto */
+        } /* Cierra el bloque CSS */
+
+        /* Ajustes para celulares y menos movimiento */
+        @media (max-width: 900px) { /* Aplica estos estilos hasta 900 px de ancho */
+            .contenedor-botones { /* Estilos para .contenedor-botones */
+                grid-template-columns: repeat(3, minmax(0, 1fr)); /* Define las columnas de la cuadricula */
+            } /* Cierra el bloque CSS */
+        } /* Cierra el bloque CSS */
+
+        @media (max-width: 700px) { /* Aplica estos estilos hasta 700 px de ancho */
+            .rejilla-informacion { /* Estilos para .rejilla-informacion */
+                grid-template-columns: 1fr; /* Define las columnas de la cuadricula */
+            } /* Cierra el bloque CSS */
+
+            .contenedor-botones { /* Estilos para .contenedor-botones */
+                grid-template-columns: repeat(2, minmax(0, 1fr)); /* Define las columnas de la cuadricula */
+            } /* Cierra el bloque CSS */
+        } /* Cierra el bloque CSS */
+
+        @media (max-width: 440px) { /* Aplica estos estilos hasta 440 px de ancho */
+            .contenedor-botones { /* Estilos para .contenedor-botones */
+                grid-template-columns: 1fr; /* Define las columnas de la cuadricula */
+            } /* Cierra el bloque CSS */
+
+            .boton-palabra { /* Estilos para .boton-palabra */
+                min-height: 70px; /* Define la altura minima del elemento */
+            } /* Cierra el bloque CSS */
+        } /* Cierra el bloque CSS */
+
+        @media (prefers-reduced-motion: reduce) { /* Respeta la preferencia de menos movimiento */
+            html { /* Estilos para html */
+                scroll-behavior: auto; /* Controla la suavidad del desplazamiento */
+            } /* Cierra el bloque CSS */
+
+            .boton-palabra { /* Estilos para .boton-palabra */
+                transition: none; /* Suaviza los cambios de estilo */
+            } /* Cierra el bloque CSS */
+        } /* Cierra el bloque CSS */
+    </style>
+</head>
+
+<body>
+    <!-- Barra superior y menú del sitio -->
+    <div class="barra-superior">
+        <div class="grupo-marca">
+            <button class="boton-menu" id="abrir-menu" type="button" aria-label="Abrir menú" aria-controls="menu-lateral" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <a class="marca" href="/#inicio">
+                <img src="/static/logo_imcunfidech.jpg" alt="Logo del Deportivo Tepalcates e IMCUFIDECH Chimalhuacán">
+                Deportivo Tepalcates
+            </a>
+        </div>
+        <div class="navegacion">
+            <a href="/#inicio">Inicio</a>
+            <a href="/#deportes">Deportes</a>
+            <a href="/#comunidad">Comunidad</a>
+            <a href="/#eventos">Eventos</a>
+            <a class="enlace-acceso" href="/registro">Registrarse</a>
+            <a class="enlace-acceso acceso-principal" href="/iniciar-sesion">Iniciar sesión</a>
+        </div>
+    </div>
+    <button class="fondo-menu" id="fondo-menu" type="button" aria-label="Cerrar menú" hidden></button>
+    <aside class="barra-lateral" id="menu-lateral" aria-label="Menú principal" aria-hidden="true" inert>
+        <div class="encabezado-menu">
+            <h2>Explora</h2>
+            <button class="cerrar-menu" id="cerrar-menu" type="button" aria-label="Cerrar menú">&times;</button>
+        </div>
+        <ul class="opciones-menu">
+            <li><a href="/croquis/">Croquis</a></li>
+            <li><a href="/agendar-cita">Agendar citas</a></li>
+            <li><a href="/registro-deporte">Registrarme a un deporte</a></li>
+            <li><a href="/memorama/">Juego</a></li>
+            <li><a href="/saber-mas/">Saber más</a></li>
+            <li>Videos</li>
+            <li><a href="/ingles/" aria-current="page">Inglés</a></li>
+        </ul>
+        <a class="perfil-menu" id="perfil-menu" href="/perfil/">Yo</a>
+    </aside>
+
+    <main class="contenedor">
+        <header class="encabezado-ingles">
+            <p class="etiqueta-ingles">Aprende y practica</p>
+            <h1>Deportivo Tepalcates</h1>
+            <p>Conoce el deportivo en inglés y español, y practica la pronunciación de palabras relacionadas con sus espacios.</p>
+        </header>
+
+        <!-- Texto informativo en los dos idiomas -->
+        <div class="rejilla-informacion">
+            <section class="informacion ingles">
+                <h2>INFORMATION IN ENGLISH</h2>
+                <p>
+                    Tepalcates is a sports and recreation area in Chimalhuacán, State of Mexico.
+                    It includes the Unidad Deportiva "El Tepalcate", Estadio Tepalcates with a soccer field and running track,
+                    the Alberca Semi Olímpica Tepalcates for swimming, and a nearby park.
+                    Local sports programs and facilities connect with the municipal sports institute (IMCUFIDECH), and the area also added a five-a-side soccer (fútbol 5) court in June 2026.
+                </p>
+            </section>
+
+            <section class="informacion español">
+                <h2>INFORMACIÓN EN ESPAÑOL</h2>
+                <p>
+                    Tepalcates es una zona deportiva y recreativa en Chimalhuacán, Estado de México.
+                    Incluye la Unidad Deportiva "El Tepalcate", el Estadio Tepalcates con cancha de fútbol y pista para correr,
+                    la Alberca Semi Olímpica Tepalcates para natación y un parque cercano.
+                    Los programas y espacios deportivos locales se vinculan con el instituto deportivo municipal (IMCUFIDECH), y la zona también sumó una cancha de fútbol 5 en junio de 2026.
+                </p>
+            </section>
+        </div>
+
+        <!-- Botones para practicar la pronunciación -->
+        <section class="seccion-vocabulario" aria-labelledby="titulo-vocabulario">
+            <h2 id="titulo-vocabulario">Vocabulario deportivo</h2>
+            <p>Selecciona una palabra para escuchar su pronunciación en inglés.</p>
+            <div class="contenedor-botones">
+                <button class="boton-palabra" type="button" data-sound="Sports_complex">Sports unit – Unidad deportiva</button>
+                <button class="boton-palabra" type="button" data-sound="stadium">Stadium – Estadio</button>
+                <button class="boton-palabra" type="button" data-sound="bleachers">Stands – Gradas</button>
+                <button class="boton-palabra" type="button" data-sound="running_track">Running track – Pista para correr</button>
+                <button class="boton-palabra" type="button" data-sound="soccer_field">Soccer field – Cancha de fútbol</button>
+                <button class="boton-palabra" type="button" data-sound="fivea_side">Five-a-side soccer – Fútbol 5</button>
+                <button class="boton-palabra" type="button" data-sound="swimming_pool">Swimming pool – Alberca</button>
+                <button class="boton-palabra" type="button" data-sound="aquatic_act">Semi-Olympic pool – Alberca semiolímpica</button>
+                <button class="boton-palabra" type="button" data-sound="park">Green area – Área verde</button>
+                <button class="boton-palabra" type="button" data-sound="recreation">Recreation – Recreación</button>
+                <button class="boton-palabra" type="button" data-sound="facility">Physical activity – Actividad física</button>
+                <button class="boton-palabra" type="button" data-sound="msi">Municipal sports institute – Instituto municipal del deporte</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie-ingles">
+        Deportivo Tepalcates · Chimalhuacán · Deporte y comunidad
+    </footer>
+
+    <script>
+        // Guardo cada audio por el nombre de su palabra
+        const sonidos = {};
+
+        document.querySelectorAll(".boton-palabra").forEach((boton) => {
+            // Preparo el archivo de audio que usa este botón
+            const nombre = boton.dataset.sound;
+            const audio = new Audio("sound/" + nombre + ".mp3");
+            audio.preload = "auto";
+            sonidos[nombre] = audio;
+
+            boton.addEventListener("click", () => {
+                // Detengo otros audios antes de reproducir esta palabra
+                Object.values(sonidos).forEach((sonido) => {
+                    sonido.pause();
+                    sonido.currentTime = 0;
+                });
+
+                audio.play().catch(() => {});
+            });
+        });
+
+        // Cargo los audios cuando la página termina de abrir
+        window.addEventListener("load", () => {
+            Object.values(sonidos).forEach((audio) => audio.load());
+        });
+    </script>
+    <script src="/static/menu.js"></script>
+</body>
+</html>

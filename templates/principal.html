@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Deportivo Tepalcates de Chimalhuacán: deporte, comunidad y bienestar para todas las edades.">
+  <title>Deportivo Tepalcates | Chimalhuacán</title>
+  <style>
+    /* Colores principales de la página */
+    :root { /* Guarda valores reutilizables para los estilos */
+      --color-vino: #741f3a; /* Guarda un color reutilizable */
+      --color-vino-oscuro: #3d1725; /* Guarda un color reutilizable */
+      --color-dorado: #e4b83f; /* Guarda un color reutilizable */
+      --color-dorado-claro: #ffdf79; /* Guarda un color reutilizable */
+      --color-carbon: #141a19; /* Guarda un color reutilizable */
+      --color-superficie: #1d2925; /* Guarda un color reutilizable */
+      --color-tarjeta: #263630; /* Guarda un color reutilizable */
+      --color-cancha: #35664c; /* Guarda un color reutilizable */
+      --color-cancha-oscuro: #1c3b2d; /* Guarda un color reutilizable */
+      --color-crema: #f7f5ec; /* Guarda un color reutilizable */
+      --color-texto-suave: #cbd2cc; /* Guarda un color reutilizable */
+      --color-texto-oscuro: #2b2025; /* Guarda un color reutilizable */
+    } /* Cierra el bloque CSS */
+
+    * { /* Aplica esta regla a todos los elementos */
+      box-sizing: border-box; /* Incluye el borde dentro del tamano total */
+    } /* Cierra el bloque CSS */
+
+    html { /* Estilos para html */
+      scroll-behavior: smooth; /* Controla la suavidad del desplazamiento */
+    } /* Cierra el bloque CSS */
+
+    body { /* Estilos para body */
+      margin: 0; /* Define el espacio exterior del elemento */
+      background: var(--color-carbon); /* Define el fondo del elemento */
+      color: var(--color-crema); /* Define el color del texto */
+      font-family: Arial, Helvetica, sans-serif; /* Elige el tipo de letra */
+    } /* Cierra el bloque CSS */
+
+    a { /* Estilos para a */
+      color: inherit; /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    /* Barra fija y navegación principal */
+    .barra-superior { /* Estilos para .barra-superior */
+      position: sticky; /* Define como se ubica el elemento en la pagina */
+      z-index: 5; /* Define que elemento queda delante */
+      top: 0; /* Define la distancia desde la parte superior */
+      display: flex; /* Define como se acomodan los elementos */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      justify-content: space-between; /* Alinea los elementos en el eje principal */
+      min-height: 82px; /* Define la altura minima del elemento */
+      padding: 9px 7%; /* Define el espacio interior del elemento */
+      border-bottom: 1px solid rgba(255, 223, 121, 0.2); /* Define el borde inferior */
+      background: rgba(20, 26, 25, 0.97); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .grupo-marca { /* Estilos para .grupo-marca */
+      display: flex; /* Define como se acomodan los elementos */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      gap: 16px; /* Define el espacio entre elementos */
+    } /* Cierra el bloque CSS */
+
+    .marca { /* Estilos para .marca */
+      display: flex; /* Define como se acomodan los elementos */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      gap: 11px; /* Define el espacio entre elementos */
+      color: var(--color-dorado-claro); /* Define el color del texto */
+      font-size: 15px; /* Define el tamano de la letra */
+      font-weight: 800; /* Define el grosor de la letra */
+      letter-spacing: 1px; /* Define el espacio entre letras */
+      text-decoration: none; /* Agrega o quita la linea decorativa del texto */
+      text-transform: uppercase; /* Cambia mayusculas y minusculas del texto */
+    } /* Cierra el bloque CSS */
+
+    .marca img { /* Estilos para .marca img */
+      width: 64px; /* Define el ancho del elemento */
+      height: 64px; /* Define la altura del elemento */
+      padding: 2px; /* Define el espacio interior del elemento */
+      border-radius: 8px; /* Redondea las esquinas */
+      background: #fff; /* Define el fondo del elemento */
+      object-fit: contain; /* Ajusta la imagen dentro de su espacio */
+    } /* Cierra el bloque CSS */
+
+    .boton-menu { /* Estilos para .boton-menu */
+      display: flex; /* Define como se acomodan los elementos */
+      width: 42px; /* Define el ancho del elemento */
+      height: 42px; /* Define la altura del elemento */
+      flex-direction: column; /* Define la direccion de los elementos flexibles */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      justify-content: center; /* Alinea los elementos en el eje principal */
+      gap: 5px; /* Define el espacio entre elementos */
+      padding: 8px; /* Define el espacio interior del elemento */
+      border: 1px solid rgba(255, 223, 121, 0.45); /* Define el borde, su grosor y su color */
+      border-radius: 5px; /* Redondea las esquinas */
+      background: transparent; /* Define el fondo del elemento */
+      cursor: pointer; /* Cambia el cursor al pasar por el elemento */
+    } /* Cierra el bloque CSS */
+
+    .boton-menu:hover, /* Continua el selector o el valor CSS */
+    .boton-menu:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
+      background: rgba(255, 223, 121, 0.12); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .boton-menu span { /* Estilos para .boton-menu span */
+      display: block; /* Define como se acomodan los elementos */
+      width: 21px; /* Define el ancho del elemento */
+      height: 2px; /* Define la altura del elemento */
+      border-radius: 2px; /* Redondea las esquinas */
+      background: var(--color-dorado-claro); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .fondo-menu { /* Estilos para .fondo-menu */
+      position: fixed; /* Define como se ubica el elemento en la pagina */
+      z-index: 10; /* Define que elemento queda delante */
+      inset: 0; /* Define la distancia a los bordes del contenedor */
+      border: 0; /* Define el borde, su grosor y su color */
+      background: rgba(0, 0, 0, 0.58); /* Define el fondo del elemento */
+      cursor: pointer; /* Cambia el cursor al pasar por el elemento */
+    } /* Cierra el bloque CSS */
+
+    .barra-lateral { /* Estilos para .barra-lateral */
+      position: fixed; /* Define como se ubica el elemento en la pagina */
+      z-index: 11; /* Define que elemento queda delante */
+      inset: 0 auto 0 0; /* Define la distancia a los bordes del contenedor */
+      width: min(330px, 85vw); /* Define el ancho del elemento */
+      padding: 25px 22px; /* Define el espacio interior del elemento */
+      border-right: 1px solid rgba(255, 223, 121, 0.2); /* Define el borde derecho */
+      background: var(--color-carbon); /* Define el fondo del elemento */
+      box-shadow: 12px 0 35px rgba(0, 0, 0, 0.3); /* Agrega una sombra alrededor del elemento */
+      transform: translateX(-105%); /* Mueve o cambia la forma del elemento */
+      transition: transform 0.25s ease; /* Suaviza los cambios de estilo */
+    } /* Cierra el bloque CSS */
+
+    .barra-lateral.abierta { /* Estilos para .barra-lateral.abierta */
+      transform: translateX(0); /* Mueve o cambia la forma del elemento */
+    } /* Cierra el bloque CSS */
+
+    .encabezado-menu { /* Estilos para .encabezado-menu */
+      display: flex; /* Define como se acomodan los elementos */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      justify-content: space-between; /* Alinea los elementos en el eje principal */
+      gap: 15px; /* Define el espacio entre elementos */
+      padding-bottom: 20px; /* Define el espacio interior de abajo */
+      border-bottom: 1px solid rgba(255, 223, 121, 0.2); /* Define el borde inferior */
+    } /* Cierra el bloque CSS */
+
+    .encabezado-menu h2 { /* Estilos para .encabezado-menu h2 */
+      margin: 0; /* Define el espacio exterior del elemento */
+      color: var(--color-dorado-claro); /* Define el color del texto */
+      font-size: 19px; /* Define el tamano de la letra */
+    } /* Cierra el bloque CSS */
+
+    .cerrar-menu { /* Estilos para .cerrar-menu */
+      width: 36px; /* Define el ancho del elemento */
+      height: 36px; /* Define la altura del elemento */
+      border: 1px solid rgba(255, 223, 121, 0.35); /* Define el borde, su grosor y su color */
+      border-radius: 4px; /* Redondea las esquinas */
+      background: transparent; /* Define el fondo del elemento */
+      color: var(--color-crema); /* Define el color del texto */
+      font-size: 24px; /* Define el tamano de la letra */
+      line-height: 1; /* Define la separacion entre renglones */
+      cursor: pointer; /* Cambia el cursor al pasar por el elemento */
+    } /* Cierra el bloque CSS */
+
+    .opciones-menu { /* Estilos para .opciones-menu */
+      display: grid; /* Define como se acomodan los elementos */
+      gap: 8px; /* Define el espacio entre elementos */
+      margin: 18px 0 0; /* Define el espacio exterior del elemento */
+      padding: 0; /* Define el espacio interior del elemento */
+      list-style: none; /* Define el estilo de las viñetas */
+    } /* Cierra el bloque CSS */
+
+    .opciones-menu li { /* Estilos para .opciones-menu li */
+      padding: 15px 13px; /* Define el espacio interior del elemento */
+      border-radius: 4px; /* Redondea las esquinas */
+      color: var(--color-crema); /* Define el color del texto */
+      font-size: 15px; /* Define el tamano de la letra */
+    } /* Cierra el bloque CSS */
+
+    .opciones-menu a { /* Estilos para .opciones-menu a */
+      display: block; /* Define como se acomodan los elementos */
+      color: inherit; /* Define el color del texto */
+      text-decoration: none; /* Agrega o quita la linea decorativa del texto */
+    } /* Cierra el bloque CSS */
+
+    .opciones-menu a:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
+      outline: 2px solid var(--color-dorado-claro); /* Dibuja el contorno de enfoque */
+      outline-offset: 4px; /* Separa el contorno del borde */
+    } /* Cierra el bloque CSS */
+
+    .opciones-menu li::before { /* Agrega un detalle decorativo al elemento */
+      display: inline-block; /* Define como se acomodan los elementos */
+      width: 8px; /* Define el ancho del elemento */
+      height: 8px; /* Define la altura del elemento */
+      margin-right: 12px; /* Define el espacio a la derecha */
+      border-radius: 50%; /* Redondea las esquinas */
+      background: var(--color-dorado); /* Define el fondo del elemento */
+      content: ""; /* Agrega contenido decorativo */
+    } /* Cierra el bloque CSS */
+
+    [hidden] { /* Estilos para [hidden] */
+      display: none !important; /* Define como se acomodan los elementos */
+    } /* Cierra el bloque CSS */
+
+    .navegacion { /* Estilos para .navegacion */
+      display: flex; /* Define como se acomodan los elementos */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      gap: 27px; /* Define el espacio entre elementos */
+    } /* Cierra el bloque CSS */
+
+    .navegacion a { /* Estilos para .navegacion a */
+      color: var(--color-crema); /* Define el color del texto */
+      font-size: 13px; /* Define el tamano de la letra */
+      text-decoration: none; /* Agrega o quita la linea decorativa del texto */
+    } /* Cierra el bloque CSS */
+
+    .navegacion a:hover, /* Continua el selector o el valor CSS */
+    .navegacion a:focus { /* Aplica el estilo cuando el elemento recibe el foco */
+      color: var(--color-dorado-claro); /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .navegacion .enlace-acceso { /* Estilos para .navegacion .enlace-acceso */
+      padding: 10px 13px; /* Define el espacio interior del elemento */
+      border: 1px solid var(--color-dorado); /* Define el borde, su grosor y su color */
+      border-radius: 4px; /* Redondea las esquinas */
+      color: var(--color-dorado-claro); /* Define el color del texto */
+      font-weight: 700; /* Define el grosor de la letra */
+    } /* Cierra el bloque CSS */
+
+    .navegacion .enlace-acceso:hover, /* Continua el selector o el valor CSS */
+    .navegacion .enlace-acceso:focus { /* Aplica el estilo cuando el elemento recibe el foco */
+      background: var(--color-dorado); /* Define el fondo del elemento */
+      color: var(--color-vino-oscuro); /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .navegacion .acceso-principal { /* Estilos para .navegacion .acceso-principal */
+      background: var(--color-dorado); /* Define el fondo del elemento */
+      color: var(--color-vino-oscuro); /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    /* Portada y botones para explorar el sitio */
+    .portada { /* Estilos para .portada */
+      display: grid; /* Define como se acomodan los elementos */
+      grid-template-columns: 1fr 0.9fr; /* Define las columnas de la cuadricula */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      gap: 7%; /* Define el espacio entre elementos */
+      max-width: 1200px; /* Limita el ancho maximo del elemento */
+      min-height: 550px; /* Define la altura minima del elemento */
+      margin: 0 auto; /* Define el espacio exterior del elemento */
+      padding: 65px 7% 78px; /* Define el espacio interior del elemento */
+    } /* Cierra el bloque CSS */
+
+    .etiqueta { /* Estilos para .etiqueta */
+      margin: 0 0 16px; /* Define el espacio exterior del elemento */
+      color: var(--color-dorado-claro); /* Define el color del texto */
+      font-size: 12px; /* Define el tamano de la letra */
+      font-weight: 700; /* Define el grosor de la letra */
+      letter-spacing: 2px; /* Define el espacio entre letras */
+      text-transform: uppercase; /* Cambia mayusculas y minusculas del texto */
+    } /* Cierra el bloque CSS */
+
+    h1 { /* Estilos para h1 */
+      max-width: 580px; /* Limita el ancho maximo del elemento */
+      margin: 0; /* Define el espacio exterior del elemento */
+      font-size: clamp(42px, 6vw, 76px); /* Define el tamano de la letra */
+      line-height: 0.98; /* Define la separacion entre renglones */
+      letter-spacing: -3px; /* Define el espacio entre letras */
+      text-transform: uppercase; /* Cambia mayusculas y minusculas del texto */
+    } /* Cierra el bloque CSS */
+
+    .texto-portada { /* Estilos para .texto-portada */
+      max-width: 470px; /* Limita el ancho maximo del elemento */
+      margin: 22px 0 25px; /* Define el espacio exterior del elemento */
+      color: var(--color-texto-suave); /* Define el color del texto */
+      font-size: 16px; /* Define el tamano de la letra */
+      line-height: 1.65; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .fila-botones { /* Estilos para .fila-botones */
+      display: flex; /* Define como se acomodan los elementos */
+      flex-wrap: wrap; /* Permite que los elementos flexibles pasen a otra fila */
+      gap: 12px; /* Define el espacio entre elementos */
+    } /* Cierra el bloque CSS */
+
+    .boton { /* Estilos para .boton */
+      display: inline-block; /* Define como se acomodan los elementos */
+      padding: 13px 20px; /* Define el espacio interior del elemento */
+      border: 2px solid var(--color-dorado); /* Define el borde, su grosor y su color */
+      border-radius: 4px; /* Redondea las esquinas */
+      background: var(--color-dorado); /* Define el fondo del elemento */
+      color: var(--color-vino-oscuro); /* Define el color del texto */
+      font-size: 13px; /* Define el tamano de la letra */
+      font-weight: 700; /* Define el grosor de la letra */
+      text-decoration: none; /* Agrega o quita la linea decorativa del texto */
+      transition: transform 0.2s, background 0.2s; /* Suaviza los cambios de estilo */
+    } /* Cierra el bloque CSS */
+
+    .boton:hover, /* Continua el selector o el valor CSS */
+    .boton:focus { /* Aplica el estilo cuando el elemento recibe el foco */
+      transform: translateY(-2px); /* Mueve o cambia la forma del elemento */
+      background: var(--color-dorado-claro); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .boton-contorno { /* Estilos para .boton-contorno */
+      background: transparent; /* Define el fondo del elemento */
+      color: var(--color-crema); /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .boton-contorno:hover, /* Continua el selector o el valor CSS */
+    .boton-contorno:focus { /* Aplica el estilo cuando el elemento recibe el foco */
+      color: var(--color-vino-oscuro); /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .cartel-deportivo { /* Estilos para .cartel-deportivo */
+      overflow: hidden; /* Controla el contenido que sale del elemento */
+      border: 1px solid rgba(255, 223, 121, 0.28); /* Define el borde, su grosor y su color */
+      background: var(--color-vino-oscuro); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .imagen-juega { /* Estilos para .imagen-juega */
+      display: block; /* Define como se acomodan los elementos */
+      width: 100%; /* Define el ancho del elemento */
+      height: auto; /* Define la altura del elemento */
+    } /* Cierra el bloque CSS */
+
+    /* Carrusel de fotos de las instalaciones */
+    .carrusel-deportivo { /* Estilos para .carrusel-deportivo */
+      position: relative; /* Define como se ubica el elemento en la pagina */
+      width: 100%; /* Define el ancho del elemento */
+      height: clamp(360px, 38vw, 480px); /* Define la altura del elemento */
+      overflow: hidden; /* Controla el contenido que sale del elemento */
+      background: var(--color-crema); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .pista-carrusel { /* Estilos para .pista-carrusel */
+      display: flex; /* Define como se acomodan los elementos */
+      width: 433.333333%; /* Define el ancho del elemento */
+      height: 100%; /* Define la altura del elemento */
+      animation: desplazar-carrusel 49.5s linear infinite; /* Aplica una animacion al elemento */
+    } /* Cierra el bloque CSS */
+
+    .foto-carrusel { /* Estilos para .foto-carrusel */
+      flex: 0 0 7.6923077%; /* Controla el espacio que ocupa el elemento flexible */
+      width: 7.6923077%; /* Define el ancho del elemento */
+      height: 100%; /* Define la altura del elemento */
+      object-fit: cover; /* Ajusta la imagen dentro de su espacio */
+      transform: scale(0.8); /* Mueve o cambia la forma del elemento */
+      transform-origin: center; /* Define el punto desde donde se transforma */
+      animation: resaltar-foto 49.5s linear infinite; /* Aplica una animacion al elemento */
+    } /* Cierra el bloque CSS */
+
+    .foto-carrusel:nth-child(3) { /* Aplica el estilo segun la posicion del elemento */
+      animation-delay: -45s; /* Espera antes de iniciar la animacion */
+    } /* Cierra el bloque CSS */
+
+    .foto-carrusel:nth-child(4) { /* Aplica el estilo segun la posicion del elemento */
+      animation-delay: -40.5s; /* Espera antes de iniciar la animacion */
+    } /* Cierra el bloque CSS */
+
+    .foto-carrusel:nth-child(5) { /* Aplica el estilo segun la posicion del elemento */
+      animation-delay: -36s; /* Espera antes de iniciar la animacion */
+    } /* Cierra el bloque CSS */
+
+    .foto-carrusel:nth-child(6) { /* Aplica el estilo segun la posicion del elemento */
+      animation-delay: -31.5s; /* Espera antes de iniciar la animacion */
+    } /* Cierra el bloque CSS */
+
+    .foto-carrusel:nth-child(7) { /* Aplica el estilo segun la posicion del elemento */
+      animation-delay: -27s; /* Espera antes de iniciar la animacion */
+    } /* Cierra el bloque CSS */
+
+    .foto-carrusel:nth-child(8) { /* Aplica el estilo segun la posicion del elemento */
+      animation-delay: -22.5s; /* Espera antes de iniciar la animacion */
+    } /* Cierra el bloque CSS */
+
+    .foto-carrusel:nth-child(9) { /* Aplica el estilo segun la posicion del elemento */
+      animation-delay: -18s; /* Espera antes de iniciar la animacion */
+    } /* Cierra el bloque CSS */
+
+    .foto-carrusel:nth-child(10) { /* Aplica el estilo segun la posicion del elemento */
+      animation-delay: -13.5s; /* Espera antes de iniciar la animacion */
+    } /* Cierra el bloque CSS */
+
+    .foto-carrusel:nth-child(11) { /* Aplica el estilo segun la posicion del elemento */
+      animation-delay: -9s; /* Espera antes de iniciar la animacion */
+    } /* Cierra el bloque CSS */
+
+    .foto-carrusel:nth-child(12) { /* Aplica el estilo segun la posicion del elemento */
+      animation-delay: -4.5s; /* Espera antes de iniciar la animacion */
+    } /* Cierra el bloque CSS */
+
+    .foto-carrusel:nth-child(1), /* Continua el selector o el valor CSS */
+    .foto-carrusel:nth-child(13) { /* Aplica el estilo segun la posicion del elemento */
+      animation: none; /* Aplica una animacion al elemento */
+    } /* Cierra el bloque CSS */
+
+    @keyframes resaltar-foto { /* Define los pasos de la animacion */
+      0%, /* Continua el selector o el valor CSS */
+      7.070707% { /* Estilos para 7.070707% */
+        transform: scale(1.1); /* Mueve o cambia la forma del elemento */
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); /* Define el ritmo de la animacion */
+      } /* Cierra el bloque CSS */
+
+      9.090909%, /* Continua el selector o el valor CSS */
+      97.979798% { /* Estilos para 97.979798% */
+        transform: scale(0.8); /* Mueve o cambia la forma del elemento */
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); /* Define el ritmo de la animacion */
+      } /* Cierra el bloque CSS */
+
+      100% { /* Estilos para 100% */
+        transform: scale(1.1); /* Mueve o cambia la forma del elemento */
+      } /* Cierra el bloque CSS */
+    } /* Cierra el bloque CSS */
+
+    @keyframes desplazar-carrusel { /* Define los pasos de la animacion */
+      0%, /* Continua el selector o el valor CSS */
+      7.070707% { /* Estilos para 7.070707% */
+        transform: translateX(0); /* Mueve o cambia la forma del elemento */
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); /* Define el ritmo de la animacion */
+      } /* Cierra el bloque CSS */
+
+      9.090909% { /* Estilos para 9.090909% */
+        transform: translateX(-7.6923077%); /* Mueve o cambia la forma del elemento */
+      } /* Cierra el bloque CSS */
+
+      16.161616% { /* Estilos para 16.161616% */
+        transform: translateX(-7.6923077%); /* Mueve o cambia la forma del elemento */
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); /* Define el ritmo de la animacion */
+      } /* Cierra el bloque CSS */
+
+      18.181818% { /* Estilos para 18.181818% */
+        transform: translateX(-15.3846154%); /* Mueve o cambia la forma del elemento */
+      } /* Cierra el bloque CSS */
+
+      25.252525% { /* Estilos para 25.252525% */
+        transform: translateX(-15.3846154%); /* Mueve o cambia la forma del elemento */
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); /* Define el ritmo de la animacion */
+      } /* Cierra el bloque CSS */
+
+      27.272727% { /* Estilos para 27.272727% */
+        transform: translateX(-23.0769231%); /* Mueve o cambia la forma del elemento */
+      } /* Cierra el bloque CSS */
+
+      34.343434% { /* Estilos para 34.343434% */
+        transform: translateX(-23.0769231%); /* Mueve o cambia la forma del elemento */
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); /* Define el ritmo de la animacion */
+      } /* Cierra el bloque CSS */
+
+      36.363636% { /* Estilos para 36.363636% */
+        transform: translateX(-30.7692308%); /* Mueve o cambia la forma del elemento */
+      } /* Cierra el bloque CSS */
+
+      43.434343% { /* Estilos para 43.434343% */
+        transform: translateX(-30.7692308%); /* Mueve o cambia la forma del elemento */
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); /* Define el ritmo de la animacion */
+      } /* Cierra el bloque CSS */
+
+      45.454545% { /* Estilos para 45.454545% */
+        transform: translateX(-38.4615385%); /* Mueve o cambia la forma del elemento */
+      } /* Cierra el bloque CSS */
+
+      52.525253% { /* Estilos para 52.525253% */
+        transform: translateX(-38.4615385%); /* Mueve o cambia la forma del elemento */
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); /* Define el ritmo de la animacion */
+      } /* Cierra el bloque CSS */
+
+      54.545455% { /* Estilos para 54.545455% */
+        transform: translateX(-46.1538462%); /* Mueve o cambia la forma del elemento */
+      } /* Cierra el bloque CSS */
+
+      61.616162% { /* Estilos para 61.616162% */
+        transform: translateX(-46.1538462%); /* Mueve o cambia la forma del elemento */
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); /* Define el ritmo de la animacion */
+      } /* Cierra el bloque CSS */
+
+      63.636364% { /* Estilos para 63.636364% */
+        transform: translateX(-53.8461538%); /* Mueve o cambia la forma del elemento */
+      } /* Cierra el bloque CSS */
+
+      70.707071% { /* Estilos para 70.707071% */
+        transform: translateX(-53.8461538%); /* Mueve o cambia la forma del elemento */
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); /* Define el ritmo de la animacion */
+      } /* Cierra el bloque CSS */
+
+      72.727273% { /* Estilos para 72.727273% */
+        transform: translateX(-61.5384615%); /* Mueve o cambia la forma del elemento */
+      } /* Cierra el bloque CSS */
+
+      79.797980% { /* Estilos para 79.797980% */
+        transform: translateX(-61.5384615%); /* Mueve o cambia la forma del elemento */
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); /* Define el ritmo de la animacion */
+      } /* Cierra el bloque CSS */
+
+      81.818182% { /* Estilos para 81.818182% */
+        transform: translateX(-69.2307692%); /* Mueve o cambia la forma del elemento */
+      } /* Cierra el bloque CSS */
+
+      88.888889% { /* Estilos para 88.888889% */
+        transform: translateX(-69.2307692%); /* Mueve o cambia la forma del elemento */
+        animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); /* Define el ritmo de la animacion */
+      } /* Cierra el bloque CSS */
+
+      90.909091%, /* Continua el selector o el valor CSS */
+      100% { /* Estilos para 100% */
+        transform: translateX(-76.9230769%); /* Mueve o cambia la forma del elemento */
+      } /* Cierra el bloque CSS */
+    } /* Cierra el bloque CSS */
+
+    @media (prefers-reduced-motion: reduce) { /* Respeta la preferencia de menos movimiento */
+      .pista-carrusel, /* Continua el selector o el valor CSS */
+      .foto-carrusel { /* Estilos para .foto-carrusel */
+        animation: none; /* Aplica una animacion al elemento */
+      } /* Cierra el bloque CSS */
+
+      .foto-carrusel { /* Estilos para .foto-carrusel */
+        transform: scale(0.8); /* Mueve o cambia la forma del elemento */
+      } /* Cierra el bloque CSS */
+
+      .foto-carrusel:nth-child(2) { /* Aplica el estilo segun la posicion del elemento */
+        transform: scale(1.1); /* Mueve o cambia la forma del elemento */
+      } /* Cierra el bloque CSS */
+    } /* Cierra el bloque CSS */
+
+    .franja-logo { /* Estilos para .franja-logo */
+      display: flex; /* Define como se acomodan los elementos */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      justify-content: center; /* Alinea los elementos en el eje principal */
+      padding: 0; /* Define el espacio interior del elemento */
+      background: var(--color-crema); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    /* Estilos de las secciones y sus encabezados */
+    .seccion { /* Estilos para .seccion */
+      max-width: 1200px; /* Limita el ancho maximo del elemento */
+      margin: 0 auto; /* Define el espacio exterior del elemento */
+      padding: 82px 7%; /* Define el espacio interior del elemento */
+    } /* Cierra el bloque CSS */
+
+    .encabezado-seccion { /* Estilos para .encabezado-seccion */
+      max-width: 650px; /* Limita el ancho maximo del elemento */
+      margin: 0 auto 38px; /* Define el espacio exterior del elemento */
+      text-align: center; /* Alinea el texto */
+    } /* Cierra el bloque CSS */
+
+    .encabezado-seccion h2 { /* Estilos para .encabezado-seccion h2 */
+      margin: 0 0 12px; /* Define el espacio exterior del elemento */
+      font-size: clamp(30px, 4vw, 46px); /* Define el tamano de la letra */
+      letter-spacing: -1px; /* Define el espacio entre letras */
+      text-transform: uppercase; /* Cambia mayusculas y minusculas del texto */
+    } /* Cierra el bloque CSS */
+
+    .encabezado-seccion p { /* Estilos para .encabezado-seccion p */
+      margin: 0; /* Define el espacio exterior del elemento */
+      color: var(--color-texto-suave); /* Define el color del texto */
+      font-size: 15px; /* Define el tamano de la letra */
+      line-height: 1.6; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .acerca { /* Estilos para .acerca */
+      display: grid; /* Define como se acomodan los elementos */
+      grid-template-columns: 1fr 1fr; /* Define las columnas de la cuadricula */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      gap: 8%; /* Define el espacio entre elementos */
+    } /* Cierra el bloque CSS */
+
+    .acerca h2 { /* Estilos para .acerca h2 */
+      margin: 0 0 16px; /* Define el espacio exterior del elemento */
+      font-size: clamp(29px, 4vw, 42px); /* Define el tamano de la letra */
+      line-height: 1.1; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .acerca p { /* Estilos para .acerca p */
+      color: var(--color-texto-suave); /* Define el color del texto */
+      font-size: 15px; /* Define el tamano de la letra */
+      line-height: 1.7; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-acerca { /* Estilos para .tarjeta-acerca */
+      padding: 32px; /* Define el espacio interior del elemento */
+      border-left: 4px solid var(--color-dorado); /* Define el borde izquierdo */
+      background: var(--color-superficie); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-acerca strong { /* Estilos para .tarjeta-acerca strong */
+      display: block; /* Define como se acomodan los elementos */
+      margin-bottom: 10px; /* Define el espacio debajo del elemento */
+      color: var(--color-dorado-claro); /* Define el color del texto */
+      font-size: 17px; /* Define el tamano de la letra */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-acerca p { /* Estilos para .tarjeta-acerca p */
+      margin: 0; /* Define el espacio exterior del elemento */
+    } /* Cierra el bloque CSS */
+
+    /* Tarjetas con información de cada deporte */
+    .seccion-deportes { /* Estilos para .seccion-deportes */
+      background: linear-gradient(135deg, var(--color-cancha-oscuro), var(--color-vino-oscuro) 72%, var(--color-carbon)); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .seccion-deportes .seccion { /* Estilos para .seccion-deportes .seccion */
+      max-width: 100%; /* Limita el ancho maximo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .rejilla-deportes { /* Estilos para .rejilla-deportes */
+      display: grid; /* Define como se acomodan los elementos */
+      grid-template-columns: repeat(3, 1fr); /* Define las columnas de la cuadricula */
+      gap: 18px; /* Define el espacio entre elementos */
+      max-width: 1032px; /* Limita el ancho maximo del elemento */
+      margin: 0 auto; /* Define el espacio exterior del elemento */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-deporte { /* Estilos para .tarjeta-deporte */
+      min-height: 350px; /* Define la altura minima del elemento */
+      padding: 27px; /* Define el espacio interior del elemento */
+      border: 1px solid rgba(255, 223, 121, 0.2); /* Define el borde, su grosor y su color */
+      background: var(--color-tarjeta); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .imagen-deporte { /* Estilos para .imagen-deporte */
+      display: block; /* Define como se acomodan los elementos */
+      width: 100%; /* Define el ancho del elemento */
+      height: 150px; /* Define la altura del elemento */
+      margin: 0 auto 20px; /* Define el espacio exterior del elemento */
+      border: 1px solid rgba(255, 255, 255, 0.1); /* Define el borde, su grosor y su color */
+      border-radius: 12px; /* Redondea las esquinas */
+      object-fit: cover; /* Ajusta la imagen dentro de su espacio */
+      object-position: center; /* Elige que parte de la imagen queda visible */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-deporte h3 { /* Estilos para .tarjeta-deporte h3 */
+      margin: 0 0 9px; /* Define el espacio exterior del elemento */
+      font-size: 20px; /* Define el tamano de la letra */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-deporte p { /* Estilos para .tarjeta-deporte p */
+      margin: 0; /* Define el espacio exterior del elemento */
+      color: var(--color-texto-suave); /* Define el color del texto */
+      font-size: 14px; /* Define el tamano de la letra */
+      line-height: 1.55; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-deporte p strong { /* Estilos para .tarjeta-deporte p strong */
+      color: var(--color-dorado-claro); /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .nota-deportes { /* Estilos para .nota-deportes */
+      max-width: 760px; /* Limita el ancho maximo del elemento */
+      margin: 24px auto 0; /* Define el espacio exterior del elemento */
+      color: var(--color-texto-suave); /* Define el color del texto */
+      font-size: 14px; /* Define el tamano de la letra */
+      text-align: center; /* Alinea el texto */
+    } /* Cierra el bloque CSS */
+
+    body { /* Estilos para body */
+      min-width: 320px; /* Define el ancho minimo del elemento */
+      background: /* Define el fondo del elemento */
+        radial-gradient(ellipse at 82% 18%, rgba(116, 31, 58, 0.18), transparent 35%), /* Continua el selector o el valor CSS */
+        var(--color-carbon); /* Continua la regla CSS */
+    } /* Cierra el bloque CSS */
+
+    .portada { /* Estilos para .portada */
+      position: relative; /* Define como se ubica el elemento en la pagina */
+      max-width: 1320px; /* Limita el ancho maximo del elemento */
+      min-height: min(690px, calc(100vh - 82px)); /* Define la altura minima del elemento */
+      padding-top: clamp(68px, 9vw, 112px); /* Define el espacio interior de arriba */
+      padding-bottom: clamp(68px, 9vw, 112px); /* Define el espacio interior de abajo */
+    } /* Cierra el bloque CSS */
+
+    .portada h1 { /* Estilos para .portada h1 */
+      text-wrap: balance; /* Controla como se acomodan los renglones */
+    } /* Cierra el bloque CSS */
+
+    .cartel-deportivo, /* Continua el selector o el valor CSS */
+    .ilustracion-comunidad { /* Estilos para .ilustracion-comunidad */
+      overflow: hidden; /* Controla el contenido que sale del elemento */
+      border: 1px solid rgba(255, 223, 121, 0.22); /* Define el borde, su grosor y su color */
+      border-radius: 22px; /* Redondea las esquinas */
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25); /* Agrega una sombra alrededor del elemento */
+    } /* Cierra el bloque CSS */
+
+    .cartel-deportivo { /* Estilos para .cartel-deportivo */
+      background: linear-gradient(145deg, var(--color-vino-oscuro), var(--color-superficie)); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .carrusel-deportivo { /* Estilos para .carrusel-deportivo */
+      border-radius: 22px; /* Redondea las esquinas */
+    } /* Cierra el bloque CSS */
+
+    .seccion { /* Estilos para .seccion */
+      padding-top: clamp(70px, 8vw, 104px); /* Define el espacio interior de arriba */
+      padding-bottom: clamp(70px, 8vw, 104px); /* Define el espacio interior de abajo */
+    } /* Cierra el bloque CSS */
+
+    .encabezado-seccion { /* Estilos para .encabezado-seccion */
+      margin-bottom: 48px; /* Define el espacio debajo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .encabezado-seccion h2, /* Continua el selector o el valor CSS */
+    .acerca h2, /* Continua el selector o el valor CSS */
+    .comunidad h2 { /* Estilos para .comunidad h2 */
+      text-wrap: balance; /* Controla como se acomodan los renglones */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-acerca { /* Estilos para .tarjeta-acerca */
+      border: 1px solid rgba(255, 223, 121, 0.16); /* Define el borde, su grosor y su color */
+      border-left: 4px solid var(--color-dorado); /* Define el borde izquierdo */
+      border-radius: 0 18px 18px 0; /* Redondea las esquinas */
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.14); /* Agrega una sombra alrededor del elemento */
+    } /* Cierra el bloque CSS */
+
+    .rejilla-deportes { /* Estilos para .rejilla-deportes */
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); /* Define las columnas de la cuadricula */
+      gap: 20px; /* Define el espacio entre elementos */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-deporte { /* Estilos para .tarjeta-deporte */
+      min-height: 0; /* Define la altura minima del elemento */
+      border-radius: 16px; /* Redondea las esquinas */
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.16); /* Agrega una sombra alrededor del elemento */
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; /* Suaviza los cambios de estilo */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-deporte:hover { /* Aplica el estilo al pasar el cursor */
+      transform: translateY(-5px); /* Mueve o cambia la forma del elemento */
+      border-color: rgba(255, 223, 121, 0.55); /* Define el color del borde */
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.25); /* Agrega una sombra alrededor del elemento */
+    } /* Cierra el bloque CSS */
+
+    .caja-evento { /* Estilos para .caja-evento */
+      border-radius: 0 16px 16px 0; /* Redondea las esquinas */
+    } /* Cierra el bloque CSS */
+
+    .boton { /* Estilos para .boton */
+      border-radius: 9px; /* Redondea las esquinas */
+      box-shadow: 0 8px 20px rgba(228, 184, 63, 0.12); /* Agrega una sombra alrededor del elemento */
+    } /* Cierra el bloque CSS */
+
+    .boton-contorno { /* Estilos para .boton-contorno */
+      box-shadow: none; /* Agrega una sombra alrededor del elemento */
+    } /* Cierra el bloque CSS */
+
+    .unete { /* Estilos para .unete */
+      max-width: 760px; /* Limita el ancho maximo del elemento */
+      margin: 0 auto; /* Define el espacio exterior del elemento */
+    } /* Cierra el bloque CSS */
+
+    footer { /* Estilos para footer */
+      padding-top: 30px; /* Define el espacio interior de arriba */
+      padding-bottom: 30px; /* Define el espacio interior de abajo */
+    } /* Cierra el bloque CSS */
+
+    /* Ajustes para tabletas y pantallas pequeñas */
+    @media (max-width: 760px) { /* Aplica estos estilos hasta 760 px de ancho */
+      .portada { /* Estilos para .portada */
+        min-height: auto; /* Define la altura minima del elemento */
+        padding-top: 58px; /* Define el espacio interior de arriba */
+        padding-bottom: 64px; /* Define el espacio interior de abajo */
+      } /* Cierra el bloque CSS */
+
+      .rejilla-deportes { /* Estilos para .rejilla-deportes */
+        grid-template-columns: 1fr; /* Define las columnas de la cuadricula */
+      } /* Cierra el bloque CSS */
+    } /* Cierra el bloque CSS */
+
+    @media (prefers-reduced-motion: reduce) { /* Respeta la preferencia de menos movimiento */
+      html { /* Estilos para html */
+        scroll-behavior: auto; /* Controla la suavidad del desplazamiento */
+      } /* Cierra el bloque CSS */
+
+      .tarjeta-deporte { /* Estilos para .tarjeta-deporte */
+        transition: none; /* Suaviza los cambios de estilo */
+      } /* Cierra el bloque CSS */
+    } /* Cierra el bloque CSS */
+
+    /* Secciones de comunidad, eventos y contacto */
+    .comunidad { /* Estilos para .comunidad */
+      display: grid; /* Define como se acomodan los elementos */
+      grid-template-columns: 1fr 1fr; /* Define las columnas de la cuadricula */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      gap: 7%; /* Define el espacio entre elementos */
+    } /* Cierra el bloque CSS */
+
+    .ilustracion-comunidad { /* Estilos para .ilustracion-comunidad */
+      display: flex; /* Define como se acomodan los elementos */
+      min-height: 290px; /* Define la altura minima del elemento */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      justify-content: center; /* Alinea los elementos en el eje principal */
+      overflow: hidden; /* Controla el contenido que sale del elemento */
+      background: var(--color-cancha-oscuro); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .imagen-comunidad { /* Estilos para .imagen-comunidad */
+      display: block; /* Define como se acomodan los elementos */
+      width: 100%; /* Define el ancho del elemento */
+      min-height: inherit; /* Define la altura minima del elemento */
+      object-fit: cover; /* Ajusta la imagen dentro de su espacio */
+    } /* Cierra el bloque CSS */
+
+    .comunidad h2 { /* Estilos para .comunidad h2 */
+      margin: 0 0 15px; /* Define el espacio exterior del elemento */
+      font-size: 34px; /* Define el tamano de la letra */
+      line-height: 1.12; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .comunidad p { /* Estilos para .comunidad p */
+      color: var(--color-texto-suave); /* Define el color del texto */
+      font-size: 15px; /* Define el tamano de la letra */
+      line-height: 1.7; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .eventos { /* Estilos para .eventos */
+      background: var(--color-crema); /* Define el fondo del elemento */
+      color: var(--color-texto-oscuro); /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .eventos .encabezado-seccion p { /* Estilos para .eventos .encabezado-seccion p */
+      color: #665b5e; /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .caja-evento { /* Estilos para .caja-evento */
+      display: flex; /* Define como se acomodan los elementos */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      justify-content: space-between; /* Alinea los elementos en el eje principal */
+      gap: 25px; /* Define el espacio entre elementos */
+      max-width: 800px; /* Limita el ancho maximo del elemento */
+      margin: 0 auto; /* Define el espacio exterior del elemento */
+      padding: 25px 28px; /* Define el espacio interior del elemento */
+      border-left: 5px solid var(--color-dorado); /* Define el borde izquierdo */
+      background: #fffdf8; /* Define el fondo del elemento */
+      box-shadow: 0 8px 24px rgba(70, 24, 39, 0.12); /* Agrega una sombra alrededor del elemento */
+    } /* Cierra el bloque CSS */
+
+    .caja-evento h3 { /* Estilos para .caja-evento h3 */
+      margin: 0 0 7px; /* Define el espacio exterior del elemento */
+      font-size: 19px; /* Define el tamano de la letra */
+    } /* Cierra el bloque CSS */
+
+    .caja-evento p { /* Estilos para .caja-evento p */
+      margin: 0; /* Define el espacio exterior del elemento */
+      color: #665b5e; /* Define el color del texto */
+      font-size: 14px; /* Define el tamano de la letra */
+      line-height: 1.5; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .etiqueta-evento { /* Estilos para .etiqueta-evento */
+      flex-shrink: 0; /* Controla cuanto puede reducirse el elemento flexible */
+      padding: 10px 13px; /* Define el espacio interior del elemento */
+      border-radius: 3px; /* Redondea las esquinas */
+      background: var(--color-dorado); /* Define el fondo del elemento */
+      font-size: 12px; /* Define el tamano de la letra */
+      font-weight: 700; /* Define el grosor de la letra */
+    } /* Cierra el bloque CSS */
+
+    .unete { /* Estilos para .unete */
+      text-align: center; /* Alinea el texto */
+    } /* Cierra el bloque CSS */
+
+    .unete p { /* Estilos para .unete p */
+      max-width: 590px; /* Limita el ancho maximo del elemento */
+      margin: 0 auto 23px; /* Define el espacio exterior del elemento */
+      color: var(--color-texto-suave); /* Define el color del texto */
+      font-size: 15px; /* Define el tamano de la letra */
+      line-height: 1.7; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    footer { /* Estilos para footer */
+      padding: 24px 7%; /* Define el espacio interior del elemento */
+      border-top: 1px solid rgba(255, 223, 121, 0.2); /* Define el borde superior */
+      background: var(--color-vino-oscuro); /* Define el fondo del elemento */
+      color: var(--color-crema); /* Define el color del texto */
+      font-size: 12px; /* Define el tamano de la letra */
+      text-align: center; /* Alinea el texto */
+    } /* Cierra el bloque CSS */
+
+    /* Acomodo del menú y las secciones en móvil */
+    @media (max-width: 760px) { /* Aplica estos estilos hasta 760 px de ancho */
+      .barra-superior { /* Estilos para .barra-superior */
+        flex-wrap: wrap; /* Permite que los elementos flexibles pasen a otra fila */
+        gap: 12px; /* Define el espacio entre elementos */
+        padding: 12px 5%; /* Define el espacio interior del elemento */
+      } /* Cierra el bloque CSS */
+
+      .grupo-marca { /* Estilos para .grupo-marca */
+        gap: 10px; /* Define el espacio entre elementos */
+      } /* Cierra el bloque CSS */
+
+      .navegacion { /* Estilos para .navegacion */
+        width: 100%; /* Define el ancho del elemento */
+        justify-content: space-between; /* Alinea los elementos en el eje principal */
+        gap: 9px; /* Define el espacio entre elementos */
+      } /* Cierra el bloque CSS */
+
+      .navegacion a { /* Estilos para .navegacion a */
+        font-size: 12px; /* Define el tamano de la letra */
+      } /* Cierra el bloque CSS */
+
+      .portada, /* Continua el selector o el valor CSS */
+      .acerca, /* Continua el selector o el valor CSS */
+      .comunidad { /* Estilos para .comunidad */
+        grid-template-columns: 1fr; /* Define las columnas de la cuadricula */
+      } /* Cierra el bloque CSS */
+
+      .portada { /* Estilos para .portada */
+        gap: 38px; /* Define el espacio entre elementos */
+        padding: 55px 7%; /* Define el espacio interior del elemento */
+      } /* Cierra el bloque CSS */
+
+      .carrusel-deportivo { /* Estilos para .carrusel-deportivo */
+        height: 320px; /* Define la altura del elemento */
+      } /* Cierra el bloque CSS */
+
+      .foto-carrusel { /* Estilos para .foto-carrusel */
+        object-fit: contain; /* Ajusta la imagen dentro de su espacio */
+      } /* Cierra el bloque CSS */
+
+      .rejilla-deportes { /* Estilos para .rejilla-deportes */
+        grid-template-columns: 1fr; /* Define las columnas de la cuadricula */
+      } /* Cierra el bloque CSS */
+
+      .tarjeta-deporte { /* Estilos para .tarjeta-deporte */
+        min-height: auto; /* Define la altura minima del elemento */
+      } /* Cierra el bloque CSS */
+
+      .ilustracion-comunidad { /* Estilos para .ilustracion-comunidad */
+        min-height: 220px; /* Define la altura minima del elemento */
+      } /* Cierra el bloque CSS */
+    } /* Cierra el bloque CSS */
+
+    /* Ajustes para teléfonos angostos */
+    @media (max-width: 440px) { /* Aplica estos estilos hasta 440 px de ancho */
+      .marca { /* Estilos para .marca */
+        font-size: 13px; /* Define el tamano de la letra */
+      } /* Cierra el bloque CSS */
+
+      .marca img { /* Estilos para .marca img */
+        width: 48px; /* Define el ancho del elemento */
+        height: 48px; /* Define la altura del elemento */
+      } /* Cierra el bloque CSS */
+
+      .navegacion { /* Estilos para .navegacion */
+        flex-wrap: wrap; /* Permite que los elementos flexibles pasen a otra fila */
+        justify-content: flex-start; /* Alinea los elementos en el eje principal */
+        gap: 10px 18px; /* Define el espacio entre elementos */
+      } /* Cierra el bloque CSS */
+
+      .portada { /* Estilos para .portada */
+        padding-top: 43px; /* Define el espacio interior de arriba */
+      } /* Cierra el bloque CSS */
+
+      h1 { /* Estilos para h1 */
+        letter-spacing: -2px; /* Define el espacio entre letras */
+      } /* Cierra el bloque CSS */
+
+      .seccion { /* Estilos para .seccion */
+        padding: 60px 7%; /* Define el espacio interior del elemento */
+      } /* Cierra el bloque CSS */
+
+      .caja-evento { /* Estilos para .caja-evento */
+        align-items: flex-start; /* Alinea los elementos en el eje transversal */
+        flex-direction: column; /* Define la direccion de los elementos flexibles */
+      } /* Cierra el bloque CSS */
+    } /* Cierra el bloque CSS */
+  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+</head>
+<body>
+  {% include "_site_navigation.html" %}
+
+  <!-- Portada con accesos a deportes y comunidad -->
+  <div class="portada" id="inicio">
+    <div>
+      <p class="etiqueta">Deporte · amistad · comunidad</p>
+      <h1>El deporte nos une</h1>
+      <p class="texto-portada">
+        En Deportivo Tepalcates creemos que cada partido, entrenamiento y nuevo reto
+        es una oportunidad para crecer. Ven a compartir tu pasion por de deporte.
+      </p>
+      <div class="fila-botones">
+        <a class="boton" href="#deportes">Conoce los deportes</a>
+        <a class="boton boton-contorno" href="#comunidad">Saber más</a>
+      </div>
+    </div>
+    <div class="cartel-deportivo">
+      <img class="imagen-juega" src="{{ url_for('static', filename='imagen_juega.png') }}" alt="¡Juega! Tu equipo te espera">
+    </div>
+  </div>
+
+  <!-- Carrusel de fotos de las instalaciones -->
+  <div class="franja-logo">
+    <div class="carrusel-deportivo" role="region" aria-label="Instalaciones deportivas">
+      <div class="pista-carrusel">
+        <img class="foto-carrusel" src="{{ url_for('static', filename='img_gimnasiaTep.jpeg') }}" alt="" aria-hidden="true">
+        <img class="foto-carrusel" src="{{ url_for('static', filename='img_natacionTep.webp') }}" alt="Alberca deportiva de Tepalcates" aria-hidden="false">
+        <img class="foto-carrusel" src="{{ url_for('static', filename='img_basquetTep.jpg') }}" alt="Cancha techada de Tepalcates" aria-hidden="true">
+        <img class="foto-carrusel" src="{{ url_for('static', filename='img_basquet2Tep.jpeg') }}" alt="Personas jugando básquetbol en Tepalcates" aria-hidden="true">
+        <img class="foto-carrusel" src="{{ url_for('static', filename='img_canchaTep.jpeg') }}" alt="Pista de atletismo y cancha deportiva de Tepalcates" aria-hidden="true">
+        <img class="foto-carrusel" src="{{ url_for('static', filename='img_cancha2Tep.jpeg') }}" alt="Cancha de fútbol de Tepalcates" aria-hidden="true">
+        <img class="foto-carrusel" src="{{ url_for('static', filename='img_cancha3Tep.jpeg') }}" alt="Estadio y pista deportiva de Tepalcates" aria-hidden="true">
+        <img class="foto-carrusel" src="{{ url_for('static', filename='img_boxingTep.jpeg') }}" alt="Boxeo en Tepalcates" aria-hidden="true">
+        <img class="foto-carrusel" src="{{ url_for('static', filename='img_gimnasia2Tep.jpeg') }}" alt="Gimnasia en Tepalcates" aria-hidden="true">
+        <img class="foto-carrusel" src="{{ url_for('static', filename='img_gimnasia3Tep.jpeg') }}" alt="Práctica de gimnasia en Tepalcates" aria-hidden="true">
+        <img class="foto-carrusel" src="{{ url_for('static', filename='img_gimnasiaTep.jpeg') }}" alt="Área de gimnasia de Tepalcates" aria-hidden="true">
+        <img class="foto-carrusel" src="{{ url_for('static', filename='img_natacionTep.webp') }}" alt="" aria-hidden="true">
+        <img class="foto-carrusel" src="{{ url_for('static', filename='img_basquetTep.jpg') }}" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </div>
+
+  <!-- Información sobre la comunidad del deportivo -->
+  <div class="seccion acerca">
+    <div>
+      <p class="etiqueta">Más que deporte</p>
+      <h2>Un lugar para activarnos y convivir</h2>
+      <p>
+        El deporte ayuda a cuidar nuestra salud, descubrir nuevas habilidades y
+        formar amistades. En Tepalcates queremos que todas las personas encuentren
+        un motivo para ponerse en movimiento y sentirse parte de un equipo, buscamos que todos
+        se integren de manera colaborativa.
+      </p>
+    </div>
+    <div class="tarjeta-acerca">
+      <strong>Pasión que se comparte</strong>
+      <p>
+        Ven con tus amigos, conoce a otras personas y disfruta de un ambiente
+        donde el esfuerzo, el respeto y la buena actitud siempre cuentan, reccuerda
+        que cada partido es un escalon mas al exito y ayuda a tu cuerpo a tener 
+        una buena salud cardiaca.
+      </p>
+    </div>
+  </div>
+
+  <!-- Deportes, características y equipo sugerido -->
+  <div class="seccion-deportes" id="deportes">
+    <div class="seccion">
+      <div class="encabezado-seccion">
+        <p class="etiqueta">Es momento de aprender un poco</p>
+        <h2>DEPORTES</h2>
+        <p>Hay muchas formas de disfrutar la actividad física. ¿De cual te <br>gustaria saber?</p>
+      </div>
+      <div class="rejilla-deportes">
+        <div class="tarjeta-deporte">
+          <img class="imagen-deporte" src="/static/futbol_info.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h3>Fútbol</h3>
+          <p>
+            Dos equipos de 11 jugadores compiten por anotar goles en la portería rival durante 90 minutos.
+            <br><strong>Se trabaja:</strong> coordinación, visión de campo, control del balón y juego en equipo.
+            <br><strong>Equipo indicado:</strong> uniforme deportivo y calcetas largas.
+            <br><strong>Información del grupo:</strong> entrenamiento de 9 a. m. a 12 p. m.; edades infantiles de 6 a 10 años.
+          </p>
+        </div>
+        <div class="tarjeta-deporte">
+          <img class="imagen-deporte" src="/static/basquet_info.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h3>Basquetbol</h3>
+          <p>
+            Dos equipos de cinco jugadores compiten por anotar puntos encestando el balón en el aro rival, ubicado a 3.05 metros de altura.
+            <br><strong>Se practica:</strong> bote, pases, tiros, defensa y colaboración con el equipo.
+            <br><strong>Para empezar:</strong> ropa cómoda, calzado deportivo y un balón de básquetbol.
+          </p>
+        </div>
+        <div class="tarjeta-deporte">
+          <img class="imagen-deporte" src="/static/atletismo_info.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h3>Atletismo</h3>
+          <p>
+            Reúne pruebas de carrera, salto y lanzamiento, que se practican en pista y otros espacios deportivos.
+            <br><strong>Se trabaja:</strong> velocidad, resistencia, fuerza, coordinación y técnica.
+            <br><strong>Para empezar:</strong> ropa cómoda, calzado adecuado para correr y agua para hidratarte.
+          </p>
+        </div>
+        <div class="tarjeta-deporte">
+          <img class="imagen-deporte" src="/static/natacion_info.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h3>Natación</h3>
+          <p>
+            Es el desplazamiento en el agua mediante movimientos coordinados del cuerpo y distintas técnicas de nado.
+            <br><strong>Se practica:</strong> respiración, coordinación, resistencia y control del cuerpo en el agua.
+            <br><strong>Equipo personal sugerido:</strong> traje de baño, gorra, goggles y toalla.
+          </p>
+        </div>
+        <div class="tarjeta-deporte">
+          <img class="imagen-deporte" src="/static/kickboxing_info.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h3>Kick-Boxing</h3>
+          <p>
+            Deporte de contacto que combina técnicas de boxeo y patadas.
+            <br><strong>Se trabaja:</strong> condición física, coordinación, técnica y disciplina.
+            <br><strong>Requisitos indicados:</strong> examen médico y podológico, copias del acta de nacimiento y CURP, credencial de lector en caso de menores y firma responsiva.
+            <br><strong>Edades:</strong> desde los 6 años, sin límite de edad; pueden inscribirse ambos sexos.
+            <br><strong>Material:</strong> careta de barra, protector bucal, guantes y vendas, peto para damas, suspensor para hombres y espinilleras.
+          </p>
+        </div>
+        <div class="tarjeta-deporte">
+          <img class="imagen-deporte" src="/static/gimnasia_info.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h3>Gimnasia</h3>
+          <p>
+            Disciplina de movimientos coordinados que puede practicarse en el suelo y en aparatos.
+            <br><strong>Se trabaja:</strong> fuerza, flexibilidad, equilibrio y coordinación motriz.
+            <br><strong>Grupos y edades indicados:</strong> grupos de 12; iniciación de 6 a 13 años y gimnasia mixta a partir de los 15.
+            <br><strong>Inscripción:</strong> se realiza cada tres meses e incluye una clase muestra; se requiere carta responsiva.
+            <br><strong>Material:</strong> colchonetas, barras cimétricas, trampolines, muñequeras, magnesio y logas.
+            <br><strong>Importante:</strong> es una actividad de riesgo; sigue las indicaciones del personal y utiliza el equipo adecuado.
+          </p>
+        </div>
+        <div class="tarjeta-deporte">
+          <img class="imagen-deporte" src="/static/wushu_info.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h3>Wushu</h3>
+          <p>
+            Arte marcial de origen chino que combina formas, movimientos, patadas y técnicas de defensa.
+            <br><strong>Se trabaja:</strong> coordinación, equilibrio, flexibilidad, fuerza y disciplina.
+            <br><strong>Para empezar:</strong> ropa deportiva cómoda y calzado adecuado para la práctica.
+          </p>
+        </div>
+        <div class="tarjeta-deporte">
+          <img class="imagen-deporte" src="/static/taekwondo_info.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h3>Taekwondo</h3>
+          <p>
+            Arte marcial coreano conocido por sus técnicas de patadas, desplazamientos y defensa.
+            <br><strong>Se trabaja:</strong> flexibilidad, velocidad, coordinación, fuerza y autocontrol.
+            <br><strong>Para empezar:</strong> ropa deportiva y uniforme de taekwondo o dobok.
+          </p>
+        </div>
+        <div class="tarjeta-deporte">
+          <img class="imagen-deporte" src="/static/karate_info.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h3>Kárate</h3>
+          <p>
+            Arte marcial japonés basado en golpes, bloqueos, defensas y desplazamientos controlados.
+            <br><strong>Se trabaja:</strong> concentración, disciplina, fuerza, equilibrio y técnica.
+            <br><strong>Para empezar:</strong> uniforme de kárate, cinturón y equipo de protección indicado.
+          </p>
+        </div>
+        <div class="tarjeta-deporte">
+          <img class="imagen-deporte" src="/static/limalama_info.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h3>Lima Lama</h3>
+          <p>
+            Arte marcial polinesio que integra golpes, patadas, defensas y movimientos fluidos.
+            <br><strong>Se trabaja:</strong> coordinación, agilidad, fuerza, condición física y disciplina.
+            <br><strong>Para empezar:</strong> ropa deportiva cómoda y equipo de protección recomendado.
+          </p>
+        </div>
+        <div class="tarjeta-deporte">
+          <img class="imagen-deporte" src="/static/box_info.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h3>Box</h3>
+          <p>
+            Deporte de combate basado en golpes con los puños dentro de una técnica y reglas específicas.
+            <br><strong>Se trabaja:</strong> velocidad, resistencia, fuerza, coordinación y reflejos.
+            <br><strong>Material:</strong> vendas, guantes, protector bucal y equipo de protección indicado.
+          </p>
+        </div>
+        <div class="tarjeta-deporte">
+          <img class="imagen-deporte" src="/static/tocho_info.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h3>Tocho bandera</h3>
+          <p>
+            Variante de fútbol americano sin contacto físico, en la que se detiene la jugada quitando una bandera al portador del balón.
+            <br><strong>Se trabaja:</strong> pases, rutas, velocidad, estrategia y trabajo en equipo.
+            <br><strong>Para empezar:</strong> ropa cómoda, tenis deportivos y cinturón con banderas.
+          </p>
+        </div>
+        <div class="tarjeta-deporte">
+          <img class="imagen-deporte" src="/static/voley_info.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <h3>Voleibol</h3>
+          <p>
+            Deporte de equipo en el que los jugadores pasan el balón por encima de una red y buscan hacerlo caer en el campo contrario.
+            <br><strong>Se trabaja:</strong> salto, recepción, saque, bloqueo, coordinación y colaboración.
+            <br><strong>Para empezar:</strong> ropa deportiva, rodilleras opcionales y calzado adecuado para cancha.
+          </p>
+        </div>
+      </div>
+      <p class="nota-deportes">El equipo personal sugerido no reemplaza los requisitos del Deportivo. Confirma con el personal los horarios, edades y materiales vigentes antes de inscribirte.</p>
+    </div>
+  </div>
+
+  <!-- Actividades y convivencia de la comunidad -->
+  <div class="seccion comunidad" id="comunidad">
+    <div class="ilustracion-comunidad">
+      <img class="imagen-comunidad" src="{{ url_for('static', filename='cancha2d.jpg') }}" alt="Cancha deportiva de Tepalcates">
+    </div>
+    <div>
+      <p class="etiqueta">Crecer juntos</p>
+      <h2>Un equipo también se construye fuera de la cancha</h2>
+      <p>
+        La actividad física puede ser una gran aliada para tener una vida más
+        saludable, despejar la mente y mantenernos cerca de nuestra comunidad.
+        Cada persona aporta algo especial al equipo.
+      </p>
+      <a class="boton boton-contorno" href="#contacto">Sé parte</a>
+    </div>
+  </div>
+
+  <!-- Avisos de próximos eventos -->
+  <div class="eventos" id="eventos">
+    <div class="seccion">
+      <div class="encabezado-seccion">
+        <p class="etiqueta">Siempre hay algo por vivir</p>
+        <h2>Eventos y actividades</h2>
+        <p>Estate pendiente de las próximas actividades del Deportivo Tepalcates.</p>
+      </div>
+      <div class="caja-evento">
+        <div>
+          <h3>Próximamente: encuentro deportivo</h3>
+          <p>Muy pronto compartiremos más información sobre fechas y actividades.</p>
+        </div>
+        <span class="etiqueta-evento">¡Mantente al tanto!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Invitación para acercarse al deportivo -->
+  <div class="seccion unete" id="contacto">
+    <p class="etiqueta">Tu proxima jugada comienza aqui</p>
+    <h2>¿Te unes al equipo?</h2>
+    <p>
+      Acércate al Deportivo Tepalcates para conocer más sobre las actividades y
+      encontrar la mejor manera de participar.
+    </p>
+    <a class="boton" href="#inicio">Volver al inicio</a>
+  </div>
+
+  <footer>
+    Deportivo Tepalcates · Chimalhuacán · Deporte y comunidad
+  </footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{% extends "formulario_base.html" %}
+
+{% block titulo %}Registro a un deporte{% endblock %}
+{% block etiqueta %}Súmate al equipo{% endblock %}
+{% block encabezado %}Regístrate a un deporte{% endblock %}
+{% block descripcion %}Déjanos tus datos y el deporte que te interesa. El equipo del deportivo podrá ponerse en contacto contigo para darte información sobre inscripción y horarios.{% endblock %}
+
+{% block formulario %}
+  <!-- Formulario para pedir información de inscripción a un deporte -->
+  <form method="post" action="{{ url_for('registro_deporte') }}">
+    <!-- Token que valida que el envío viene de este formulario -->
+    <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
+    <!-- Datos de contacto de la persona interesada -->
+    <div class="campos-formulario">
+      <div class="campo">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" name="nombre" type="text" maxlength="100" autocomplete="name" required value="{{ request.form.get('nombre', '') }}">
+      </div>
+      <div class="campo">
+        <label for="edad">Edad</label>
+        <input id="edad" name="edad" type="number" min="3" max="120" inputmode="numeric" value="{{ request.form.get('edad', '') }}">
+        <p class="ayuda-campo">Opcional</p>
+      </div>
+      <div class="campo">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" type="email" maxlength="254" autocomplete="email" required value="{{ request.form.get('correo', '') }}">
+      </div>
+      <div class="campo">
+        <label for="telefono">Teléfono</label>
+        <input id="telefono" name="telefono" type="tel" maxlength="20" autocomplete="tel" required value="{{ request.form.get('telefono', '') }}">
+      </div>
+      <div class="campo campo-completo">
+        <label for="deporte">Deporte</label>
+        <select id="deporte" name="deporte" required>
+          <option value="">Elige un deporte</option>
+          {% for deporte in deportes %}
+            <option value="{{ deporte }}" {% if request.form.get('deporte') == deporte %}selected{% endif %}>{{ deporte }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <!-- Comentario opcional para agregar una duda -->
+      <div class="campo campo-completo">
+        <label for="comentario">Deja un comentario o una duda</label>
+        <textarea id="comentario" name="comentario" maxlength="1000" rows="4">{{ request.form.get('comentario', '') }}</textarea>
+        <p class="ayuda-campo">Opcional, máximo 1000 caracteres</p>
+      </div>
+    </div>
+    <!-- Acciones para enviar la solicitud o volver a los deportes -->
+    <div class="acciones-formulario">
+      <button class="boton-formulario" type="submit">Enviar inscripción</button>
+      <a class="boton-formulario boton-secundario" href="{{ url_for('principal') }}#deportes">Ver deportes</a>
+    </div>
+  </form>
+{% endblock %}

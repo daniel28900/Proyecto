@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titulo %}{% endblock %} | Deportivo Tepalcates</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+  <style>
+    /* Colores y estilos que comparten los formularios */
+    :root { /* Guarda valores reutilizables para los estilos */
+      --color-vino: #741f3a; /* Guarda un color reutilizable */
+      --color-vino-oscuro: #3d1725; /* Guarda un color reutilizable */
+      --color-dorado: #e4b83f; /* Guarda un color reutilizable */
+      --color-dorado-claro: #ffdf79; /* Guarda un color reutilizable */
+      --color-carbon: #141a19; /* Guarda un color reutilizable */
+      --color-superficie: #1d2925; /* Guarda un color reutilizable */
+      --color-tarjeta: #263630; /* Guarda un color reutilizable */
+      --color-crema: #f7f5ec; /* Guarda un color reutilizable */
+      --color-texto-suave: #cbd2cc; /* Guarda un color reutilizable */
+    } /* Cierra el bloque CSS */
+
+    * { /* Aplica esta regla a todos los elementos */
+      box-sizing: border-box; /* Incluye el borde dentro del tamano total */
+    } /* Cierra el bloque CSS */
+
+    body { /* Estilos para body */
+      margin: 0; /* Define el espacio exterior del elemento */
+      background: var(--color-carbon); /* Define el fondo del elemento */
+      color: var(--color-crema); /* Define el color del texto */
+      font-family: Arial, Helvetica, sans-serif; /* Elige el tipo de letra */
+    } /* Cierra el bloque CSS */
+
+    .pagina-formulario { /* Estilos para .pagina-formulario */
+      width: min(760px, 90%); /* Define el ancho del elemento */
+      margin: 0 auto; /* Define el espacio exterior del elemento */
+      padding: 54px 0 72px; /* Define el espacio interior del elemento */
+    } /* Cierra el bloque CSS */
+
+    .introduccion-formulario { /* Estilos para .introduccion-formulario */
+      margin-bottom: 26px; /* Define el espacio debajo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .introduccion-formulario .etiqueta { /* Estilos para .introduccion-formulario .etiqueta */
+      margin: 0 0 10px; /* Define el espacio exterior del elemento */
+      color: var(--color-dorado-claro); /* Define el color del texto */
+      font-size: 12px; /* Define el tamano de la letra */
+      font-weight: 800; /* Define el grosor de la letra */
+      letter-spacing: 2px; /* Define el espacio entre letras */
+      text-transform: uppercase; /* Cambia mayusculas y minusculas del texto */
+    } /* Cierra el bloque CSS */
+
+    .introduccion-formulario h1 { /* Estilos para .introduccion-formulario h1 */
+      margin: 0 0 12px; /* Define el espacio exterior del elemento */
+      font-size: clamp(32px, 6vw, 48px); /* Define el tamano de la letra */
+      letter-spacing: -1px; /* Define el espacio entre letras */
+    } /* Cierra el bloque CSS */
+
+    .introduccion-formulario p:last-child { /* Estilos para .introduccion-formulario p:last-child */
+      margin: 0; /* Define el espacio exterior del elemento */
+      color: var(--color-texto-suave); /* Define el color del texto */
+      line-height: 1.65; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .tarjeta-formulario { /* Estilos para .tarjeta-formulario */
+      padding: clamp(20px, 5vw, 36px); /* Define el espacio interior del elemento */
+      border: 1px solid rgba(255, 223, 121, 0.18); /* Define el borde, su grosor y su color */
+      border-radius: 8px; /* Redondea las esquinas */
+      background: var(--color-superficie); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    /* Ordena los campos y sus etiquetas */
+    .campos-formulario { /* Estilos para .campos-formulario */
+      display: grid; /* Define como se acomodan los elementos */
+      grid-template-columns: repeat(2, minmax(0, 1fr)); /* Define las columnas de la cuadricula */
+      gap: 18px; /* Define el espacio entre elementos */
+    } /* Cierra el bloque CSS */
+
+    .campo { /* Estilos para .campo */
+      display: grid; /* Define como se acomodan los elementos */
+      gap: 7px; /* Define el espacio entre elementos */
+    } /* Cierra el bloque CSS */
+
+    .campo-completo { /* Estilos para .campo-completo */
+      grid-column: 1 / -1; /* Define las columnas que ocupa el elemento */
+    } /* Cierra el bloque CSS */
+
+    .campo label { /* Estilos para .campo label */
+      color: var(--color-crema); /* Define el color del texto */
+      font-size: 14px; /* Define el tamano de la letra */
+      font-weight: 700; /* Define el grosor de la letra */
+    } /* Cierra el bloque CSS */
+
+    .campo input, /* Continua el selector o el valor CSS */
+    .campo select, /* Continua el selector o el valor CSS */
+    .campo textarea { /* Estilos para .campo textarea */
+      width: 100%; /* Define el ancho del elemento */
+      min-height: 46px; /* Define la altura minima del elemento */
+      padding: 11px 12px; /* Define el espacio interior del elemento */
+      border: 1px solid rgba(255, 223, 121, 0.3); /* Define el borde, su grosor y su color */
+      border-radius: 4px; /* Redondea las esquinas */
+      background: #141a19; /* Define el fondo del elemento */
+      color: var(--color-crema); /* Define el color del texto */
+      font: inherit; /* Agrupa varias opciones de la fuente */
+    } /* Cierra el bloque CSS */
+
+    .campo textarea { /* Estilos para .campo textarea */
+      min-height: 110px; /* Define la altura minima del elemento */
+      resize: vertical; /* Permite cambiar el tamano del campo */
+    } /* Cierra el bloque CSS */
+
+    .campo input:focus, /* Continua el selector o el valor CSS */
+    .campo select:focus, /* Continua el selector o el valor CSS */
+    .campo textarea:focus { /* Aplica el estilo cuando el elemento recibe el foco */
+      outline: 2px solid var(--color-dorado-claro); /* Dibuja el contorno de enfoque */
+      outline-offset: 2px; /* Separa el contorno del borde */
+    } /* Cierra el bloque CSS */
+
+    .ayuda-campo { /* Estilos para .ayuda-campo */
+      margin: 0; /* Define el espacio exterior del elemento */
+      color: var(--color-texto-suave); /* Define el color del texto */
+      font-size: 12px; /* Define el tamano de la letra */
+      line-height: 1.5; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .mensajes-formulario { /* Estilos para .mensajes-formulario */
+      display: grid; /* Define como se acomodan los elementos */
+      gap: 10px; /* Define el espacio entre elementos */
+      margin-bottom: 20px; /* Define el espacio debajo del elemento */
+    } /* Cierra el bloque CSS */
+
+    /* Diferencia los avisos de error y confirmación */
+    .mensaje { /* Estilos para .mensaje */
+      margin: 0; /* Define el espacio exterior del elemento */
+      padding: 12px 14px; /* Define el espacio interior del elemento */
+      border-radius: 4px; /* Redondea las esquinas */
+      line-height: 1.5; /* Define la separacion entre renglones */
+    } /* Cierra el bloque CSS */
+
+    .mensaje-error { /* Estilos para .mensaje-error */
+      border: 1px solid #d78080; /* Define el borde, su grosor y su color */
+      background: rgba(116, 31, 58, 0.35); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .mensaje-exito { /* Estilos para .mensaje-exito */
+      border: 1px solid #75b58c; /* Define el borde, su grosor y su color */
+      background: rgba(53, 102, 76, 0.35); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .acciones-formulario { /* Estilos para .acciones-formulario */
+      display: flex; /* Define como se acomodan los elementos */
+      flex-wrap: wrap; /* Permite que los elementos flexibles pasen a otra fila */
+      gap: 12px; /* Define el espacio entre elementos */
+      margin-top: 24px; /* Define el espacio encima del elemento */
+    } /* Cierra el bloque CSS */
+
+    .boton-formulario { /* Estilos para .boton-formulario */
+      display: inline-flex; /* Define como se acomodan los elementos */
+      min-height: 46px; /* Define la altura minima del elemento */
+      align-items: center; /* Alinea los elementos en el eje transversal */
+      justify-content: center; /* Alinea los elementos en el eje principal */
+      padding: 12px 18px; /* Define el espacio interior del elemento */
+      border: 1px solid var(--color-dorado); /* Define el borde, su grosor y su color */
+      border-radius: 4px; /* Redondea las esquinas */
+      background: var(--color-dorado); /* Define el fondo del elemento */
+      color: var(--color-vino-oscuro); /* Define el color del texto */
+      font: inherit; /* Agrupa varias opciones de la fuente */
+      font-weight: 700; /* Define el grosor de la letra */
+      text-decoration: none; /* Agrega o quita la linea decorativa del texto */
+      cursor: pointer; /* Cambia el cursor al pasar por el elemento */
+    } /* Cierra el bloque CSS */
+
+    .boton-formulario:hover, /* Continua el selector o el valor CSS */
+    .boton-formulario:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
+      background: var(--color-dorado-claro); /* Define el fondo del elemento */
+    } /* Cierra el bloque CSS */
+
+    .boton-secundario { /* Estilos para .boton-secundario */
+      background: transparent; /* Define el fondo del elemento */
+      color: var(--color-dorado-claro); /* Define el color del texto */
+    } /* Cierra el bloque CSS */
+
+    .pie-formulario { /* Estilos para .pie-formulario */
+      padding: 22px 7%; /* Define el espacio interior del elemento */
+      border-top: 1px solid rgba(255, 223, 121, 0.16); /* Define el borde superior */
+      color: var(--color-texto-suave); /* Define el color del texto */
+      font-size: 13px; /* Define el tamano de la letra */
+      text-align: center; /* Alinea el texto */
+    } /* Cierra el bloque CSS */
+
+    /* Acomoda los campos en una sola columna en celular */
+    @media (max-width: 600px) { /* Aplica estos estilos hasta 600 px de ancho */
+      .pagina-formulario { /* Estilos para .pagina-formulario */
+        padding-top: 38px; /* Define el espacio interior de arriba */
+      } /* Cierra el bloque CSS */
+
+      .campos-formulario { /* Estilos para .campos-formulario */
+        grid-template-columns: 1fr; /* Define las columnas de la cuadricula */
+      } /* Cierra el bloque CSS */
+
+      .campo-completo { /* Estilos para .campo-completo */
+        grid-column: auto; /* Define las columnas que ocupa el elemento */
+      } /* Cierra el bloque CSS */
+    } /* Cierra el bloque CSS */
+  </style>
+  {% block estilos %}{% endblock %}
+</head>
+<body>
+  <!-- Reutilizo el menú común del sitio -->
+  {% include "_site_navigation.html" %}
+
+  <main class="pagina-formulario">
+    <section class="introduccion-formulario">
+      <p class="etiqueta">{% block etiqueta %}{% endblock %}</p>
+      <h1>{% block encabezado %}{% endblock %}</h1>
+      <p>{% block descripcion %}{% endblock %}</p>
+    </section>
+
+    <section class="tarjeta-formulario">
+      <!-- Muestro los mensajes que envía Flask -->
+      {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% if mensajes %}
+          <div class="mensajes-formulario" role="status" aria-live="polite">
+            {% for categoria, mensaje in mensajes %}
+              <p class="mensaje mensaje-{{ categoria }}">{{ mensaje }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      <!-- Cada formulario agrega aquí sus propios campos -->
+      {% block formulario %}{% endblock %}
+    </section>
+  </main>
+
+  <footer class="pie-formulario">
+    Deportivo Tepalcates · Chimalhuacán · Deporte y comunidad
+  </footer>
+</body>
+</html>
