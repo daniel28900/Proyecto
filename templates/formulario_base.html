@@ -8,15 +8,15 @@
   <style>
     /* Colores y estilos que comparten los formularios */
     :root { /* Guarda valores reutilizables para los estilos */
-      --color-vino: #741f3a; /* Guarda un color reutilizable */
-      --color-vino-oscuro: #3d1725; /* Guarda un color reutilizable */
-      --color-dorado: #e4b83f; /* Guarda un color reutilizable */
-      --color-dorado-claro: #ffdf79; /* Guarda un color reutilizable */
-      --color-carbon: #141a19; /* Guarda un color reutilizable */
-      --color-superficie: #1d2925; /* Guarda un color reutilizable */
-      --color-tarjeta: #263630; /* Guarda un color reutilizable */
-      --color-crema: #f7f5ec; /* Guarda un color reutilizable */
-      --color-texto-suave: #cbd2cc; /* Guarda un color reutilizable */
+      --color-azul-profundo: #1d5e78; /* Guarda un color reutilizable */
+      --color-azul-marino: #102638; /* Guarda un color reutilizable */
+      --color-azul-base: #2c82a1; /* Guarda un color reutilizable */
+      --color-azul-claro: #34acd1; /* Guarda un color reutilizable */
+      --color-fondo-oscuro: #0d1722; /* Guarda un color reutilizable */
+      --color-fondo-panel: #152637; /* Guarda un color reutilizable */
+      --color-fondo-tarjeta: #1d3244; /* Guarda un color reutilizable */
+      --color-texto-claro: #f2f7fa; /* Guarda un color reutilizable */
+      --color-texto-secundario: #c1d0dc; /* Guarda un color reutilizable */
     } /* Cierra el bloque CSS */
 
     * { /* Aplica esta regla a todos los elementos */
@@ -25,8 +25,8 @@
 
     body { /* Estilos para body */
       margin: 0; /* Define el espacio exterior del elemento */
-      background: var(--color-carbon); /* Define el fondo del elemento */
-      color: var(--color-crema); /* Define el color del texto */
+      background: var(--color-fondo-oscuro); /* Define el fondo del elemento */
+      color: var(--color-texto-claro); /* Define el color del texto */
       font-family: Arial, Helvetica, sans-serif; /* Elige el tipo de letra */
     } /* Cierra el bloque CSS */
 
@@ -42,7 +42,7 @@
 
     .introduccion-formulario .etiqueta { /* Estilos para .introduccion-formulario .etiqueta */
       margin: 0 0 10px; /* Define el espacio exterior del elemento */
-      color: var(--color-dorado-claro); /* Define el color del texto */
+      color: var(--color-azul-claro); /* Define el color del texto */
       font-size: 12px; /* Define el tamano de la letra */
       font-weight: 800; /* Define el grosor de la letra */
       letter-spacing: 2px; /* Define el espacio entre letras */
@@ -57,15 +57,15 @@
 
     .introduccion-formulario p:last-child { /* Estilos para .introduccion-formulario p:last-child */
       margin: 0; /* Define el espacio exterior del elemento */
-      color: var(--color-texto-suave); /* Define el color del texto */
+      color: var(--color-texto-secundario); /* Define el color del texto */
       line-height: 1.65; /* Define la separacion entre renglones */
     } /* Cierra el bloque CSS */
 
     .tarjeta-formulario { /* Estilos para .tarjeta-formulario */
       padding: clamp(20px, 5vw, 36px); /* Define el espacio interior del elemento */
-      border: 1px solid rgba(255, 223, 121, 0.18); /* Define el borde, su grosor y su color */
+      border: 1px solid rgba(44, 130, 161, 0.18); /* Define el borde, su grosor y su color */
       border-radius: 8px; /* Redondea las esquinas */
-      background: var(--color-superficie); /* Define el fondo del elemento */
+      background: var(--color-fondo-panel); /* Define el fondo del elemento */
     } /* Cierra el bloque CSS */
 
     /* Ordena los campos y sus etiquetas */
@@ -85,7 +85,7 @@
     } /* Cierra el bloque CSS */
 
     .campo label { /* Estilos para .campo label */
-      color: var(--color-crema); /* Define el color del texto */
+      color: var(--color-texto-claro); /* Define el color del texto */
       font-size: 14px; /* Define el tamano de la letra */
       font-weight: 700; /* Define el grosor de la letra */
     } /* Cierra el bloque CSS */
@@ -96,10 +96,10 @@
       width: 100%; /* Define el ancho del elemento */
       min-height: 46px; /* Define la altura minima del elemento */
       padding: 11px 12px; /* Define el espacio interior del elemento */
-      border: 1px solid rgba(255, 223, 121, 0.3); /* Define el borde, su grosor y su color */
+      border: 1px solid rgba(44, 130, 161, 0.3); /* Define el borde, su grosor y su color */
       border-radius: 4px; /* Redondea las esquinas */
-      background: #141a19; /* Define el fondo del elemento */
-      color: var(--color-crema); /* Define el color del texto */
+      background: var(--color-fondo-oscuro); /* Define el fondo del elemento */
+      color: var(--color-texto-claro); /* Define el color del texto */
       font: inherit; /* Agrupa varias opciones de la fuente */
     } /* Cierra el bloque CSS */
 
@@ -111,13 +111,13 @@
     .campo input:focus, /* Continua el selector o el valor CSS */
     .campo select:focus, /* Continua el selector o el valor CSS */
     .campo textarea:focus { /* Aplica el estilo cuando el elemento recibe el foco */
-      outline: 2px solid var(--color-dorado-claro); /* Dibuja el contorno de enfoque */
+      outline: 2px solid var(--color-azul-claro); /* Dibuja el contorno de enfoque */
       outline-offset: 2px; /* Separa el contorno del borde */
     } /* Cierra el bloque CSS */
 
     .ayuda-campo { /* Estilos para .ayuda-campo */
       margin: 0; /* Define el espacio exterior del elemento */
-      color: var(--color-texto-suave); /* Define el color del texto */
+      color: var(--color-texto-secundario); /* Define el color del texto */
       font-size: 12px; /* Define el tamano de la letra */
       line-height: 1.5; /* Define la separacion entre renglones */
     } /* Cierra el bloque CSS */
@@ -138,7 +138,7 @@
 
     .mensaje-error { /* Estilos para .mensaje-error */
       border: 1px solid #d78080; /* Define el borde, su grosor y su color */
-      background: rgba(116, 31, 58, 0.35); /* Define el fondo del elemento */
+      background: rgba(121, 44, 32, 0.35); /* Define el fondo del elemento */
     } /* Cierra el bloque CSS */
 
     .mensaje-exito { /* Estilos para .mensaje-exito */
@@ -159,10 +159,10 @@
       align-items: center; /* Alinea los elementos en el eje transversal */
       justify-content: center; /* Alinea los elementos en el eje principal */
       padding: 12px 18px; /* Define el espacio interior del elemento */
-      border: 1px solid var(--color-dorado); /* Define el borde, su grosor y su color */
+      border: 1px solid var(--color-azul-base); /* Define el borde, su grosor y su color */
       border-radius: 4px; /* Redondea las esquinas */
-      background: var(--color-dorado); /* Define el fondo del elemento */
-      color: var(--color-vino-oscuro); /* Define el color del texto */
+      background: #267894; /* Define el fondo del elemento */
+      color: #fff; /* Define el color del texto */
       font: inherit; /* Agrupa varias opciones de la fuente */
       font-weight: 700; /* Define el grosor de la letra */
       text-decoration: none; /* Agrega o quita la linea decorativa del texto */
@@ -171,18 +171,18 @@
 
     .boton-formulario:hover, /* Continua el selector o el valor CSS */
     .boton-formulario:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
-      background: var(--color-dorado-claro); /* Define el fondo del elemento */
+      background: #246f89; /* Define el fondo del elemento */
     } /* Cierra el bloque CSS */
 
     .boton-secundario { /* Estilos para .boton-secundario */
       background: transparent; /* Define el fondo del elemento */
-      color: var(--color-dorado-claro); /* Define el color del texto */
+      color: var(--color-azul-claro); /* Define el color del texto */
     } /* Cierra el bloque CSS */
 
     .pie-formulario { /* Estilos para .pie-formulario */
       padding: 22px 7%; /* Define el espacio interior del elemento */
-      border-top: 1px solid rgba(255, 223, 121, 0.16); /* Define el borde superior */
-      color: var(--color-texto-suave); /* Define el color del texto */
+      border-top: 1px solid rgba(44, 130, 161, 0.16); /* Define el borde superior */
+      color: var(--color-texto-secundario); /* Define el color del texto */
       font-size: 13px; /* Define el tamano de la letra */
       text-align: center; /* Alinea el texto */
     } /* Cierra el bloque CSS */

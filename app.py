@@ -69,8 +69,8 @@ app.config.update(  # Dejo listas la base de datos y la seguridad de las sesione
     SESSION_COOKIE_SAMESITE="Lax",  # Limito el envío de cookies desde otros sitios
     MAX_CONTENT_LENGTH=100 * 1024 * 1024,  # Limito cada envío a 100 MiB
 )  # Aquí termina la configuración de Flask
-login_manager = LoginManager()
-login_manager.init_app(app)  # Conecto Flask-Login con esta aplicación
+administrador_sesiones = LoginManager()
+administrador_sesiones.init_app(app)  # Conecto Flask-Login con esta aplicación
 app.jinja_loader = ChoiceLoader(  # Busco plantillas en más de una carpeta
     [app.jinja_loader, FileSystemLoader(str(CARPETA_USUARIO))]  # Agrego la carpeta del perfil
 )  # Aquí termina la configuración de plantillas
@@ -101,7 +101,7 @@ def conectar_base_datos():  # Abro una conexión a la base de datos SQLite
     return conexion  # Regresa la conexión para usarla en una ruta
 
 
-@login_manager.user_loader
+@administrador_sesiones.user_loader
 def cargar_usuario(id_usuario):  # Busco en SQLite la cuenta que Flask-Login necesita
     try:
         id_usuario = int(id_usuario)  # Convierto el identificador de sesión en número
@@ -175,6 +175,9 @@ def iniciar_base_datos():  # Aquí armo las tablas y dejo lista la invitación i
                 edad INTEGER,
                 deporte TEXT NOT NULL,
                 comentario TEXT NOT NULL DEFAULT '',
+                estado TEXT NOT NULL DEFAULT 'pendiente'
+                    CHECK (estado IN ('pendiente', 'aprobada', 'denegada')),
+                respuesta TEXT NOT NULL DEFAULT '',
                 created_at TEXT NOT NULL
             );
 
@@ -187,6 +190,9 @@ def iniciar_base_datos():  # Aquí armo las tablas y dejo lista la invitación i
                 fecha TEXT NOT NULL,
                 hora TEXT NOT NULL,
                 motivo TEXT NOT NULL,
+                estado TEXT NOT NULL DEFAULT 'pendiente'
+                    CHECK (estado IN ('pendiente', 'aprobada', 'denegada')),
+                respuesta TEXT NOT NULL DEFAULT '',
                 created_at TEXT NOT NULL
             );
 
@@ -199,17 +205,44 @@ def iniciar_base_datos():  # Aquí armo las tablas y dejo lista la invitación i
                 created_at TEXT NOT NULL -- Fecha y hora en que se publicó
             );
 
+            CREATE TABLE IF NOT EXISTS eventos (
+                id INTEGER PRIMARY KEY,
+                titulo TEXT NOT NULL,
+                descripcion TEXT NOT NULL,
+                fecha TEXT NOT NULL,
+                hora TEXT,
+                lugar TEXT NOT NULL DEFAULT '',
+                created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+                created_at TEXT NOT NULL
+            );
+
             -- Acelera la búsqueda de publicaciones recientes de cada cuenta.
             CREATE INDEX IF NOT EXISTS publicaciones_usuario_fecha
                 ON publicaciones (user_id, created_at DESC);
+            CREATE INDEX IF NOT EXISTS eventos_fecha_hora
+                ON eventos (fecha, hora);
             """  # Aquí termina el conjunto de instrucciones SQL
         )  # Corro la creación de tablas e índice
+        for tabla in ("registros", "agendacitas"):
+            cursor.execute(f"PRAGMA table_info({tabla})")
+            columnas_solicitud = {fila["name"] for fila in cursor.fetchall()}
+            if "estado" not in columnas_solicitud:
+                cursor.execute(
+                    f"""ALTER TABLE {tabla}
+                        ADD COLUMN estado TEXT NOT NULL DEFAULT 'pendiente'
+                        CHECK (estado IN ('pendiente', 'aprobada', 'denegada'))"""
+                )
+            if "respuesta" not in columnas_solicitud:
+                cursor.execute(
+                    f"ALTER TABLE {tabla} ADD COLUMN respuesta TEXT NOT NULL DEFAULT ''"
+                )
         cursor.execute("PRAGMA table_info(users)")  # Reviso las columnas que ya tiene la tabla users
         columnas_usuario = {fila["name"] for fila in cursor.fetchall()}  # Guardo sus nombres para detectar campos faltantes
         if "profile_image" not in columnas_usuario:
             cursor.execute("ALTER TABLE users ADD COLUMN profile_image TEXT")  # Agrego la foto sin borrar cuentas existentes
         if "banner_image" not in columnas_usuario:
             cursor.execute("ALTER TABLE users ADD COLUMN banner_image TEXT")  # Agrego la portada a bases de datos antiguas
+        conexion.commit()
         fecha = hora_actual()  # Saco la hora para revisar la invitación inicial
         cursor.execute(  # Busco una cuenta administradora ya creada
             "SELECT 1 FROM users WHERE role = 'admin' LIMIT 1"  # Con saber si existe basta
@@ -360,11 +393,149 @@ def datos_plantillas():  # Preparo datos comunes para el HTML
     }  # Aquí termina el contexto compartido
 
 
+def exigir_admin():
+    # Primero compruebo que exista una sesión y después que tenga permisos administrativos.
+    if g.usuario is None:
+        flash("Inicia sesión para continuar.", "error")
+        return redirect(url_for("iniciar_sesion"))
+    if g.usuario["role"] != "admin":
+        abort(403)
+    return None
+
+
 # Página principal
 @app.route("/principal")  # Conecto esta ruta con la página principal
 @app.route("/")  # También permite abrir la página en la raíz
 def principal():  # Pongo la página de inicio
-    return render_template("principal.html")  # Muestro la plantilla principal
+    # Cargo solo los eventos vigentes para que la portada muestre la agenda actual.
+    ahora = datetime.now()
+    with closing(conectar_base_datos()) as conexion:
+        cursor = conexion.cursor()
+        cursor.execute(
+            """SELECT id, titulo, descripcion, fecha, hora, lugar
+               FROM eventos
+               WHERE fecha > ? OR (fecha = ? AND (hora IS NULL OR hora >= ?))
+               ORDER BY fecha ASC, COALESCE(hora, '23:59') ASC, id ASC""",
+            (
+                ahora.date().isoformat(),
+                ahora.date().isoformat(),
+                ahora.strftime("%H:%M"),
+            ),
+        )
+        eventos = cursor.fetchall()
+
+    eventos = [
+        {
+            **dict(evento),
+            "fecha_mostrada": datetime.strptime(evento["fecha"], "%Y-%m-%d").strftime("%d/%m/%Y"),
+        }
+        for evento in eventos
+    ]
+    return render_template("principal.html", eventos=eventos)  # Muestro la plantilla principal
+
+
+@app.route("/admin/eventos", methods=["GET", "POST"])
+def administrar_eventos():
+    # No permito consultar ni modificar la agenda sin una cuenta administradora.
+    respuesta = exigir_admin()
+    if respuesta is not None:
+        return respuesta
+
+    if request.method == "POST":
+        # Verifico el token antes de procesar los datos enviados por el formulario.
+        revisar_token_formulario()
+        titulo = request.form.get("titulo", "").strip()
+        descripcion = request.form.get("descripcion", "").strip()
+        fecha = request.form.get("fecha", "").strip()
+        hora = request.form.get("hora", "").strip()
+        lugar = request.form.get("lugar", "").strip()
+
+        # Convierto la fecha al formato esperado y rechazo valores inválidos.
+        try:
+            fecha_evento = datetime.strptime(fecha, "%Y-%m-%d").date()
+        except ValueError:
+            flash("Selecciona una fecha válida para el evento.", "error")
+            return redirect(url_for("administrar_eventos"))
+
+        # Mantengo los textos dentro de los límites que acepta el formulario.
+        if not titulo or len(titulo) > 120:
+            flash("Escribe un título de hasta 120 caracteres.", "error")
+            return redirect(url_for("administrar_eventos"))
+        if not descripcion or len(descripcion) > 2000:
+            flash("Escribe una descripción de hasta 2000 caracteres.", "error")
+            return redirect(url_for("administrar_eventos"))
+        if fecha_evento < datetime.now().date():
+            flash("La fecha del evento no puede estar en el pasado.", "error")
+            return redirect(url_for("administrar_eventos"))
+        if len(lugar) > 120:
+            flash("El lugar no puede tener más de 120 caracteres.", "error")
+            return redirect(url_for("administrar_eventos"))
+
+        # Normalizo la hora o guardo un valor vacío cuando no se especifica.
+        if hora:
+            try:
+                hora = datetime.strptime(hora, "%H:%M").strftime("%H:%M")
+            except ValueError:
+                flash("Selecciona una hora válida.", "error")
+                return redirect(url_for("administrar_eventos"))
+        else:
+            hora = None
+
+        with closing(conectar_base_datos()) as conexion:
+            cursor = conexion.cursor()
+            cursor.execute(
+                """INSERT INTO eventos
+                   (titulo, descripcion, fecha, hora, lugar, created_by, created_at)
+                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                (
+                    titulo,
+                    descripcion,
+                    fecha_evento.isoformat(),
+                    hora,
+                    lugar,
+                    g.usuario["id"],
+                    hora_actual().isoformat(timespec="seconds"),
+                ),
+            )
+            conexion.commit()
+        flash("El evento quedó publicado en la página principal.", "exito")
+        return redirect(url_for("administrar_eventos"))
+
+    with closing(conectar_base_datos()) as conexion:
+        cursor = conexion.cursor()
+        cursor.execute(
+            """SELECT id, titulo, descripcion, fecha, hora, lugar
+               FROM eventos
+               ORDER BY (fecha < ?) ASC, fecha ASC, COALESCE(hora, '23:59') ASC""",
+            (datetime.now().date().isoformat(),),
+        )
+        eventos = cursor.fetchall()
+    return render_template(
+        "admin_eventos.html",
+        eventos=eventos,
+        fecha_minima=datetime.now().date().isoformat(),
+    )
+
+
+@app.route("/admin/eventos/<int:evento_id>/eliminar", methods=["POST"])
+def eliminar_evento(evento_id):
+    # La ruta es exclusiva de administradores y requiere token contra envíos falsificados.
+    respuesta = exigir_admin()
+    if respuesta is not None:
+        return respuesta
+    revisar_token_formulario()
+
+    with closing(conectar_base_datos()) as conexion:
+        cursor = conexion.cursor()
+        cursor.execute("DELETE FROM eventos WHERE id = ?", (evento_id,))
+        eliminado = cursor.rowcount > 0
+        conexion.commit()
+
+    if eliminado:
+        flash("El evento se eliminó de la página principal.", "exito")
+    else:
+        flash("No se encontró ese evento.", "error")
+    return redirect(url_for("administrar_eventos"))
 
 
 @app.route("/croquis")  # Abre el croquis del deportivo
@@ -834,6 +1005,38 @@ def crear_publicacion():
     return redirect(url_for("perfil"))  # Vuelvo al perfil para mostrar la publicación nueva
 
 
+@app.route("/perfil/publicaciones/<int:publicacion_id>/eliminar", methods=["POST"])
+def eliminar_publicacion(publicacion_id):
+    if g.usuario is None:
+        flash("Inicia sesión para eliminar una publicación.", "error")
+        return redirect(url_for("iniciar_sesion"))
+
+    revisar_token_formulario()
+    with closing(conectar_base_datos()) as conexion:
+        cursor = conexion.cursor()
+        # Limito la búsqueda al propietario para impedir borrar publicaciones ajenas.
+        cursor.execute(
+            """SELECT media_filename FROM publicaciones
+               WHERE id = ? AND user_id = ?""",
+            (publicacion_id, g.usuario["id"]),
+        )
+        publicacion = cursor.fetchone()
+        if publicacion is None:
+            flash("No se encontró esa publicación en tu perfil.", "error")
+            return redirect(url_for("perfil"))
+
+        cursor.execute(
+            "DELETE FROM publicaciones WHERE id = ? AND user_id = ?",
+            (publicacion_id, g.usuario["id"]),
+        )
+        conexion.commit()
+
+    # Borro el archivo solo después de confirmar el borrado de la publicación.
+    eliminar_archivo_subido(publicacion["media_filename"])
+    flash("La publicación se eliminó correctamente.", "exito")
+    return redirect(url_for("perfil"))
+
+
 @app.route("/videos")  # Abro la página con videos de la comunidad y YouTube
 def videos():
     # Reúno los videos subidos por las cuentas de la comunidad.
@@ -906,13 +1109,99 @@ def perfil():  # Muestro el perfil de la cuenta conectada
             (g.usuario["id"],),  # Busco las publicaciones de esta misma cuenta
         )
         publicaciones = cursor.fetchall()  # Guardo todas sus publicaciones, de la más nueva a la más antigua
+        cursor.execute(
+            """SELECT id, 'deporte' AS tipo, deporte AS detalle, comentario,
+                      created_at, estado, respuesta
+               FROM registros WHERE user_id = ?
+               UNION ALL
+               SELECT id, 'cita' AS tipo, motivo AS detalle, '' AS comentario,
+                      created_at, estado, respuesta
+               FROM agendacitas WHERE user_id = ?
+               ORDER BY created_at DESC""",
+            (g.usuario["id"], g.usuario["id"]),
+        )
+        mis_solicitudes = cursor.fetchall()
+        cursor.execute(
+            "SELECT COUNT(*) FROM eventos WHERE fecha >= ?",
+            (datetime.now().date().isoformat(),),
+        )
+        cantidad_eventos = cursor.fetchone()[0]
 
     return render_template(
         "perfil.html",  # Muestro la página del perfil
         usuario=g.usuario,  # Envío los datos de la cuenta conectada
         perfil=perfil_usuario,  # Envío su foto y su portada
         publicaciones=publicaciones,  # Envío sus publicaciones para mostrarlas debajo del perfil
+        mis_solicitudes=mis_solicitudes,
+        cantidad_eventos=cantidad_eventos,
     )  # Aquí termina la respuesta del perfil
+
+
+@app.route("/admin/solicitudes")
+def administrar_solicitudes():
+    # Solo una cuenta administradora puede revisar los registros recibidos.
+    respuesta = exigir_admin()
+    if respuesta is not None:
+        return respuesta
+
+    with closing(conectar_base_datos()) as conexion:
+        cursor = conexion.cursor()
+        cursor.execute(
+            """SELECT id, nombre, correo, telefono, edad, deporte, comentario,
+                      estado, respuesta, created_at
+               FROM registros ORDER BY created_at DESC"""
+        )
+        solicitudes_deporte = cursor.fetchall()
+        cursor.execute(
+            """SELECT id, nombre, correo, telefono, fecha, hora, motivo,
+                      estado, respuesta, created_at
+               FROM agendacitas ORDER BY created_at DESC"""
+        )
+        solicitudes_cita = cursor.fetchall()
+
+    return render_template(
+        "admin_solicitudes.html",
+        solicitudes_deporte=solicitudes_deporte,
+        solicitudes_cita=solicitudes_cita,
+    )
+
+
+@app.route("/admin/solicitudes/<tipo>/<int:solicitud_id>", methods=["POST"])
+def actualizar_solicitud(tipo, solicitud_id):
+    # Protejo el cambio de estado y respuesta con permisos y token de formulario.
+    respuesta = exigir_admin()
+    if respuesta is not None:
+        return respuesta
+    revisar_token_formulario()
+
+    # Selecciono únicamente tablas conocidas; no uso directamente el valor de la URL en SQL.
+    tablas_solicitudes = {"deporte": "registros", "cita": "agendacitas"}
+    tabla_solicitud = tablas_solicitudes.get(tipo)
+    if tabla_solicitud is None:
+        abort(404)
+
+    nuevo_estado = request.form.get("estado", "").strip()
+    respuesta_admin = request.form.get("respuesta", "").strip()
+    if nuevo_estado not in {"pendiente", "aprobada", "denegada"}:
+        abort(400, description="Selecciona un estado válido.")
+    if len(respuesta_admin) > 1000:
+        flash("El comentario no puede tener más de 1000 caracteres.", "error")
+        return redirect(url_for("administrar_solicitudes"))
+
+    with closing(conectar_base_datos()) as conexion:
+        cursor = conexion.cursor()
+        cursor.execute(
+            f"UPDATE {tabla_solicitud} SET estado = ?, respuesta = ? WHERE id = ?",
+            (nuevo_estado, respuesta_admin, solicitud_id),
+        )
+        actualizado = cursor.rowcount > 0
+        conexion.commit()
+
+    if actualizado:
+        flash("Se guardaron el estado y la respuesta.", "exito")
+    else:
+        flash("No se encontró esa solicitud.", "error")
+    return redirect(url_for("administrar_solicitudes"))
 
 
 @app.route("/admin/invitaciones", methods=["GET", "POST"])  # Deja a la administradora emitir códigos

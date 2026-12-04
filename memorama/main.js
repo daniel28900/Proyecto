@@ -1,21 +1,21 @@
 // Guardo el estado de las tarjetas y la partida
-let tarjetasDestapadas = 0;
-let tarjeta1 = null;
-let tarjeta2 = null;
-let primerResultado = null;
-let segundoResultado = null;
-let movimientos = 0;
-let aciertos = 0;
-let temorizador = false;
-let timer = 60;
-let timerInicial = 60;
-let tiempoRegresivoId = null;
+let cantidadTarjetasDestapadas = 0;
+let primeraTarjeta = null;
+let segundaTarjeta = null;
+let imagenPrimeraTarjeta = null;
+let imagenSegundaTarjeta = null;
+let cantidadMovimientos = 0;
+let cantidadAciertos = 0;
+let temporizadorIniciado = false;
+let segundosRestantes = 60;
+const duracionInicialSegundos = 60;
+let identificadorIntervaloTiempo = null;
 
 // Preparo los sonidos que usa el juego
-let clickAudio = new Audio('/memorama/sounds/click.wav');
-let correctoAudio = new Audio('/memorama/sounds/correcto.wav');
-let errorAudio = new Audio('/memorama/sounds/error.wav');
-let perdedorAudio = new Audio('/memorama/sounds/perdedor.wav');
+const sonidoClic = new Audio('/memorama/sounds/click.wav');
+const sonidoAcierto = new Audio('/memorama/sounds/correcto.wav');
+const sonidoError = new Audio('/memorama/sounds/error.wav');
+const sonidoDerrota = new Audio('/memorama/sounds/perdedor.wav');
 let sonidosHabilitados = false;
 
 // Activo los sonidos después de la primera interacción
@@ -28,12 +28,12 @@ function habilitarSonidos() {
 document.addEventListener('pointerdown', habilitarSonidos, { once: true });
 document.addEventListener('click', habilitarSonidos, { once: true });
 
-function reproducirSonido(audio) {
+function reproducirSonido(sonidoOriginal) {
     if (!sonidosHabilitados) return;
 
     try {
         // Creo una copia para no interrumpir otros sonidos
-        const sonido = audio.cloneNode();
+        const sonido = sonidoOriginal.cloneNode();
         sonido.currentTime = 0;
         sonido.play().catch(() => {});
     } catch (error) {
@@ -42,13 +42,13 @@ function reproducirSonido(audio) {
 }
 
 // Guardo los elementos donde se muestran los resultados
-let mostrarMovimientos = document.getElementById("movimientos");
-let mostrarAciertos = document.getElementById("aciertos");
-let mostrarTiempo = document.getElementById("tiempo");
-let botonReiniciar = document.getElementById("reiniciar");
+const elementoMovimientos = document.getElementById("movimientos");
+const elementoAciertos = document.getElementById("aciertos");
+const elementoTiempo = document.getElementById("tiempo");
+const botonReiniciar = document.getElementById("reiniciar");
 
 // Pongo cada imagen dos veces para crear las parejas
-let numeros = [
+let imagenesDeTarjetas = [
     "artes-marciales.png", "artes-marciales.png",
     "baloncesto.png", "baloncesto.png",
     "bandera-de-acabado.png", "bandera-de-acabado.png",
@@ -59,56 +59,56 @@ let numeros = [
     "voleibol.png", "voleibol.png"
 ];
 
-function mezclarNumeros() {
-    numeros = [...numeros].sort(() => { return Math.random() - 0.5 });
+function mezclarImagenes() {
+    imagenesDeTarjetas = [...imagenesDeTarjetas].sort(() => { return Math.random() - 0.5 });
 }
 
 // Mezclo las tarjetas antes de empezar
-mezclarNumeros();
-console.log(numeros);
+mezclarImagenes();
+console.log(imagenesDeTarjetas);
 
 // Inicio el contador y bloqueo el tablero cuando se acaba el tiempo
 function contarTiempo() {
-    if (tiempoRegresivoId !== null) {
-        clearInterval(tiempoRegresivoId);
+    if (identificadorIntervaloTiempo !== null) {
+        clearInterval(identificadorIntervaloTiempo);
     }
 
-    tiempoRegresivoId = setInterval(() => {
-        timer--;
-        mostrarTiempo.innerHTML = `Tiempo: ${timer} segundos`;
+    identificadorIntervaloTiempo = setInterval(() => {
+        segundosRestantes--;
+        elementoTiempo.innerHTML = `Tiempo: ${segundosRestantes} segundos`;
 
-        if (timer <= 0) {
-            clearInterval(tiempoRegresivoId);
-            tiempoRegresivoId = null;
+        if (segundosRestantes <= 0) {
+            clearInterval(identificadorIntervaloTiempo);
+            identificadorIntervaloTiempo = null;
             bloquearTarjetas();
-            reproducirSonido(perdedorAudio);
+            reproducirSonido(sonidoDerrota);
         }
     }, 1000);
 }
 
 function reiniciarJuego() {
-    clearInterval(tiempoRegresivoId);
-    tiempoRegresivoId = null;
+    clearInterval(identificadorIntervaloTiempo);
+    identificadorIntervaloTiempo = null;
 
-    tarjetasDestapadas = 0;
-    tarjeta1 = null;
-    tarjeta2 = null;
-    primerResultado = null;
-    segundoResultado = null;
-    movimientos = 0;
-    aciertos = 0;
-    temorizador = false;
-    timer = timerInicial;
+    cantidadTarjetasDestapadas = 0;
+    primeraTarjeta = null;
+    segundaTarjeta = null;
+    imagenPrimeraTarjeta = null;
+    imagenSegundaTarjeta = null;
+    cantidadMovimientos = 0;
+    cantidadAciertos = 0;
+    temporizadorIniciado = false;
+    segundosRestantes = duracionInicialSegundos;
 
-    mezclarNumeros();
-    mostrarMovimientos.innerHTML = "Movimientos: 0";
-    mostrarAciertos.innerHTML = "Aciertos: 0";
-    mostrarTiempo.innerHTML = `Tiempo: ${timerInicial} segundos`;
+    mezclarImagenes();
+    elementoMovimientos.innerHTML = "Movimientos: 0";
+    elementoAciertos.innerHTML = "Aciertos: 0";
+    elementoTiempo.innerHTML = `Tiempo: ${duracionInicialSegundos} segundos`;
 
-    for (let i = 0; i <= 15; i++) {
-        let tarjeta = document.getElementById(`btn${i}`);
-        tarjeta.innerHTML = " ";
-        tarjeta.disabled = false;
+    for (let indiceTarjeta = 0; indiceTarjeta <= 15; indiceTarjeta++) {
+        const botonTarjeta = document.getElementById(`btn${indiceTarjeta}`);
+        botonTarjeta.innerHTML = " ";
+        botonTarjeta.disabled = false;
     }
 }
 
@@ -117,67 +117,67 @@ botonReiniciar.addEventListener("click", reiniciarJuego);
 
 // Muestro todas las tarjetas y las bloqueo al terminar el tiempo
 function bloquearTarjetas() {
-    for (let i = 0; i <= 15; i++) {
-        let tarjetaBloqueada = document.getElementById(`btn${i}`);
-        tarjetaBloqueada.innerHTML = `<img src="/memorama/images/${numeros[i]}" alt="">`;
-        reproducirSonido(clickAudio);
-        tarjetaBloqueada.disabled = true;
+    for (let indiceTarjeta = 0; indiceTarjeta <= 15; indiceTarjeta++) {
+        const botonBloqueado = document.getElementById(`btn${indiceTarjeta}`);
+        botonBloqueado.innerHTML = `<img src="/memorama/images/${imagenesDeTarjetas[indiceTarjeta]}" alt="">`;
+        reproducirSonido(sonidoClic);
+        botonBloqueado.disabled = true;
     }
 }
 
 // Volteo una tarjeta y reviso si forma pareja
-function destapar(id) {
+function destapar(indiceTarjeta) {
     sonidosHabilitados = true;
-    reproducirSonido(clickAudio);
+    reproducirSonido(sonidoClic);
 
-    if (temorizador == false) {
+    if (temporizadorIniciado === false) {
         contarTiempo();
-        temorizador = true;
+        temporizadorIniciado = true;
     }
 
-    if (tarjetasDestapadas == 0) {
-        tarjeta1 = document.getElementById(`btn${id}`);
-        primerResultado = numeros[id];
-        tarjeta1.innerHTML = `<img src="/memorama/images/${primerResultado}" alt="">`;
-        tarjeta1.disabled = true;
-        tarjetasDestapadas = 1;
-    } else if (tarjetasDestapadas == 1) {
-        if (tarjeta1 === document.getElementById(`btn${id}`)) {
+    if (cantidadTarjetasDestapadas === 0) {
+        primeraTarjeta = document.getElementById(`btn${indiceTarjeta}`);
+        imagenPrimeraTarjeta = imagenesDeTarjetas[indiceTarjeta];
+        primeraTarjeta.innerHTML = `<img src="/memorama/images/${imagenPrimeraTarjeta}" alt="">`;
+        primeraTarjeta.disabled = true;
+        cantidadTarjetasDestapadas = 1;
+    } else if (cantidadTarjetasDestapadas === 1) {
+        if (primeraTarjeta === document.getElementById(`btn${indiceTarjeta}`)) {
             return;
         }
 
-        tarjeta2 = document.getElementById(`btn${id}`);
-        segundoResultado = numeros[id];
-        tarjeta2.innerHTML = `<img src="/memorama/images/${segundoResultado}" alt="">`;
-        tarjeta2.disabled = true;
+        segundaTarjeta = document.getElementById(`btn${indiceTarjeta}`);
+        imagenSegundaTarjeta = imagenesDeTarjetas[indiceTarjeta];
+        segundaTarjeta.innerHTML = `<img src="/memorama/images/${imagenSegundaTarjeta}" alt="">`;
+        segundaTarjeta.disabled = true;
 
-        movimientos++;
-        mostrarMovimientos.innerHTML = `Movimientos: ${movimientos}`;
+        cantidadMovimientos++;
+        elementoMovimientos.innerHTML = `Movimientos: ${cantidadMovimientos}`;
 
-        if (primerResultado == segundoResultado) {
-            tarjetasDestapadas = 0;
-            aciertos++;
-            mostrarAciertos.innerHTML = `Aciertos: ${aciertos}`;
-            reproducirSonido(correctoAudio);
+        if (imagenPrimeraTarjeta === imagenSegundaTarjeta) {
+            cantidadTarjetasDestapadas = 0;
+            cantidadAciertos++;
+            elementoAciertos.innerHTML = `Aciertos: ${cantidadAciertos}`;
+            reproducirSonido(sonidoAcierto);
 
-            if (aciertos == 8) {
-                clearInterval(tiempoRegresivoId);
-                tiempoRegresivoId = null;
-                mostrarAciertos.innerHTML = `Aciertos: ${aciertos} 😎`;
-                mostrarTiempo.innerHTML = `Exelente, solo tardaste ${timerInicial - timer} segundos`;
-                mostrarMovimientos.innerHTML = `Movimientos: ${movimientos} 😎`;
+            if (cantidadAciertos === 8) {
+                clearInterval(identificadorIntervaloTiempo);
+                identificadorIntervaloTiempo = null;
+                elementoAciertos.innerHTML = `Aciertos: ${cantidadAciertos} 😎`;
+                elementoTiempo.innerHTML = `Excelente, solo tardaste ${duracionInicialSegundos - segundosRestantes} segundos`;
+                elementoMovimientos.innerHTML = `Movimientos: ${cantidadMovimientos} 😎`;
             }
 
         } else {
-            reproducirSonido(errorAudio);
+            reproducirSonido(sonidoError);
             setTimeout(() => {
-                tarjeta1.innerHTML = " ";
-                tarjeta2.innerHTML = " ";
-                tarjeta1.disabled = false;
-                tarjeta2.disabled = false;
-                tarjeta1 = null;
-                tarjeta2 = null;
-                tarjetasDestapadas = 0;
+                primeraTarjeta.innerHTML = " ";
+                segundaTarjeta.innerHTML = " ";
+                primeraTarjeta.disabled = false;
+                segundaTarjeta.disabled = false;
+                primeraTarjeta = null;
+                segundaTarjeta = null;
+                cantidadTarjetasDestapadas = 0;
             }, 2000);
         }
     }

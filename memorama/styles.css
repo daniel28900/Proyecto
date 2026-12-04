@@ -2,7 +2,7 @@
 body { /* Estilos para body */
     margin: 0; /* Define el espacio exterior del elemento */
     min-height: 100vh; /* Define la altura minima del elemento */
-    background: #ffefc7; /* Define el fondo del elemento */
+    background: #0d1722; /* Define el fondo del elemento */
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Elige el tipo de letra */
     color: #f7f7f2; /* Define el color del texto */
 } /* Cierra el bloque CSS */
@@ -40,7 +40,7 @@ h1 { /* Estilos para h1 */
     font-size: clamp(2.4rem, 3vw, 3.2rem); /* Define el tamano de la letra */
     line-height: 1.1; /* Define la separacion entre renglones */
     letter-spacing: 1px; /* Define el espacio entre letras */
-    color: #ffefc7; /* Define el color del texto */
+    color: #34acd1; /* Define el color del texto */
     text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Agrega sombra al texto */
 } /* Cierra el bloque CSS */
 
@@ -53,11 +53,11 @@ h1 { /* Estilos para h1 */
     height: 100px; /* Define la altura del elemento */
     width: 100px; /* Define el ancho del elemento */
     font-size: 40px; /* Define el tamano de la letra */
-    color:#011B2F; /* Define el color del texto */
+    color:#fff; /* Define el color del texto */
     font-weight: bold; /* Define el grosor de la letra */
     border: 2px solid rgba(1, 27, 47, 0.25); /* Define el borde, su grosor y su color */
     border-radius: 16px; /* Redondea las esquinas */
-    background: #FFB915; /* Define el fondo del elemento */
+    background: #267894; /* Define el fondo del elemento */
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12); /* Agrega una sombra alrededor del elemento */
     transition: transform 0.15s ease, box-shadow 0.15s ease; /* Suaviza los cambios de estilo */
 } /* Cierra el bloque CSS */
@@ -79,7 +79,7 @@ h1 { /* Estilos para h1 */
 } /* Cierra el bloque CSS */
 
 .estadisticas { /* Estilos para .estadisticas */
-    background: #FFD358; /* Define el fondo del elemento */
+    background: #e4f2f8; /* Define el fondo del elemento */
     border: 1px solid rgba(1, 27, 47, 0.15); /* Define el borde, su grosor y su color */
     min-height: 92px; /* Define la altura minima del elemento */
     border-radius: 12px; /* Redondea las esquinas */
@@ -96,10 +96,10 @@ h1 { /* Estilos para h1 */
     width: 100%; /* Define el ancho del elemento */
     height: 54px; /* Define la altura del elemento */
     font-size: 18px; /* Define el tamano de la letra */
-    border: 2px solid rgba(255, 239, 199, 0.18); /* Define el borde, su grosor y su color */
+    border: 2px solid rgba(44, 130, 161, 0.3); /* Define el borde, su grosor y su color */
     border-radius: 14px; /* Redondea las esquinas */
     background: #003F66; /* Define el fondo del elemento */
-    color: #FFEFC7; /* Define el color del texto */
+    color: #fff; /* Define el color del texto */
     margin-top: 18px; /* Define el espacio encima del elemento */
     font-weight: 900; /* Define el grosor de la letra */
     cursor: pointer; /* Cambia el cursor al pasar por el elemento */
@@ -114,7 +114,7 @@ h1 { /* Estilos para h1 */
 
 footer { /* Estilos para footer */
     text-align: center; /* Alinea el texto */
-    color: #ffeec7; /* Define el color del texto */
+    color: #34acd1; /* Define el color del texto */
     font-weight: 600; /* Define el grosor de la letra */
     letter-spacing: 0.5px; /* Define el espacio entre letras */
     padding-bottom: 18px; /* Define el espacio interior de abajo */
@@ -129,8 +129,8 @@ img { /* Estilos para img */
 
 body { /* Estilos para body */
     background: /* Define el fondo del elemento */
-        radial-gradient(ellipse at 82% 12%, rgba(116, 31, 58, 0.2), transparent 34%), /* Continua el selector o el valor CSS */
-        #141a19; /* Continua la regla CSS */
+        radial-gradient(ellipse at 82% 12%, rgba(44, 130, 161, 0.2), transparent 34%), /* Continua el selector o el valor CSS */
+        #0d1722; /* Continua la regla CSS */
 } /* Cierra el bloque CSS */
 
 .area-juego { /* Estilos para .area-juego */
@@ -143,17 +143,17 @@ body { /* Estilos para body */
     flex-wrap: wrap; /* Permite que los elementos flexibles pasen a otra fila */
     padding: clamp(16px, 3vw, 30px); /* Define el espacio interior del elemento */
     gap: clamp(16px, 3vw, 30px); /* Define el espacio entre elementos */
-    border: 1px solid rgba(255, 223, 121, 0.16); /* Define el borde, su grosor y su color */
+    border: 1px solid rgba(44, 130, 161, 0.16); /* Define el borde, su grosor y su color */
     border-radius: 22px; /* Redondea las esquinas */
-    background: linear-gradient(145deg, #1d2925, #3d1725); /* Define el fondo del elemento */
+    background: linear-gradient(145deg, #152637, #102638); /* Define el fondo del elemento */
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28); /* Agrega una sombra alrededor del elemento */
 } /* Cierra el bloque CSS */
 
 .marco-tablero { /* Estilos para .marco-tablero */
     padding: clamp(15px, 2.5vw, 24px); /* Define el espacio interior del elemento */
-    border: 1px solid rgba(255, 223, 121, 0.16); /* Define el borde, su grosor y su color */
+    border: 1px solid rgba(44, 130, 161, 0.16); /* Define el borde, su grosor y su color */
     border-radius: 18px; /* Redondea las esquinas */
-    background: #263630; /* Define el fondo del elemento */
+    background: #1d3244; /* Define el fondo del elemento */
 } /* Cierra el bloque CSS */
 
 h1 { /* Estilos para h1 */
@@ -174,7 +174,7 @@ h1 { /* Estilos para h1 */
     height: clamp(58px, 10vw, 100px); /* Define la altura del elemento */
     border: 2px solid rgba(61, 23, 37, 0.24); /* Define el borde, su grosor y su color */
     border-radius: 15px; /* Redondea las esquinas */
-    background: #e4b83f; /* Define el fondo del elemento */
+    background: #267894; /* Define el fondo del elemento */
 } /* Cierra el bloque CSS */
 
 .tablero button img { /* Estilos para .tablero button img */
@@ -189,17 +189,17 @@ h1 { /* Estilos para h1 */
 
 .estadisticas { /* Estilos para .estadisticas */
     border: 1px solid rgba(61, 23, 37, 0.12); /* Define el borde, su grosor y su color */
-    background: #f7f5ec; /* Define el fondo del elemento */
+    background: #e4f2f8; /* Define el fondo del elemento */
 } /* Cierra el bloque CSS */
 
 .boton-reiniciar { /* Estilos para .boton-reiniciar */
-    border-color: var(--color-dorado, #e4b83f); /* Define el color del borde */
-    background: #741f3a; /* Define el fondo del elemento */
-    color: #f7f5ec; /* Define el color del texto */
+    border-color: #2c82a1; /* Define el color del borde */
+    background: #267894; /* Define el fondo del elemento */
+    color: #fff; /* Define el color del texto */
 } /* Cierra el bloque CSS */
 
 .boton-reiniciar:hover { /* Aplica el estilo al pasar el cursor */
-    background: #8d2b4a; /* Define el fondo del elemento */
+    background: #246f89; /* Define el fondo del elemento */
 } /* Cierra el bloque CSS */
 
 footer { /* Estilos para footer */

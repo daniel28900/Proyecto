@@ -9,17 +9,17 @@
   <style>
     /* Colores y estilos base del croquis */
     :root { /* Guarda valores reutilizables para los estilos */
-      --color-vino: #741f3a; /* Guarda un color reutilizable */
-      --color-vino-oscuro: #3d1725; /* Guarda un color reutilizable */
-      --color-dorado: #e4b83f; /* Guarda un color reutilizable */
-      --color-dorado-claro: #ffdf79; /* Guarda un color reutilizable */
-      --color-carbon: #141a19; /* Guarda un color reutilizable */
-      --color-superficie: #1d2925; /* Guarda un color reutilizable */
-      --color-tarjeta: #263630; /* Guarda un color reutilizable */
-      --color-cancha: #35664c; /* Guarda un color reutilizable */
-      --color-cancha-oscuro: #1c3b2d; /* Guarda un color reutilizable */
-      --color-crema: #f7f5ec; /* Guarda un color reutilizable */
-      --color-texto-suave: #cbd2cc; /* Guarda un color reutilizable */
+      --color-azul-profundo: #1d5e78; /* Guarda un color reutilizable */
+      --color-azul-marino: #102638; /* Guarda un color reutilizable */
+      --color-azul-base: #2c82a1; /* Guarda un color reutilizable */
+      --color-azul-claro: #34acd1; /* Guarda un color reutilizable */
+      --color-fondo-oscuro: #0d1722; /* Guarda un color reutilizable */
+      --color-fondo-panel: #152637; /* Guarda un color reutilizable */
+      --color-fondo-tarjeta: #1d3244; /* Guarda un color reutilizable */
+      --color-azul-cancha: #2c82a1; /* Guarda un color reutilizable */
+      --color-azul-cancha-oscuro: #102b3c; /* Guarda un color reutilizable */
+      --color-texto-claro: #f2f7fa; /* Guarda un color reutilizable */
+      --color-texto-secundario: #c1d0dc; /* Guarda un color reutilizable */
     } /* Cierra el bloque CSS */
 
     * { /* Aplica esta regla a todos los elementos */
@@ -28,8 +28,8 @@
 
     body { /* Estilos para body */
       margin: 0; /* Define el espacio exterior del elemento */
-      background: var(--color-carbon); /* Define el fondo del elemento */
-      color: var(--color-crema); /* Define el color del texto */
+      background: var(--color-fondo-oscuro); /* Define el fondo del elemento */
+      color: var(--color-texto-claro); /* Define el color del texto */
       font-family: Arial, Helvetica, sans-serif; /* Elige el tipo de letra */
     } /* Cierra el bloque CSS */
 
@@ -50,11 +50,11 @@
     .intro-croquis { /* Estilos para .intro-croquis */
       position: relative; /* Define como se ubica el elemento en la pagina */
       padding: clamp(26px, 4vw, 44px); /* Define el espacio interior del elemento */
-      border: 1px solid rgba(255, 223, 121, 0.15); /* Define el borde, su grosor y su color */
+      border: 1px solid rgba(44, 130, 161, 0.15); /* Define el borde, su grosor y su color */
       border-radius: 20px; /* Redondea las esquinas */
       background: /* Define el fondo del elemento */
-        radial-gradient(ellipse at 92% 10%, rgba(116, 31, 58, 0.35), transparent 42%), /* Continua el selector o el valor CSS */
-        var(--color-superficie); /* Continua la regla CSS */
+        radial-gradient(ellipse at 92% 10%, rgba(44, 130, 161, 0.3), transparent 42%), /* Continua el selector o el valor CSS */
+        var(--color-fondo-panel); /* Continua la regla CSS */
     } /* Cierra el bloque CSS */
 
     .intro-croquis { /* Estilos para .intro-croquis */
@@ -67,7 +67,7 @@
 
     .etiqueta { /* Estilos para .etiqueta */
       margin: 0 0 12px; /* Define el espacio exterior del elemento */
-      color: var(--color-dorado-claro); /* Define el color del texto */
+      color: var(--color-azul-claro); /* Define el color del texto */
       font-size: 12px; /* Define el tamano de la letra */
       font-weight: 800; /* Define el grosor de la letra */
       letter-spacing: 2px; /* Define el espacio entre letras */
@@ -90,7 +90,7 @@
     .intro-texto { /* Estilos para .intro-texto */
       max-width: 670px; /* Limita el ancho maximo del elemento */
       margin-bottom: 0; /* Define el espacio debajo del elemento */
-      color: var(--color-texto-suave); /* Define el color del texto */
+      color: var(--color-texto-secundario); /* Define el color del texto */
       font-size: 17px; /* Define el tamano de la letra */
       line-height: 1.7; /* Define la separacion entre renglones */
     } /* Cierra el bloque CSS */
@@ -101,10 +101,10 @@
       align-items: center; /* Alinea los elementos en el eje transversal */
       justify-content: center; /* Alinea los elementos en el eje principal */
       padding: 12px 19px; /* Define el espacio interior del elemento */
-      border: 1px solid var(--color-dorado); /* Define el borde, su grosor y su color */
+      border: 1px solid var(--color-azul-base); /* Define el borde, su grosor y su color */
       border-radius: 4px; /* Redondea las esquinas */
-      background: var(--color-dorado); /* Define el fondo del elemento */
-      color: var(--color-vino-oscuro); /* Define el color del texto */
+      background: #267894; /* Define el fondo del elemento */
+      color: #fff; /* Define el color del texto */
       font-size: 14px; /* Define el tamano de la letra */
       font-weight: 700; /* Define el grosor de la letra */
       text-align: center; /* Alinea el texto */
@@ -114,27 +114,27 @@
 
     .boton:hover, /* Continua el selector o el valor CSS */
     .boton:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
-      background: var(--color-dorado-claro); /* Define el fondo del elemento */
+      background: #246f89; /* Define el fondo del elemento */
     } /* Cierra el bloque CSS */
 
     .boton-contorno { /* Estilos para .boton-contorno */
       background: transparent; /* Define el fondo del elemento */
-      color: var(--color-dorado-claro); /* Define el color del texto */
+      color: var(--color-azul-claro); /* Define el color del texto */
     } /* Cierra el bloque CSS */
 
     .boton-contorno:hover, /* Continua el selector o el valor CSS */
     .boton-contorno:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
-      background: var(--color-dorado); /* Define el fondo del elemento */
-      color: var(--color-vino-oscuro); /* Define el color del texto */
+      background: var(--color-azul-base); /* Define el fondo del elemento */
+      color: #fff; /* Define el color del texto */
     } /* Cierra el bloque CSS */
 
     .bloque-croquis, /* Continua el selector o el valor CSS */
     .bloque-mapa { /* Estilos para .bloque-mapa */
       margin-top: 28px; /* Define el espacio encima del elemento */
       padding: clamp(20px, 4vw, 36px); /* Define el espacio interior del elemento */
-      border: 1px solid rgba(255, 223, 121, 0.16); /* Define el borde, su grosor y su color */
+      border: 1px solid rgba(44, 130, 161, 0.16); /* Define el borde, su grosor y su color */
       border-radius: 18px; /* Redondea las esquinas */
-      background: linear-gradient(145deg, rgba(38, 54, 48, 0.68), var(--color-superficie)); /* Define el fondo del elemento */
+      background: linear-gradient(145deg, rgba(29, 50, 68, 0.68), var(--color-fondo-panel)); /* Define el fondo del elemento */
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14); /* Agrega una sombra alrededor del elemento */
     } /* Cierra el bloque CSS */
 
@@ -155,15 +155,15 @@
     .encabezado-bloque p, /* Continua el selector o el valor CSS */
     .nota-croquis { /* Estilos para .nota-croquis */
       margin-bottom: 0; /* Define el espacio debajo del elemento */
-      color: var(--color-texto-suave); /* Define el color del texto */
+      color: var(--color-texto-secundario); /* Define el color del texto */
       line-height: 1.6; /* Define la separacion entre renglones */
     } /* Cierra el bloque CSS */
 
     .plano-contenedor { /* Estilos para .plano-contenedor */
       overflow: hidden; /* Controla el contenido que sale del elemento */
-      border: 5px solid rgba(228, 184, 63, 0.3); /* Define el borde, su grosor y su color */
+      border: 5px solid rgba(44, 130, 161, 0.3); /* Define el borde, su grosor y su color */
       border-radius: 12px; /* Redondea las esquinas */
-      background: var(--color-crema); /* Define el fondo del elemento */
+      background: var(--color-texto-claro); /* Define el fondo del elemento */
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2); /* Agrega una sombra alrededor del elemento */
     } /* Cierra el bloque CSS */
 
@@ -191,26 +191,26 @@
 
     .tarjeta-espacio { /* Estilos para .tarjeta-espacio */
       padding: 17px; /* Define el espacio interior del elemento */
-      border: 1px solid rgba(255, 223, 121, 0.14); /* Define el borde, su grosor y su color */
+      border: 1px solid rgba(44, 130, 161, 0.14); /* Define el borde, su grosor y su color */
       border-radius: 12px; /* Redondea las esquinas */
-      background: var(--color-tarjeta); /* Define el fondo del elemento */
+      background: var(--color-fondo-tarjeta); /* Define el fondo del elemento */
       transition: transform 0.2s ease, border-color 0.2s ease; /* Suaviza los cambios de estilo */
     } /* Cierra el bloque CSS */
 
     .tarjeta-espacio:hover { /* Aplica el estilo al pasar el cursor */
       transform: translateY(-3px); /* Mueve o cambia la forma del elemento */
-      border-color: rgba(255, 223, 121, 0.45); /* Define el color del borde */
+      border-color: rgba(44, 130, 161, 0.45); /* Define el color del borde */
     } /* Cierra el bloque CSS */
 
     .tarjeta-espacio h3 { /* Estilos para .tarjeta-espacio h3 */
       margin: 0 0 8px; /* Define el espacio exterior del elemento */
-      color: var(--color-dorado-claro); /* Define el color del texto */
+      color: var(--color-azul-claro); /* Define el color del texto */
       font-size: 16px; /* Define el tamano de la letra */
     } /* Cierra el bloque CSS */
 
     .tarjeta-espacio p { /* Estilos para .tarjeta-espacio p */
       margin: 0; /* Define el espacio exterior del elemento */
-      color: var(--color-texto-suave); /* Define el color del texto */
+      color: var(--color-texto-secundario); /* Define el color del texto */
       font-size: 14px; /* Define el tamano de la letra */
       line-height: 1.5; /* Define la separacion entre renglones */
     } /* Cierra el bloque CSS */
@@ -218,9 +218,9 @@
     .mapa-marco { /* Estilos para .mapa-marco */
       overflow: hidden; /* Controla el contenido que sale del elemento */
       min-height: 400px; /* Define la altura minima del elemento */
-      border: 1px solid rgba(255, 223, 121, 0.2); /* Define el borde, su grosor y su color */
+      border: 1px solid rgba(44, 130, 161, 0.2); /* Define el borde, su grosor y su color */
       border-radius: 12px; /* Redondea las esquinas */
-      background: var(--color-carbon); /* Define el fondo del elemento */
+      background: var(--color-fondo-oscuro); /* Define el fondo del elemento */
     } /* Cierra el bloque CSS */
 
     /* Marco adaptable para el mapa de Google */
@@ -241,7 +241,7 @@
 
     .mapa-pie p { /* Estilos para .mapa-pie p */
       margin: 0; /* Define el espacio exterior del elemento */
-      color: var(--color-texto-suave); /* Define el color del texto */
+      color: var(--color-texto-secundario); /* Define el color del texto */
       line-height: 1.6; /* Define la separacion entre renglones */
     } /* Cierra el bloque CSS */
 
@@ -253,9 +253,9 @@
 
     .pie-pagina { /* Estilos para .pie-pagina */
       padding: 23px 7%; /* Define el espacio interior del elemento */
-      border-top: 1px solid rgba(255, 223, 121, 0.16); /* Define el borde superior */
-      background: var(--color-vino-oscuro); /* Define el fondo del elemento */
-      color: var(--color-texto-suave); /* Define el color del texto */
+      border-top: 1px solid rgba(44, 130, 161, 0.16); /* Define el borde superior */
+      background: var(--color-azul-marino); /* Define el fondo del elemento */
+      color: var(--color-texto-secundario); /* Define el color del texto */
       font-size: 13px; /* Define el tamano de la letra */
       text-align: center; /* Alinea el texto */
     } /* Cierra el bloque CSS */

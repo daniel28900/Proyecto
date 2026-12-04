@@ -6,13 +6,13 @@
   <title>Perfil | {{ usuario["name"] }}</title>
   <style>
     body { /* Estilos para body */
-        background: #121212; /* Define el fondo del elemento */ 
+        background: #0d1722; /* Define el fondo del elemento */
         color: #ffffff; /* Define el color del texto */
         font-family: Arial, Helvetica, sans-serif; /* Elige el tipo de letra */
     } /* Cierra el bloque CSS */
     /* Cabecera superior del perfil */
     .cabecera-perfil { /* Estilos para .cabecera-perfil */
-        background: #c8c8c8; /* Define el fondo del elemento */ 
+        background: #102638; /* Define el fondo del elemento */
         height: 160px; /* Define la altura del elemento */ 
         padding: 20px; /* Define el espacio interior del elemento */ 
         display: flex; /* Define como se acomodan los elementos */ 
@@ -25,7 +25,7 @@
     }     /* Cierra el bloque CSS */
     /* Datos básicos de la cuenta */
     .datos-perfil { /* Estilos para .datos-perfil */
-        background: #7c7d80; /* Define el fondo del elemento */
+        background: #152637; /* Define el fondo del elemento */
         padding: 15px 30px 30px /* Define el espacio interior del elemento */
     } /* Cierra el bloque CSS */
     .datos-basicos-perfil { /* Estilos para .datos-basicos-perfil */
@@ -36,7 +36,7 @@
         width: 130px; /* Define el ancho del elemento */
         height: 130px; /* Define la altura del elemento */
         border-radius: 50%; /* Redondea las esquinas */
-        background: #a6ac9c; /* Define el fondo del elemento */
+        background: #1d3244; /* Define el fondo del elemento */
         margin-top: -80px; /* Define el espacio encima del elemento */
         display: flex; /* Define como se acomodan los elementos */
         align-items: flex-end; /* Alinea los elementos en el eje transversal */
@@ -65,8 +65,8 @@
         margin: 20px auto 0; /* Define el espacio exterior del elemento */
         padding: 14px 18px; /* Define el espacio interior del elemento */
         border-radius: 6px; /* Redondea las esquinas */
-        background: #dcebd4; /* Define el fondo del elemento */
-        color: #263b25; /* Define el color del texto */
+        background: #e2f1f7; /* Define el fondo del elemento */
+        color: #174e67; /* Define el color del texto */
         font-weight: bold; /* Define el grosor de la letra */
     } /* Cierra el bloque CSS */
 
@@ -85,7 +85,7 @@
     .acciones-perfil button, /* Continua el selector o el valor CSS */
     .acciones-perfil a { /* Estilos para .acciones-perfil a */
         display: block; /* Define como se acomodan los elementos */
-        background: #adb898; /* Define el fondo del elemento */
+        background: #267894; /* Define el fondo del elemento */
         color: #fff; /* Define el color del texto */
         border: none; /* Define el borde, su grosor y su color */
         padding: 12px; /* Define el espacio interior del elemento */
@@ -96,7 +96,7 @@
         cursor: pointer; /* Cambia el cursor al pasar por el elemento */
     } /* Cierra el bloque CSS */
     .acciones-perfil a { /* Estilos para .acciones-perfil a */
-        background: #475b3a; /* Define el fondo del elemento */
+        background: #267894; /* Define el fondo del elemento */
     } /* Cierra el bloque CSS */
     .acciones-perfil form { /* Estilos para .acciones-perfil form */
         margin: 0; /* Define el espacio exterior del elemento */
@@ -107,14 +107,14 @@
     nav { /* Estilos para nav */
         display: grid; /* Define como se acomodan los elementos */
         grid-template-columns: repeat(4, 1fr); /* Define las columnas de la cuadricula */
-        border-bottom: 1px solid #26282c; /* Define el borde inferior */
+        border-bottom: 1px solid rgba(44, 130, 161, 0.3); /* Define el borde inferior */
         padding-bottom: 10px; /* Define el espacio interior de abajo */
         margin-bottom: 15px /* Define el espacio debajo del elemento */
     } /* Cierra el bloque CSS */
     .pestanas-perfil button { /* Estilos para .pestanas-perfil button */
         background: none; /* Define el fondo del elemento */
         border: none; /* Define el borde, su grosor y su color */
-        color: #7c7d80; /* Define el color del texto */
+        color: #c1d0dc; /* Define el color del texto */
         display: flex; /* Define como se acomodan los elementos */
         justify-content: center /* Alinea los elementos en el eje principal */
     } /* Cierra el bloque CSS */
@@ -128,14 +128,14 @@
         text-align: center; /* Alinea el texto */
         padding: 50px; /* Define el espacio interior del elemento */
         color: #7c7d80; /* Define el color del texto */
-        border: 2px dashed #26282c /* Define el borde, su grosor y su color */
+        border: 2px dashed rgba(44, 130, 161, 0.4) /* Define el borde, su grosor y su color */
     } /* Cierra el bloque CSS */
 
     body { /* Estilos para body */
         margin: 0; /* Define el espacio exterior del elemento */
         background: /* Define el fondo del elemento */
-            radial-gradient(ellipse at 82% 10%, rgba(116, 31, 58, 0.18), transparent 34%), /* Continua el selector o el valor CSS */
-            #141a19; /* Continua la regla CSS */
+            radial-gradient(ellipse at 82% 10%, rgba(44, 130, 161, 0.18), transparent 34%), /* Continua el selector o el valor CSS */
+            #0d1722; /* Continua la regla CSS */
         color: #f7f5ec; /* Define el color del texto */
     } /* Cierra el bloque CSS */
 
@@ -143,22 +143,22 @@
         min-height: 210px; /* Define la altura minima del elemento */
         align-items: flex-start; /* Alinea los elementos en el eje transversal */
         background: /* Define el fondo del elemento */
-            linear-gradient(110deg, rgba(61, 23, 37, 0.92), rgba(20, 26, 25, 0.42)), /* Continua el selector o el valor CSS */
+            linear-gradient(110deg, rgba(16, 38, 56, 0.92), rgba(13, 23, 34, 0.42)), /* Continua el selector o el valor CSS */
             url("{{ url_for('static', filename='fondo_sesion.jpg') }}") center 45% / cover; /* Continua la regla CSS */
     } /* Cierra el bloque CSS */
 
     .datos-perfil { /* Estilos para .datos-perfil */
-        background: #1d2925; /* Define el fondo del elemento */
-        border-bottom: 1px solid rgba(255, 223, 121, 0.14); /* Define el borde inferior */
+        background: #152637; /* Define el fondo del elemento */
+        border-bottom: 1px solid rgba(44, 130, 161, 0.14); /* Define el borde inferior */
     } /* Cierra el bloque CSS */
 
     .foto-perfil { /* Estilos para .foto-perfil */
-        border: 4px solid #e4b83f; /* Define el borde, su grosor y su color */
-        background: #263630; /* Define el fondo del elemento */
+        border: 4px solid #2c82a1; /* Define el borde, su grosor y su color */
+        background: #1d3244; /* Define el fondo del elemento */
     } /* Cierra el bloque CSS */
 
     .nombre-perfil { /* Estilos para .nombre-perfil */
-        color: #ffdf79; /* Define el color del texto */
+        color: #34acd1; /* Define el color del texto */
     } /* Cierra el bloque CSS */
 
     main { /* Estilos para main */
@@ -173,29 +173,29 @@
     .acciones-perfil button, /* Continua el selector o el valor CSS */
     .acciones-perfil a { /* Estilos para .acciones-perfil a */
         border-radius: 9px; /* Redondea las esquinas */
-        background: #263630; /* Define el fondo del elemento */
-        color: #f7f5ec; /* Define el color del texto */
+        background: #1d3244; /* Define el fondo del elemento */
+        color: #f2f7fa; /* Define el color del texto */
         transition: transform 0.18s ease, background 0.18s ease; /* Suaviza los cambios de estilo */
     } /* Cierra el bloque CSS */
 
     .acciones-perfil a, /* Continua el selector o el valor CSS */
     .acciones-perfil form button { /* Estilos para .acciones-perfil form button */
-        background: #741f3a; /* Define el fondo del elemento */
+        background: #267894; /* Define el fondo del elemento */
     } /* Cierra el bloque CSS */
 
     .acciones-perfil button:hover, /* Continua el selector o el valor CSS */
     .acciones-perfil a:hover { /* Aplica el estilo al pasar el cursor */
         transform: translateY(-2px); /* Mueve o cambia la forma del elemento */
-        background: #35664c; /* Define el fondo del elemento */
+        background: #246f89; /* Define el fondo del elemento */
     } /* Cierra el bloque CSS */
 
     .pestanas-perfil { /* Estilos para .pestanas-perfil */
-        border-color: rgba(255, 223, 121, 0.2); /* Define el color del borde */
+        border-color: rgba(44, 130, 161, 0.2); /* Define el color del borde */
     } /* Cierra el bloque CSS */
 
     .pestanas-perfil button { /* Estilos para .pestanas-perfil button */
         min-height: 48px; /* Define la altura minima del elemento */
-        color: #cbd2cc; /* Define el color del texto */
+        color: #c1d0dc; /* Define el color del texto */
         cursor: pointer; /* Cambia el cursor al pasar por el elemento */
     } /* Cierra el bloque CSS */
 
@@ -204,7 +204,7 @@
     } /* Cierra el bloque CSS */
 
     .aviso-sin-publicaciones { /* Estilos para .aviso-sin-publicaciones */
-        border-color: rgba(255, 223, 121, 0.25); /* Define el color del borde */
+        border-color: rgba(44, 130, 161, 0.25); /* Define el color del borde */
         border-radius: 12px; /* Redondea las esquinas */
     } /* Cierra el bloque CSS */
 
@@ -230,7 +230,7 @@
     .cabecera-perfil {
         position: relative;
         align-items: flex-start;
-        background-color: #263630;
+        background-color: #1d3244;
         background-position: center;
         background-size: cover;
     }
@@ -251,7 +251,7 @@
         position: relative;
         align-items: center;
         border-radius: 50%;
-        color: #ffdf79;
+        color: #34acd1;
         font-size: 2rem;
         font-weight: bold;
     }
@@ -268,9 +268,9 @@
         bottom: 0;
         width: 36px;
         height: 36px;
-        border: 2px solid #1d2925;
+        border: 2px solid #152637;
         border-radius: 50%;
-        background: #741f3a;
+        background: #267894;
         color: #fff;
         cursor: pointer;
     }
@@ -278,14 +278,14 @@
     .panel-formulario {
         margin: 0 0 20px;
         padding: 22px;
-        border: 1px solid rgba(255, 223, 121, 0.2);
+        border: 1px solid rgba(44, 130, 161, 0.2);
         border-radius: 12px;
-        background: #1d2925;
+        background: #152637;
     }
 
     .panel-formulario h2 {
         margin: 0 0 16px;
-        color: #ffdf79;
+        color: #34acd1;
         font-size: 1.15rem;
     }
 
@@ -297,7 +297,7 @@
     .panel-formulario label {
         display: grid;
         gap: 7px;
-        color: #cbd2cc;
+        color: #c1d0dc;
         font-weight: 600;
     }
 
@@ -307,10 +307,10 @@
         width: 100%;
         box-sizing: border-box;
         padding: 11px;
-        border: 1px solid rgba(255, 223, 121, 0.24);
+        border: 1px solid rgba(44, 130, 161, 0.24);
         border-radius: 8px;
-        background: #141a19;
-        color: #f7f5ec;
+        background: #0d1722;
+        color: #f2f7fa;
         font: inherit;
     }
 
@@ -329,7 +329,7 @@
         padding: 11px 16px;
         border: 0;
         border-radius: 8px;
-        background: #35664c;
+        background: #267894;
         color: #fff;
         font: inherit;
         font-weight: bold;
@@ -337,7 +337,7 @@
     }
 
     .botones-formulario .boton-cancelar {
-        background: #3a4540;
+        background: #102638;
     }
 
     .rejilla-publicaciones {
@@ -346,9 +346,9 @@
 
     .tarjeta-publicacion {
         overflow: hidden;
-        border: 1px solid rgba(255, 223, 121, 0.18);
+        border: 1px solid rgba(44, 130, 161, 0.18);
         border-radius: 12px;
-        background: #1d2925;
+        background: #152637;
     }
 
     .tarjeta-publicacion img,
@@ -375,17 +375,64 @@
         font-size: 0.8rem;
     }
 
+    .form-eliminar-publicacion {
+        margin-top: 12px;
+    }
+
+    .boton-eliminar-publicacion {
+        padding: 8px 12px;
+        border: 1px solid #34acd1;
+        border-radius: 7px;
+        background: transparent;
+        color: #f2f7fa;
+        font: inherit;
+        cursor: pointer;
+    }
+
+    .boton-eliminar-publicacion:hover {
+        background: #1d5e78;
+    }
+
+    .lista-mis-solicitudes {
+        display: grid;
+        gap: 12px;
+    }
+
+    .solicitud-perfil {
+        padding: 14px;
+        border: 1px solid rgba(44, 130, 161, 0.2);
+        border-radius: 9px;
+        background: #0d1722;
+    }
+
+    .solicitud-perfil p {
+        margin: 8px 0 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .solicitud-perfil time,
+    .estado-solicitud {
+        color: #34acd1;
+        font-size: 0.9rem;
+    }
+
     .pestanas-perfil button[aria-pressed="true"] {
-        color: #ffdf79;
-        border-bottom: 2px solid #e4b83f;
+        color: #34acd1;
+        border-bottom: 2px solid #2c82a1;
     }
 
     .pestanas-perfil a {
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #cbd2cc;
+        color: #c1d0dc;
         text-decoration: none;
+    }
+
+    .pestanas-perfil a:hover,
+    .pestanas-perfil a:focus-visible {
+        color: #34acd1;
     }
 
     @media (max-width: 600px) {
@@ -435,16 +482,16 @@
         {% endif %}
         <div class="estadisticas-perfil">
           <div><b>{{ publicaciones|length }}</b>publicaciones</div>
-          <div><b>0</b>eventos</div>
+          <div><b>{{ cantidad_eventos }}</b>eventos</div>
         </div>
       </div>
     </div>
     <p class="correo-perfil">{{ usuario["email"] }}</p>
   </section>
   <main>
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% for category, message in messages %}
-        <p class="aviso-perfil {{ category }}" role="status">{{ message }}</p>
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% for categoria, mensaje in mensajes %}
+        <p class="aviso-perfil {{ categoria }}" role="status">{{ mensaje }}</p>
       {% endfor %}
     {% endwith %}
     <!-- Acciones disponibles para la cuenta -->
@@ -514,22 +561,60 @@
             <polygon points="10 8 16 12 10 16" fill="currentColor"/>
         </svg>
       </button>
-      <a href="{{ url_for('principal') }}#eventos" aria-label="Ver eventos">
-        <!-- Vista de eventos -->
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="4" width="18" height="18" rx="2"/>
-            <path d="M16 2v4M8 2v4M3 10h18"/>
-        </svg>
-      </a>
-      <button type="button" data-panel="editor-perfil" aria-label="Editar cuenta">
-        <!-- Vista de la cuenta -->
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="2" width="20" height="20" rx="4"/>
-            <circle cx="12" cy="8" r="3"/>
-            <path d="M6 20v-1a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v1"/>
-        </svg>
-      </button>
+      {% if usuario["role"] == "admin" %}
+        <a href="{{ url_for('administrar_eventos') }}" aria-label="Administrar eventos" title="Administrar eventos">
+      {% else %}
+        <a href="{{ url_for('principal') }}#eventos" aria-label="Ver eventos" title="Ver eventos">
+      {% endif %}
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <path d="M16 2v4M8 2v4M3 10h18"/>
+          </svg>
+        </a>
+      {% if usuario["role"] == "admin" %}
+        <a href="{{ url_for('administrar_solicitudes') }}" aria-label="Administrar solicitudes" title="Administrar solicitudes">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="4"/>
+              <circle cx="12" cy="8" r="3"/>
+              <path d="M6 20v-1a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v1"/>
+          </svg>
+        </a>
+      {% else %}
+        <button type="button" data-panel="editor-perfil" aria-label="Editar cuenta">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="4"/>
+              <circle cx="12" cy="8" r="3"/>
+              <path d="M6 20v-1a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v1"/>
+          </svg>
+        </button>
+      {% endif %}
     </nav>
+    {% if mis_solicitudes %}
+      <section class="panel-formulario" aria-labelledby="titulo-mis-solicitudes">
+        <h2 id="titulo-mis-solicitudes">Estado de tus solicitudes</h2>
+        <div class="lista-mis-solicitudes">
+          {% for solicitud in mis_solicitudes %}
+            <article class="solicitud-perfil">
+              <strong>
+                {% if solicitud["tipo"] == "deporte" %}
+                  Inscripción a {{ solicitud["detalle"] }}
+                {% else %}
+                  Solicitud de cita
+                {% endif %}
+              </strong>
+              <p class="estado-solicitud">Estado: {{ solicitud["estado"]|capitalize }}</p>
+              <time datetime="{{ solicitud['created_at'] }}">{{ solicitud["created_at"][:16].replace("T", " ") }}</time>
+              {% if solicitud["tipo"] == "cita" or solicitud["comentario"] %}
+                <p>{{ solicitud["detalle"] if solicitud["tipo"] == "cita" else solicitud["comentario"] }}</p>
+              {% endif %}
+              {% if solicitud["respuesta"] %}
+                <p><strong>Respuesta del Deportivo:</strong> {{ solicitud["respuesta"] }}</p>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
     <div class="rejilla-publicaciones">
       {% for publicacion in publicaciones %}
         <article class="tarjeta-publicacion" data-tipo="{{ publicacion['media_type'] or 'texto' }}">
@@ -546,6 +631,10 @@
               <p>{{ publicacion["descripcion"] }}</p>
             {% endif %}
             <time datetime="{{ publicacion['created_at'] }}">{{ publicacion["created_at"][:16].replace("T", " ") }}</time>
+            <form class="form-eliminar-publicacion" method="post" action="{{ url_for('eliminar_publicacion', publicacion_id=publicacion['id']) }}" onsubmit="return confirm('¿Eliminar esta publicación? Esta acción no se puede deshacer.');">
+              <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
+              <button class="boton-eliminar-publicacion" type="submit">Eliminar</button>
+            </form>
           </div>
         </article>
       {% endfor %}

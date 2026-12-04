@@ -14,8 +14,8 @@
       min-height: 100vh; /* Define la altura minima del elemento */
       margin: 0; /* Define el espacio exterior del elemento */
       padding: 32px 18px; /* Define el espacio interior del elemento */
-      background: #141a19; /* Define el fondo del elemento */
-      color: #f7f5ec; /* Define el color del texto */
+      background: #0d1722; /* Define el fondo del elemento */
+      color: #f2f7fa; /* Define el color del texto */
       font-family: Arial, Helvetica, sans-serif; /* Elige el tipo de letra */
     } /* Cierra el bloque CSS */
 
@@ -23,36 +23,36 @@
       width: min(100%, 620px); /* Define el ancho del elemento */
       margin: 8vh auto; /* Define el espacio exterior del elemento */
       padding: clamp(24px, 6vw, 42px); /* Define el espacio interior del elemento */
-      border: 1px solid rgba(255, 223, 121, 0.2); /* Define el borde, su grosor y su color */
+      border: 1px solid rgba(44, 130, 161, 0.2); /* Define el borde, su grosor y su color */
       border-radius: 8px; /* Redondea las esquinas */
-      background: #1d2925; /* Define el fondo del elemento */
+      background: #152637; /* Define el fondo del elemento */
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25); /* Agrega una sombra alrededor del elemento */
     } /* Cierra el bloque CSS */
 
     h1 { /* Estilos para h1 */
       margin: 0 0 12px; /* Define el espacio exterior del elemento */
-      color: #ffdf79; /* Define el color del texto */
+      color: #34acd1; /* Define el color del texto */
       font-size: clamp(26px, 5vw, 36px); /* Define el tamano de la letra */
     } /* Cierra el bloque CSS */
 
     p { /* Estilos para p */
-      color: #cbd2cc; /* Define el color del texto */
+      color: #c1d0dc; /* Define el color del texto */
       line-height: 1.6; /* Define la separacion entre renglones */
     } /* Cierra el bloque CSS */
 
     .tarjeta-invitacion { /* Estilos para .tarjeta-invitacion */
       margin: 24px 0; /* Define el espacio exterior del elemento */
       padding: 18px; /* Define el espacio interior del elemento */
-      border: 1px solid #e4b83f; /* Define el borde, su grosor y su color */
+      border: 1px solid #2c82a1; /* Define el borde, su grosor y su color */
       border-radius: 6px; /* Redondea las esquinas */
-      background: rgba(228, 184, 63, 0.1); /* Define el fondo del elemento */
+      background: rgba(44, 130, 161, 0.1); /* Define el fondo del elemento */
     } /* Cierra el bloque CSS */
 
     .tarjeta-invitacion code { /* Estilos para .tarjeta-invitacion code */
       display: block; /* Define como se acomodan los elementos */
       margin: 10px 0; /* Define el espacio exterior del elemento */
       overflow-wrap: anywhere; /* Permite cortar palabras largas */
-      color: #ffdf79; /* Define el color del texto */
+      color: #34acd1; /* Define el color del texto */
       font-size: 19px; /* Define el tamano de la letra */
       font-weight: 700; /* Define el grosor de la letra */
       user-select: all; /* Controla si se puede seleccionar el texto */
@@ -62,10 +62,10 @@
     .enlace-perfil { /* Estilos para .enlace-perfil */
       display: inline-block; /* Define como se acomodan los elementos */
       padding: 12px 16px; /* Define el espacio interior del elemento */
-      border: 1px solid #e4b83f; /* Define el borde, su grosor y su color */
+      border: 1px solid #2c82a1; /* Define el borde, su grosor y su color */
       border-radius: 4px; /* Redondea las esquinas */
-      background: #e4b83f; /* Define el fondo del elemento */
-      color: #3d1725; /* Define el color del texto */
+      background: #267894; /* Define el fondo del elemento */
+      color: #fff; /* Define el color del texto */
       font: inherit; /* Agrupa varias opciones de la fuente */
       font-weight: 700; /* Define el grosor de la letra */
       text-decoration: none; /* Agrega o quita la linea decorativa del texto */
@@ -75,7 +75,7 @@
     .enlace-perfil { /* Estilos para .enlace-perfil */
       margin-left: 8px; /* Define el espacio a la izquierda */
       background: transparent; /* Define el fondo del elemento */
-      color: #ffdf79; /* Define el color del texto */
+      color: #34acd1; /* Define el color del texto */
     } /* Cierra el bloque CSS */
 
     .aviso { /* Estilos para .aviso */
@@ -88,8 +88,8 @@
     body { /* Estilos para body */
       padding-top: 20px; /* Define el espacio interior de arriba */
       background: /* Define el fondo del elemento */
-        radial-gradient(ellipse at 86% 12%, rgba(116, 31, 58, 0.22), transparent 34%), /* Continua el selector o el valor CSS */
-        #141a19; /* Continua la regla CSS */
+        radial-gradient(ellipse at 86% 12%, rgba(44, 130, 161, 0.22), transparent 34%), /* Continua el selector o el valor CSS */
+        #0d1722; /* Continua la regla CSS */
     } /* Cierra el bloque CSS */
 
     main { /* Estilos para main */
@@ -107,9 +107,9 @@
     <p>Hola, {{ usuario_actual["name"] }}. Cada código permite crear una sola cuenta y vence en siete días. Compártelo únicamente con la persona que quieras invitar.</p>
 
     <!-- Muestro avisos que envía Flask -->
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% for category, message in messages %}
-        <p class="aviso {{ category }}" role="alert">{{ message }}</p>
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% for categoria, mensaje in mensajes %}
+        <p class="aviso {{ categoria }}" role="alert">{{ mensaje }}</p>
       {% endfor %}
     {% endwith %}
 

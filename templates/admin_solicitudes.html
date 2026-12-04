@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrar solicitudes | Deportivo Tepalcates</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+  <style>
+    body {
+      margin: 0;
+      background: #0d1722;
+      color: #f2f7fa;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    main {
+      width: min(1200px, 94%);
+      margin: 38px auto 70px;
+    }
+
+    h1, h2 {
+      color: #34acd1;
+    }
+
+    .panel {
+      margin: 24px 0;
+      padding: clamp(16px, 3vw, 28px);
+      border: 1px solid rgba(44, 130, 161, 0.22);
+      border-radius: 14px;
+      background: #152637;
+    }
+
+    .tabla-contenedor {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      min-width: 120px;
+      padding: 13px;
+      border-bottom: 1px solid rgba(44, 130, 161, 0.18);
+      vertical-align: top;
+    }
+
+    th {
+      color: #34acd1;
+    }
+
+    td.contacto {
+      min-width: 190px;
+    }
+
+    td.detalle {
+      min-width: 200px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .form-respuesta {
+      display: grid;
+      min-width: 230px;
+      gap: 9px;
+    }
+
+    select, textarea {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 9px;
+      border: 1px solid rgba(44, 130, 161, 0.35);
+      border-radius: 7px;
+      background: #0d1722;
+      color: #f2f7fa;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    button, .enlace-correo {
+      display: inline-block;
+      padding: 9px 12px;
+      border: 0;
+      border-radius: 7px;
+      background: #267894;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    button:hover, .enlace-correo:hover {
+      background: #246f89;
+    }
+
+    .enlace-correo {
+      background: #102638;
+      border: 1px solid #34acd1;
+    }
+
+    .aviso {
+      padding: 12px 15px;
+      border-radius: 8px;
+      background: #1d3244;
+    }
+
+    .estado-actual {
+      display: inline-block;
+      margin-bottom: 7px;
+      color: #34acd1;
+      font-weight: 700;
+    }
+
+    @media (max-width: 680px) {
+      main {
+        width: 96%;
+      }
+
+      th, td {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  {% include "_site_navigation.html" %}
+  <main>
+    <h1>Solicitudes recibidas</h1>
+    <p>Revisa las solicitudes de citas e inscripciones, actualiza su estado y escribe qué información falta o cuál es el siguiente paso.</p>
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% for categoria, mensaje in mensajes %}
+        <p class="aviso {{ categoria }}" role="status">{{ mensaje }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <section class="panel" aria-labelledby="titulo-solicitudes-deporte">
+      <h2 id="titulo-solicitudes-deporte">Inscripciones a deportes</h2>
+      {% if solicitudes_deporte %}
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Persona</th>
+                <th scope="col">Inscripción</th>
+                <th scope="col">Recibida</th>
+                <th scope="col">Estado y respuesta</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for solicitud in solicitudes_deporte %}
+                <tr>
+                  <td class="contacto">
+                    <strong>{{ solicitud["nombre"] }}</strong><br>
+                    <a href="mailto:{{ solicitud['correo'] }}">{{ solicitud["correo"] }}</a><br>
+                    {{ solicitud["telefono"] }}
+                  </td>
+                  <td class="detalle">
+                    <strong>{{ solicitud["deporte"] }}</strong>
+                    {% if solicitud["edad"] %}<br>Edad: {{ solicitud["edad"] }}{% endif %}
+                    {% if solicitud["comentario"] %}<p>{{ solicitud["comentario"] }}</p>{% endif %}
+                  </td>
+                  <td><time datetime="{{ solicitud['created_at'] }}">{{ solicitud["created_at"][:16].replace("T", " ") }}</time></td>
+                  <td>
+                    <span class="estado-actual">Estado: {{ solicitud["estado"]|capitalize }}</span>
+                    <form class="form-respuesta" method="post" action="{{ url_for('actualizar_solicitud', tipo='deporte', solicitud_id=solicitud['id']) }}">
+                      <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
+                      <label>
+                        Estado
+                        <select name="estado">
+                          <option value="pendiente" {% if solicitud["estado"] == "pendiente" %}selected{% endif %}>Pendiente</option>
+                          <option value="aprobada" {% if solicitud["estado"] == "aprobada" %}selected{% endif %}>Aprobada</option>
+                          <option value="denegada" {% if solicitud["estado"] == "denegada" %}selected{% endif %}>Denegada</option>
+                        </select>
+                      </label>
+                      <label>
+                        Comentario para la persona
+                        <textarea name="respuesta" maxlength="1000" placeholder="Indica qué falta o cuál es el siguiente paso.">{{ solicitud["respuesta"] }}</textarea>
+                      </label>
+                      <button type="submit">Guardar respuesta</button>
+                    </form>
+                    <p>Guarda primero los cambios; el correo incluirá el estado y comentario guardados.</p>
+                    <a class="enlace-correo" href="mailto:{{ solicitud['correo']|urlencode }}?subject={{ 'Respuesta a tu inscripción deportiva'|urlencode }}&amp;body={{ ('Estado: ' ~ (solicitud['estado']|capitalize) ~ '\n\n' ~ solicitud['respuesta'])|urlencode }}">Abrir correo para enviar</a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p>Aún no hay solicitudes de inscripción.</p>
+      {% endif %}
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-solicitudes-cita">
+      <h2 id="titulo-solicitudes-cita">Solicitudes de cita</h2>
+      {% if solicitudes_cita %}
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Persona</th>
+                <th scope="col">Cita solicitada</th>
+                <th scope="col">Recibida</th>
+                <th scope="col">Estado y respuesta</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for solicitud in solicitudes_cita %}
+                <tr>
+                  <td class="contacto">
+                    <strong>{{ solicitud["nombre"] }}</strong><br>
+                    <a href="mailto:{{ solicitud['correo'] }}">{{ solicitud["correo"] }}</a><br>
+                    {{ solicitud["telefono"] }}
+                  </td>
+                  <td class="detalle">
+                    <strong>{{ solicitud["fecha"] }} · {{ solicitud["hora"] }}</strong>
+                    <p>{{ solicitud["motivo"] }}</p>
+                  </td>
+                  <td><time datetime="{{ solicitud['created_at'] }}">{{ solicitud["created_at"][:16].replace("T", " ") }}</time></td>
+                  <td>
+                    <span class="estado-actual">Estado: {{ solicitud["estado"]|capitalize }}</span>
+                    <form class="form-respuesta" method="post" action="{{ url_for('actualizar_solicitud', tipo='cita', solicitud_id=solicitud['id']) }}">
+                      <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
+                      <label>
+                        Estado
+                        <select name="estado">
+                          <option value="pendiente" {% if solicitud["estado"] == "pendiente" %}selected{% endif %}>Pendiente</option>
+                          <option value="aprobada" {% if solicitud["estado"] == "aprobada" %}selected{% endif %}>Aprobada</option>
+                          <option value="denegada" {% if solicitud["estado"] == "denegada" %}selected{% endif %}>Denegada</option>
+                        </select>
+                      </label>
+                      <label>
+                        Comentario para la persona
+                        <textarea name="respuesta" maxlength="1000" placeholder="Indica qué falta o cuál es el siguiente paso.">{{ solicitud["respuesta"] }}</textarea>
+                      </label>
+                      <button type="submit">Guardar respuesta</button>
+                    </form>
+                    <p>Guarda primero los cambios; el correo incluirá el estado y comentario guardados.</p>
+                    <a class="enlace-correo" href="mailto:{{ solicitud['correo']|urlencode }}?subject={{ 'Respuesta a tu solicitud de cita'|urlencode }}&amp;body={{ ('Estado: ' ~ (solicitud['estado']|capitalize) ~ '\n\n' ~ solicitud['respuesta'])|urlencode }}">Abrir correo para enviar</a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p>Aún no hay solicitudes de cita.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

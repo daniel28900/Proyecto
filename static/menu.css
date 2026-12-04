@@ -1,13 +1,13 @@
 :root { /* Guarda valores reutilizables para los estilos */
   /* Colores que comparte la navegación */
-  --color-vino: #741f3a; /* Guarda un color reutilizable */
-  --color-vino-oscuro: #3d1725; /* Guarda un color reutilizable */
-  --color-dorado: #e4b83f; /* Guarda un color reutilizable */
-  --color-dorado-claro: #ffdf79; /* Guarda un color reutilizable */
-  --color-carbon: #141a19; /* Guarda un color reutilizable */
-  --color-superficie: #1d2925; /* Guarda un color reutilizable */
-  --color-crema: #f7f5ec; /* Guarda un color reutilizable */
-  --color-texto-suave: #cbd2cc; /* Guarda un color reutilizable */
+  --color-azul-profundo: #1d5e78; /* Guarda un color reutilizable */
+  --color-azul-marino: #102638; /* Guarda un color reutilizable */
+  --color-azul-base: #2c82a1; /* Guarda un color reutilizable */
+  --color-azul-claro: #34acd1; /* Guarda un color reutilizable */
+  --color-fondo-oscuro: #0d1722; /* Guarda un color reutilizable */
+  --color-fondo-panel: #152637; /* Guarda un color reutilizable */
+  --color-texto-claro: #f2f7fa; /* Guarda un color reutilizable */
+  --color-texto-secundario: #c1d0dc; /* Guarda un color reutilizable */
 } /* Cierra el bloque CSS */
 
 /* Barra superior con marca y enlaces */
@@ -21,8 +21,8 @@
   justify-content: space-between; /* Alinea los elementos en el eje principal */
   gap: 24px; /* Define el espacio entre elementos */
   padding: 9px clamp(20px, 6vw, 88px); /* Define el espacio interior del elemento */
-  border-bottom: 1px solid rgba(255, 223, 121, 0.18); /* Define el borde inferior */
-  background: rgba(20, 26, 25, 0.92); /* Define el fondo del elemento */
+  border-bottom: 1px solid rgba(44, 130, 161, 0.18); /* Define el borde inferior */
+  background: rgba(13, 23, 34, 0.92); /* Define el fondo del elemento */
   box-shadow: 0 8px 26px rgba(0, 0, 0, 0.12); /* Agrega una sombra alrededor del elemento */
   backdrop-filter: blur(16px); /* Aplica un efecto al fondo detras del elemento */
 } /* Cierra el bloque CSS */
@@ -38,7 +38,7 @@
   display: flex; /* Define como se acomodan los elementos */
   align-items: center; /* Alinea los elementos en el eje transversal */
   gap: 11px; /* Define el espacio entre elementos */
-  color: var(--color-dorado-claro); /* Define el color del texto */
+  color: var(--color-azul-claro); /* Define el color del texto */
   font-size: 14px; /* Define el tamano de la letra */
   font-weight: 800; /* Define el grosor de la letra */
   letter-spacing: 1px; /* Define el espacio entre letras */
@@ -50,7 +50,7 @@
   width: 58px; /* Define el ancho del elemento */
   height: 58px; /* Define la altura del elemento */
   padding: 3px; /* Define el espacio interior del elemento */
-  border: 1px solid rgba(228, 184, 63, 0.3); /* Define el borde, su grosor y su color */
+  border: 1px solid rgba(44, 130, 161, 0.3); /* Define el borde, su grosor y su color */
   border-radius: 12px; /* Redondea las esquinas */
   background: #fff; /* Define el fondo del elemento */
   object-fit: contain; /* Ajusta la imagen dentro de su espacio */
@@ -66,9 +66,9 @@
   justify-content: center; /* Alinea los elementos en el eje principal */
   gap: 5px; /* Define el espacio entre elementos */
   padding: 8px; /* Define el espacio interior del elemento */
-  border: 1px solid rgba(255, 223, 121, 0.4); /* Define el borde, su grosor y su color */
+  border: 1px solid rgba(44, 130, 161, 0.4); /* Define el borde, su grosor y su color */
   border-radius: 12px; /* Redondea las esquinas */
-  background: rgba(255, 223, 121, 0.04); /* Define el fondo del elemento */
+  background: rgba(44, 130, 161, 0.04); /* Define el fondo del elemento */
   cursor: pointer; /* Cambia el cursor al pasar por el elemento */
   transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease; /* Suaviza los cambios de estilo */
 } /* Cierra el bloque CSS */
@@ -76,8 +76,8 @@
 .boton-menu:hover, /* Continua el selector o el valor CSS */
 .boton-menu:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
   transform: translateY(-1px); /* Mueve o cambia la forma del elemento */
-  border-color: var(--color-dorado); /* Define el color del borde */
-  background: rgba(255, 223, 121, 0.12); /* Define el fondo del elemento */
+  border-color: var(--color-azul-base); /* Define el color del borde */
+  background: rgba(44, 130, 161, 0.12); /* Define el fondo del elemento */
 } /* Cierra el bloque CSS */
 
 .boton-menu span { /* Estilos para .boton-menu span */
@@ -85,7 +85,7 @@
   width: 20px; /* Define el ancho del elemento */
   height: 2px; /* Define la altura del elemento */
   border-radius: 2px; /* Redondea las esquinas */
-  background: var(--color-dorado-claro); /* Define el fondo del elemento */
+  background: var(--color-azul-claro); /* Define el fondo del elemento */
 } /* Cierra el bloque CSS */
 
 /* Fondo oscuro que cubre la página al abrir el menú */
@@ -108,10 +108,10 @@
   width: min(360px, 88vw); /* Define el ancho del elemento */
   flex-direction: column; /* Define la direccion de los elementos flexibles */
   padding: 28px 24px; /* Define el espacio interior del elemento */
-  border-right: 1px solid rgba(255, 223, 121, 0.2); /* Define el borde derecho */
+  border-right: 1px solid rgba(44, 130, 161, 0.2); /* Define el borde derecho */
   background: /* Define el fondo del elemento */
-    radial-gradient(ellipse at 0 0, rgba(116, 31, 58, 0.2), transparent 48%), /* Continua el selector o el valor CSS */
-    var(--color-carbon); /* Continua la regla CSS */
+    radial-gradient(ellipse at 0 0, rgba(44, 130, 161, 0.2), transparent 48%), /* Continua el selector o el valor CSS */
+    var(--color-fondo-oscuro); /* Continua la regla CSS */
   box-shadow: 18px 0 50px rgba(0, 0, 0, 0.35); /* Agrega una sombra alrededor del elemento */
   transform: translateX(-105%); /* Mueve o cambia la forma del elemento */
   transition: transform 0.28s cubic-bezier(0.2, 0.75, 0.25, 1); /* Suaviza los cambios de estilo */
@@ -127,22 +127,22 @@
   justify-content: space-between; /* Alinea los elementos en el eje principal */
   gap: 15px; /* Define el espacio entre elementos */
   padding-bottom: 20px; /* Define el espacio interior de abajo */
-  border-bottom: 1px solid rgba(255, 223, 121, 0.18); /* Define el borde inferior */
+  border-bottom: 1px solid rgba(44, 130, 161, 0.18); /* Define el borde inferior */
 } /* Cierra el bloque CSS */
 
 .encabezado-menu h2 { /* Estilos para .encabezado-menu h2 */
   margin: 0; /* Define el espacio exterior del elemento */
-  color: var(--color-dorado-claro); /* Define el color del texto */
+  color: var(--color-azul-claro); /* Define el color del texto */
   font-size: 20px; /* Define el tamano de la letra */
 } /* Cierra el bloque CSS */
 
 .cerrar-menu { /* Estilos para .cerrar-menu */
   width: 40px; /* Define el ancho del elemento */
   height: 40px; /* Define la altura del elemento */
-  border: 1px solid rgba(255, 223, 121, 0.35); /* Define el borde, su grosor y su color */
+  border: 1px solid rgba(44, 130, 161, 0.35); /* Define el borde, su grosor y su color */
   border-radius: 10px; /* Redondea las esquinas */
   background: transparent; /* Define el fondo del elemento */
-  color: var(--color-crema); /* Define el color del texto */
+  color: var(--color-texto-claro); /* Define el color del texto */
   font-size: 24px; /* Define el tamano de la letra */
   line-height: 1; /* Define la separacion entre renglones */
   cursor: pointer; /* Cambia el cursor al pasar por el elemento */
@@ -151,7 +151,7 @@
 
 .cerrar-menu:hover, /* Continua el selector o el valor CSS */
 .cerrar-menu:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
-  background: rgba(255, 223, 121, 0.12); /* Define el fondo del elemento */
+  background: rgba(44, 130, 161, 0.12); /* Define el fondo del elemento */
 } /* Cierra el bloque CSS */
 
 .opciones-menu { /* Estilos para .opciones-menu */
@@ -168,7 +168,7 @@
   align-items: center; /* Alinea los elementos en el eje transversal */
   padding: 3px 4px; /* Define el espacio interior del elemento */
   border-radius: 10px; /* Redondea las esquinas */
-  color: var(--color-crema); /* Define el color del texto */
+  color: var(--color-texto-claro); /* Define el color del texto */
   font-size: 15px; /* Define el tamano de la letra */
 } /* Cierra el bloque CSS */
 
@@ -184,13 +184,13 @@
 
 .opciones-menu a:hover, /* Continua el selector o el valor CSS */
 .opciones-menu a:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
-  background: rgba(255, 223, 121, 0.08); /* Define el fondo del elemento */
-  color: var(--color-dorado-claro); /* Define el color del texto */
+  background: rgba(44, 130, 161, 0.08); /* Define el fondo del elemento */
+  color: var(--color-azul-claro); /* Define el color del texto */
 } /* Cierra el bloque CSS */
 
 .opciones-menu a[aria-current="page"] { /* Estilos para .opciones-menu a[aria-current="page"] */
-  background: rgba(228, 184, 63, 0.12); /* Define el fondo del elemento */
-  color: var(--color-dorado-claro); /* Define el color del texto */
+  background: rgba(44, 130, 161, 0.12); /* Define el fondo del elemento */
+  color: var(--color-azul-claro); /* Define el color del texto */
 } /* Cierra el bloque CSS */
 
 .aviso, /* Aplica la salida suave a los mensajes de las páginas */
@@ -207,7 +207,7 @@
 .opciones-menu a:focus-visible, /* Continua el selector o el valor CSS */
 .cerrar-menu:focus-visible, /* Continua el selector o el valor CSS */
 .perfil-menu:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
-  outline: 2px solid var(--color-dorado-claro); /* Dibuja el contorno de enfoque */
+  outline: 2px solid var(--color-azul-claro); /* Dibuja el contorno de enfoque */
   outline-offset: 3px; /* Separa el contorno del borde */
 } /* Cierra el bloque CSS */
 
@@ -218,7 +218,7 @@
   flex: 0 0 7px; /* Controla el espacio que ocupa el elemento flexible */
   margin: 0 8px 0 9px; /* Define el espacio exterior del elemento */
   border-radius: 50%; /* Redondea las esquinas */
-  background: var(--color-dorado); /* Define el fondo del elemento */
+  background: var(--color-azul-base); /* Define el fondo del elemento */
   content: ""; /* Agrega contenido decorativo */
 } /* Cierra el bloque CSS */
 
@@ -228,14 +228,14 @@
   gap: 12px; /* Define el espacio entre elementos */
   margin-top: auto; /* Define el espacio encima del elemento */
   padding: 18px 13px 0; /* Define el espacio interior del elemento */
-  border-top: 1px solid rgba(255, 223, 121, 0.18); /* Define el borde superior */
-  color: var(--color-crema); /* Define el color del texto */
+  border-top: 1px solid rgba(44, 130, 161, 0.18); /* Define el borde superior */
+  color: var(--color-texto-claro); /* Define el color del texto */
   font-size: 15px; /* Define el tamano de la letra */
   text-decoration: none; /* Agrega o quita la linea decorativa del texto */
 } /* Cierra el bloque CSS */
 
 .perfil-menu:hover { /* Aplica el estilo al pasar el cursor */
-  color: var(--color-dorado-claro); /* Define el color del texto */
+  color: var(--color-azul-claro); /* Define el color del texto */
 } /* Cierra el bloque CSS */
 
 .perfil-menu::before { /* Agrega un detalle decorativo al elemento */
@@ -243,7 +243,7 @@
   height: 8px; /* Define la altura del elemento */
   flex: 0 0 8px; /* Controla el espacio que ocupa el elemento flexible */
   border-radius: 50%; /* Redondea las esquinas */
-  background: var(--color-dorado); /* Define el fondo del elemento */
+  background: var(--color-azul-base); /* Define el fondo del elemento */
   content: ""; /* Agrega contenido decorativo */
 } /* Cierra el bloque CSS */
 
@@ -256,7 +256,7 @@
 } /* Cierra el bloque CSS */
 
 .navegacion a { /* Estilos para .navegacion a */
-  color: var(--color-crema); /* Define el color del texto */
+  color: var(--color-texto-claro); /* Define el color del texto */
   font-size: 13px; /* Define el tamano de la letra */
   font-weight: 600; /* Define el grosor de la letra */
   text-decoration: none; /* Agrega o quita la linea decorativa del texto */
@@ -265,26 +265,26 @@
 
 .navegacion a:hover, /* Continua el selector o el valor CSS */
 .navegacion a:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
-  color: var(--color-dorado-claro); /* Define el color del texto */
+  color: var(--color-azul-claro); /* Define el color del texto */
 } /* Cierra el bloque CSS */
 
 .navegacion .enlace-acceso { /* Estilos para .navegacion .enlace-acceso */
   padding: 10px 13px; /* Define el espacio interior del elemento */
-  border: 1px solid var(--color-dorado); /* Define el borde, su grosor y su color */
+  border: 1px solid var(--color-azul-base); /* Define el borde, su grosor y su color */
   border-radius: 8px; /* Redondea las esquinas */
-  color: var(--color-dorado-claro); /* Define el color del texto */
+  color: var(--color-azul-claro); /* Define el color del texto */
   font-weight: 700; /* Define el grosor de la letra */
 } /* Cierra el bloque CSS */
 
 .navegacion .enlace-acceso:hover, /* Continua el selector o el valor CSS */
 .navegacion .enlace-acceso:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
-  background: var(--color-dorado); /* Define el fondo del elemento */
-  color: var(--color-vino-oscuro); /* Define el color del texto */
+  background: #246f89; /* Define el fondo del elemento */
+  color: #fff; /* Define el color del texto */
 } /* Cierra el bloque CSS */
 
 .navegacion .acceso-principal { /* Estilos para .navegacion .acceso-principal */
-  background: var(--color-dorado); /* Define el fondo del elemento */
-  color: var(--color-vino-oscuro); /* Define el color del texto */
+  background: #267894; /* Define el fondo del elemento */
+  color: #fff; /* Define el color del texto */
 } /* Cierra el bloque CSS */
 
 [hidden] { /* Estilos para [hidden] */

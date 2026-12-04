@@ -8,8 +8,8 @@
   <style>
     body {
       margin: 0;
-      background: #141a19;
-      color: #f7f5ec;
+      background: #0d1722;
+      color: #f2f7fa;
       font-family: Arial, Helvetica, sans-serif;
     }
 
@@ -20,7 +20,7 @@
     }
 
     h1, h2 {
-      color: #ffdf79;
+      color: #34acd1;
     }
 
     h1 {
@@ -29,7 +29,7 @@
 
     .introduccion {
       margin: 0 0 34px;
-      color: #cbd2cc;
+      color: #c1d0dc;
     }
 
     .rejilla-videos {
@@ -40,9 +40,9 @@
 
     .tarjeta-video {
       overflow: hidden;
-      border: 1px solid rgba(255, 223, 121, 0.18);
+      border: 1px solid rgba(44, 130, 161, 0.18);
       border-radius: 14px;
-      background: #1d2925;
+      background: #152637;
     }
 
     .tarjeta-video video,
@@ -51,7 +51,7 @@
       width: 100%;
       aspect-ratio: 16 / 9;
       border: 0;
-      background: #090c0b;
+      background: #091521;
       object-fit: contain;
     }
 
@@ -66,7 +66,7 @@
 
     .detalle-video p {
       margin-top: 7px;
-      color: #cbd2cc;
+      color: #c1d0dc;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
@@ -74,9 +74,9 @@
     .sin-videos {
       grid-column: 1 / -1;
       padding: 30px;
-      border: 1px dashed rgba(255, 223, 121, 0.25);
+      border: 1px dashed rgba(44, 130, 161, 0.25);
       border-radius: 12px;
-      color: #cbd2cc;
+      color: #c1d0dc;
       text-align: center;
     }
 
@@ -96,16 +96,16 @@
     <section aria-labelledby="videos-comunidad">
       <h2 id="videos-comunidad">Videos y fotos pubblicados</h2>
       <div class="rejilla-videos">
-        {% for video in videos_publicados %}
+        {% for video_publicado in videos_publicados %}
           <article class="tarjeta-video">
             <video controls preload="metadata" playsinline>
-              <source src="{{ url_for('archivo_subido', nombre_archivo=video['media_filename']) }}">
+              <source src="{{ url_for('archivo_subido', nombre_archivo=video_publicado['media_filename']) }}">
               Tu navegador no puede reproducir este video.
             </video>
             <div class="detalle-video">
-              <h3>{{ video["name"] }}</h3>
-              {% if video["descripcion"] %}
-                <p>{{ video["descripcion"] }}</p>
+              <h3>{{ video_publicado["name"] }}</h3>
+              {% if video_publicado["descripcion"] %}
+                <p>{{ video_publicado["descripcion"] }}</p>
               {% endif %}
             </div>
           </article>
@@ -118,17 +118,17 @@
     <section aria-labelledby="videos-deportivos">
       <h2 id="videos-deportivos">Videos del deportivo</h2>
       <div class="rejilla-videos">
-        {% for video in videos_youtube %}
+        {% for video_youtube in videos_youtube %}
           <article class="tarjeta-video">
             <iframe
-              src="https://www.youtube-nocookie.com/embed/{{ video['id'] }}"
-              title="{{ video['titulo'] }}"
+              src="https://www.youtube-nocookie.com/embed/{{ video_youtube['id'] }}"
+              title="{{ video_youtube['titulo'] }}"
               loading="lazy"
               referrerpolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen></iframe>
             <div class="detalle-video">
-              <h3>{{ video["titulo"] }}</h3>
+              <h3>{{ video_youtube["titulo"] }}</h3>
             </div>
           </article>
         {% endfor %}

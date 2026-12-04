@@ -33,22 +33,22 @@
   // Pido el nombre de la cuenta para actualizar los enlaces
   if (enlacePerfil) {
     fetch("/api/usuario-actual")
-      .then(function (response) {
-        if (!response.ok) {
+      .then(function (respuestaHTTP) {
+        if (!respuestaHTTP.ok) {
           throw new Error("No se pudo cargar el nombre de la cuenta.");
         }
-        return response.json();
+        return respuestaHTTP.json();
       })
-      .then(function (usuario) {
-        if (usuario.authenticated) {
-          enlacePerfil.textContent = usuario.name;
+      .then(function (datosUsuario) {
+        if (datosUsuario.authenticated) {
+          enlacePerfil.textContent = datosUsuario.name;
           document.querySelectorAll(".navegacion .enlace-acceso").forEach(function (enlace) {
             enlace.hidden = true;
           });
         }
       })
-      .catch(function (error) {
-        console.error(error);
+      .catch(function (errorDeCarga) {
+        console.error(errorDeCarga);
       });
   }
 

@@ -123,7 +123,7 @@
 
     .boton-iniciar-sesion:hover, /* Continua el selector o el valor CSS */
     .boton-iniciar-sesion:focus { /* Aplica el estilo cuando el elemento recibe el foco */
-      background: #f5cf48; /* Define el fondo del elemento */
+      background: #246f89; /* Define el fondo del elemento */
     } /* Cierra el bloque CSS */
 
     .pregunta-cuenta { /* Estilos para .pregunta-cuenta */
@@ -214,14 +214,14 @@
       min-height: 100vh; /* Define la altura minima del elemento */
       padding: 28px 20px 48px; /* Define el espacio interior del elemento */
       background: /* Define el fondo del elemento */
-        radial-gradient(ellipse at 12% 18%, rgba(116, 31, 58, 0.3), transparent 34%), /* Continua el selector o el valor CSS */
-        #141a19; /* Continua la regla CSS */
+        radial-gradient(ellipse at 12% 18%, rgba(44, 130, 161, 0.3), transparent 34%), /* Continua el selector o el valor CSS */
+        #0d1722; /* Continua la regla CSS */
     } /* Cierra el bloque CSS */
 
     .tarjeta-inicio-sesion { /* Estilos para .tarjeta-inicio-sesion */
       width: min(100%, 980px); /* Define el ancho del elemento */
       margin: clamp(24px, 5vh, 60px) auto; /* Define el espacio exterior del elemento */
-      border: 1px solid rgba(255, 223, 121, 0.16); /* Define el borde, su grosor y su color */
+      border: 1px solid rgba(44, 130, 161, 0.16); /* Define el borde, su grosor y su color */
       border-radius: 20px; /* Redondea las esquinas */
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35); /* Agrega una sombra alrededor del elemento */
     } /* Cierra el bloque CSS */
@@ -232,23 +232,23 @@
 
     .campo-formulario input { /* Estilos para .campo-formulario input */
       min-height: 48px; /* Define la altura minima del elemento */
-      border-color: #d3c8ae; /* Define el color del borde */
+      border-color: #c1d5e0; /* Define el color del borde */
     } /* Cierra el bloque CSS */
 
     .campo-formulario input:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */
-      outline: 2px solid #741f3a; /* Dibuja el contorno de enfoque */
+      outline: 2px solid #2c82a1; /* Dibuja el contorno de enfoque */
       outline-offset: 2px; /* Separa el contorno del borde */
     } /* Cierra el bloque CSS */
 
     .boton-iniciar-sesion { /* Estilos para .boton-iniciar-sesion */
       min-height: 49px; /* Define la altura minima del elemento */
       border-radius: 8px; /* Redondea las esquinas */
-      background: #e4b83f; /* Define el fondo del elemento */
-      color: #3d1725; /* Define el color del texto */
+      background: #267894; /* Define el fondo del elemento */
+      color: #fff; /* Define el color del texto */
     } /* Cierra el bloque CSS */
 
     .panel-bienvenida { /* Estilos para .panel-bienvenida */
-      background: linear-gradient(145deg, #f7f5ec, #e8dfc7); /* Define el fondo del elemento */
+      background: linear-gradient(145deg, #e4f2f8, #cfe7f1); /* Define el fondo del elemento */
     } /* Cierra el bloque CSS */
 
     @media (max-width: 650px) { /* Aplica estos estilos hasta 650 px de ancho */
@@ -260,6 +260,86 @@
         margin-top: 24px; /* Define el espacio encima del elemento */
       } /* Cierra el bloque CSS */
     } /* Cierra el bloque CSS */
+
+    body {
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(44, 130, 161, 0.3), transparent 34%),
+        #0d1722;
+    }
+
+    .tarjeta-inicio-sesion {
+      border-color: rgba(44, 130, 161, 0.2);
+      background: #f2f7fa;
+    }
+
+    .formulario-inicio-sesion {
+      background: #f2f7fa;
+    }
+
+    .marca-texto {
+      color: #1d5e78;
+    }
+
+    h1,
+    .campo-formulario span {
+      color: #122536;
+    }
+
+    .texto-introductorio,
+    .pregunta-cuenta {
+      color: #586d7d;
+    }
+
+    .aviso {
+      background: #e2f1f7;
+      color: #174e67;
+    }
+
+    .campo-formulario input {
+      border-color: #c1d5e0;
+      background: #fff;
+      color: #122536;
+    }
+
+    .campo-formulario input:focus-visible {
+      outline-color: #2c82a1;
+    }
+
+    .boton-iniciar-sesion {
+      background: #267894;
+      color: #fff;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .boton-iniciar-sesion:hover,
+    .boton-iniciar-sesion:focus-visible {
+      transform: translateY(-1px);
+      background: #246f89;
+    }
+
+    a,
+    .boton-secundario {
+      border-color: #2c82a1;
+      color: #17627f;
+    }
+
+    .boton-secundario:hover,
+    .boton-secundario:focus-visible {
+      background: #267894;
+      color: #fff;
+    }
+
+    .panel-bienvenida {
+      background: linear-gradient(145deg, #e4f2f8, #cfe7f1);
+    }
+
+    .panel-bienvenida h2 {
+      color: #122536;
+    }
+
+    .panel-bienvenida p {
+      color: #526d7d;
+    }
   </style>
   <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
 </head>
@@ -271,13 +351,13 @@
         <img src="{{ url_for('static', filename='logo_imcunfidech.jpg') }}" alt="">
         Deportivo Tepalcates
       </p>
-      <h1>Inicia sesion para continuar</h1>
+      <h1>Inicia sesion para continuar, Solo administradores</h1>
       
 
       <!-- Muestro avisos de error o información del inicio de sesión -->
-      {% with messages = get_flashed_messages(with_categories=true) %}
-        {% for category, message in messages %}
-          <p class="aviso {{ category }}" role="alert">{{ message }}</p>
+      {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensaje in mensajes %}
+          <p class="aviso {{ categoria }}" role="alert">{{ mensaje }}</p>
         {% endfor %}
       {% endwith %}
 
@@ -307,7 +387,7 @@
     <!-- Panel de bienvenida que acompaña al formulario -->
     <div class="panel-bienvenida">
       <div>
-        <img src="{{ url_for('static', filename='ft_perfil.jpg') }}" alt="La ardilla con el trébol de The Clover's">
+        <img src="{{ url_for('static', filename='ft_perfil.jpg') }}" alt="Foto de perfil">
         <h2>Deporte y comunidad</h2>
         <p>En Deportivo Tepalcates siempre hay un lugar para ti.</p>
       </div>

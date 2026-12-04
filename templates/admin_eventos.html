@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrar eventos | Deportivo Tepalcates</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+  <style>
+    body {
+      margin: 0;
+      background: #0d1722;
+      color: #f2f7fa;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    main {
+      width: min(1120px, 92%);
+      margin: 38px auto 70px;
+    }
+
+    h1, h2 {
+      color: #34acd1;
+    }
+
+    .panel {
+      margin-bottom: 24px;
+      padding: clamp(18px, 3vw, 30px);
+      border: 1px solid rgba(44, 130, 161, 0.22);
+      border-radius: 14px;
+      background: #152637;
+    }
+
+    .form-evento {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .campo-completo {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: #c1d0dc;
+      font-weight: 600;
+    }
+
+    input, textarea {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 11px;
+      border: 1px solid rgba(44, 130, 161, 0.35);
+      border-radius: 8px;
+      background: #0d1722;
+      color: #f2f7fa;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    button {
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #267894;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #246f89;
+    }
+
+    .tabla-contenedor {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 13px;
+      border-bottom: 1px solid rgba(44, 130, 161, 0.18);
+      vertical-align: top;
+    }
+
+    th {
+      color: #34acd1;
+    }
+
+    td.descripcion {
+      min-width: 220px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .aviso {
+      padding: 12px 15px;
+      border-radius: 8px;
+      background: #1d3244;
+    }
+
+    .boton-eliminar {
+      background: #102638;
+      border: 1px solid #34acd1;
+    }
+
+    @media (max-width: 640px) {
+      .form-evento {
+        grid-template-columns: 1fr;
+      }
+
+      .campo-completo {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  {% include "_site_navigation.html" %}
+  <main>
+    <h1>Eventos y actividades</h1>
+    <p>Publica avisos con fecha, horario, lugar y descripción. Los próximos eventos aparecerán en la página principal.</p>
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% for categoria, mensaje in mensajes %}
+        <p class="aviso {{ categoria }}" role="status">{{ mensaje }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <section class="panel" aria-labelledby="titulo-nuevo-evento">
+      <h2 id="titulo-nuevo-evento">Publicar un evento</h2>
+      <form class="form-evento" method="post" action="{{ url_for('administrar_eventos') }}">
+        <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
+        <label>
+          Nombre del evento o actividad
+          <input type="text" name="titulo" maxlength="120" required>
+        </label>
+        <label>
+          Fecha
+          <input type="date" name="fecha" min="{{ fecha_minima }}" required>
+        </label>
+        <label>
+          Hora (opcional)
+          <input type="time" name="hora">
+        </label>
+        <label>
+          Lugar (opcional)
+          <input type="text" name="lugar" maxlength="120">
+        </label>
+        <label class="campo-completo">
+          Descripción
+          <textarea name="descripcion" maxlength="2000" required></textarea>
+        </label>
+        <div class="campo-completo">
+          <button type="submit">Publicar en la página principal</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-eventos-publicados">
+      <h2 id="titulo-eventos-publicados">Eventos publicados</h2>
+      {% if eventos %}
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Evento</th>
+                <th scope="col">Fecha y hora</th>
+                <th scope="col">Lugar</th>
+                <th scope="col">Descripción</th>
+                <th scope="col">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for evento in eventos %}
+                <tr>
+                  <td>{{ evento["titulo"] }}</td>
+                  <td>
+                    <time datetime="{{ evento['fecha'] }}">{{ evento["fecha"] }}</time>
+                    {% if evento["hora"] %}<br>{{ evento["hora"] }}{% endif %}
+                  </td>
+                  <td>{{ evento["lugar"] or "Por definir" }}</td>
+                  <td class="descripcion">{{ evento["descripcion"] }}</td>
+                  <td>
+                    <form method="post" action="{{ url_for('eliminar_evento', evento_id=evento['id']) }}" onsubmit="return confirm('¿Eliminar este evento de la página principal?');">
+                      <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
+                      <button class="boton-eliminar" type="submit">Eliminar</button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p>Aún no hay eventos publicados.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

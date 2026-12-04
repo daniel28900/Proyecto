@@ -24,7 +24,7 @@
       place-items: center; /* Alinea los elementos en ambos ejes */
       padding: 28px; /* Define el espacio interior del elemento */
       background: /* Define el fondo del elemento */
-        linear-gradient(rgba(14, 23, 9, 0.62), rgba(14, 23, 9, 0.62)), /* Continua el selector o el valor CSS */
+        linear-gradient(rgba(8, 23, 36, 0.84), rgba(8, 23, 36, 0.84)), /* Continua el selector o el valor CSS */
         url("/static/fondo_sesion.jpg") center / cover fixed; /* Continua la regla CSS */
     } /* Cierra el bloque CSS */
 
@@ -233,28 +233,28 @@
       display: block; /* Define como se acomodan los elementos */
       padding: 28px 20px 48px; /* Define el espacio interior del elemento */
       background: /* Define el fondo del elemento */
-        linear-gradient(rgba(14, 23, 9, 0.62), rgba(14, 23, 9, 0.62)), /* Continua el selector o el valor CSS */
+        linear-gradient(rgba(8, 23, 36, 0.84), rgba(8, 23, 36, 0.84)), /* Continua el selector o el valor CSS */
         url("/static/fondo_sesion.jpg") center / cover fixed; /* Continua la regla CSS */
     } /* Cierra el bloque CSS */
 
     .tarjeta-registro { /* Estilos para .tarjeta-registro */
       width: min(100%, 900px); /* Define el ancho del elemento */
       margin: clamp(24px, 5vh, 60px) auto; /* Define el espacio exterior del elemento */
-      border: 1px solid rgba(255, 223, 121, 0.2); /* Define el borde, su grosor y su color */
+      border: 1px solid rgba(44, 130, 161, 0.2); /* Define el borde, su grosor y su color */
       border-radius: 20px; /* Redondea las esquinas */
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35); /* Agrega una sombra alrededor del elemento */
     } /* Cierra el bloque CSS */
 
     .formulario-registro { /* Estilos para .formulario-registro */
       padding: clamp(28px, 5vw, 48px); /* Define el espacio interior del elemento */
-      background: rgba(247, 245, 236, 0.94); /* Define el fondo del elemento */
+      background: rgba(242, 247, 250, 0.94); /* Define el fondo del elemento */
     } /* Cierra el bloque CSS */
 
     .boton-crear-cuenta { /* Estilos para .boton-crear-cuenta */
       min-height: 46px; /* Define la altura minima del elemento */
       border-radius: 8px; /* Redondea las esquinas */
-      background: #741f3a; /* Define el fondo del elemento */
-      color: #f7f5ec; /* Define el color del texto */
+      background: #267894; /* Define el fondo del elemento */
+      color: #fff; /* Define el color del texto */
     } /* Cierra el bloque CSS */
 
     @media (max-width: 650px) { /* Aplica estos estilos hasta 650 px de ancho */
@@ -267,6 +267,96 @@
         margin-top: 24px; /* Define el espacio encima del elemento */
       } /* Cierra el bloque CSS */
     } /* Cierra el bloque CSS */
+
+    body {
+      background:
+        linear-gradient(rgba(8, 23, 36, 0.84), rgba(8, 23, 36, 0.84)),
+        url("/static/fondo_sesion.jpg") center / cover fixed;
+    }
+
+    .tarjeta-registro {
+      border-color: rgba(44, 130, 161, 0.22);
+      background: #f2f7fa;
+    }
+
+    .formulario-registro {
+      background: #f2f7fa;
+    }
+
+    .marca-texto {
+      color: #1d5e78;
+    }
+
+    .marca-texto span {
+      color: #2c82a1;
+    }
+
+    h1,
+    .etiqueta-campo {
+      color: #122536;
+    }
+
+    .texto-introductorio,
+    .pregunta-cuenta,
+    .texto-bienvenida {
+      color: #586d7d;
+    }
+
+    .aviso:not(.error) {
+      background: #e2f1f7;
+      color: #174e67;
+    }
+
+    .campo-formulario input {
+      border-color: #c1d5e0;
+      background: #fff;
+      color: #122536;
+    }
+
+    .campo-formulario input:focus-visible {
+      outline: 2px solid #2c82a1;
+      outline-offset: 2px;
+    }
+
+    .campo-formulario input::placeholder {
+      color: #718696;
+    }
+
+    .boton-crear-cuenta {
+      background: #267894;
+      color: #fff;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .boton-crear-cuenta:hover,
+    .boton-crear-cuenta:focus-visible {
+      transform: translateY(-1px);
+      background: #246f89;
+    }
+
+    .boton-secundario {
+      border-color: #2c82a1;
+      color: #17627f;
+    }
+
+    .boton-secundario:hover,
+    .boton-secundario:focus-visible {
+      background: #267894;
+      color: #fff;
+    }
+
+    .panel-bienvenida {
+      border-color: rgba(44, 130, 161, 0.2);
+      background: linear-gradient(145deg, #e4f2f8, #cfe7f1);
+    }
+
+    .imagen-perfil {
+      border-color: #2c82a1;
+    }
+
+    .panel-bienvenida h2 {
+      color: #122536;
+    }
   </style>
   <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
 </head>
@@ -274,14 +364,14 @@
   {% include "_site_navigation.html" %}
   <main class="tarjeta-registro" aria-label="Crear cuenta">
     <section class="formulario-registro">
-      <p class="marca-texto"> Tepalcates <span>●</span> Registro con invitación</p>
+      <p class="marca-texto"> Tepalcates <span>●</span> Registro solo para administradores</p>
       <h1>Crea tu cuenta</h1>
       <p class="texto-introductorio">Las cuentas se crean con invitación de un administrador.</p>
 
       <!-- Muestro avisos que envía Flask -->
-      {% with messages = get_flashed_messages(with_categories=true) %}
-        {% for category, message in messages %}
-          <p class="aviso {{ category }}" role="alert">{{ message }}</p>
+      {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensaje in mensajes %}
+          <p class="aviso {{ categoria }}" role="alert">{{ mensaje }}</p>
         {% endfor %}
       {% endwith %}
 
@@ -328,7 +418,6 @@
       <div class="contenido-bienvenida">
         <img class="imagen-perfil" src="/static/ft_perfil.jpg" alt="Ilustración de perfil">
         <h2>Bienvenido al equipo</h2>
-        <p class="texto-bienvenida">Elige tu foto de perfil.</p>
       </div>
     </section>
   </main>
