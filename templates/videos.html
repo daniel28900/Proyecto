@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videos | Deportivo Tepalcates</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+  <style>
+    body {
+      margin: 0;
+      background: #141a19;
+      color: #f7f5ec;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    main {
+      width: min(1100px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 48px 0 70px;
+    }
+
+    h1, h2 {
+      color: #ffdf79;
+    }
+
+    h1 {
+      margin-bottom: 8px;
+    }
+
+    .introduccion {
+      margin: 0 0 34px;
+      color: #cbd2cc;
+    }
+
+    .rejilla-videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 20px;
+    }
+
+    .tarjeta-video {
+      overflow: hidden;
+      border: 1px solid rgba(255, 223, 121, 0.18);
+      border-radius: 14px;
+      background: #1d2925;
+    }
+
+    .tarjeta-video video,
+    .tarjeta-video iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      background: #090c0b;
+      object-fit: contain;
+    }
+
+    .detalle-video {
+      padding: 14px 16px 18px;
+    }
+
+    .detalle-video h3,
+    .detalle-video p {
+      margin: 0;
+    }
+
+    .detalle-video p {
+      margin-top: 7px;
+      color: #cbd2cc;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .sin-videos {
+      grid-column: 1 / -1;
+      padding: 30px;
+      border: 1px dashed rgba(255, 223, 121, 0.25);
+      border-radius: 12px;
+      color: #cbd2cc;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding-top: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  {% include "_site_navigation.html" %}
+  <main>
+    <h1>Publicaciones de tepalcates</h1>
+    <p class="introduccion">Videos compartidos por la comunidad y momentos deportivos del Deportivo Tepalcates, Chimalhuacán.</p>
+
+    <section aria-labelledby="videos-comunidad">
+      <h2 id="videos-comunidad">Videos y fotos pubblicados</h2>
+      <div class="rejilla-videos">
+        {% for video in videos_publicados %}
+          <article class="tarjeta-video">
+            <video controls preload="metadata" playsinline>
+              <source src="{{ url_for('archivo_subido', nombre_archivo=video['media_filename']) }}">
+              Tu navegador no puede reproducir este video.
+            </video>
+            <div class="detalle-video">
+              <h3>{{ video["name"] }}</h3>
+              {% if video["descripcion"] %}
+                <p>{{ video["descripcion"] }}</p>
+              {% endif %}
+            </div>
+          </article>
+        {% else %}
+          <p class="sin-videos">Todavía no hay videos publicados por la comunidad.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section aria-labelledby="videos-deportivos">
+      <h2 id="videos-deportivos">Videos del deportivo</h2>
+      <div class="rejilla-videos">
+        {% for video in videos_youtube %}
+          <article class="tarjeta-video">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/{{ video['id'] }}"
+              title="{{ video['titulo'] }}"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+            <div class="detalle-video">
+              <h3>{{ video["titulo"] }}</h3>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+</body>
+</html>

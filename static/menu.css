@@ -193,6 +193,17 @@
   color: var(--color-dorado-claro); /* Define el color del texto */
 } /* Cierra el bloque CSS */
 
+.aviso, /* Aplica la salida suave a los mensajes de las páginas */
+.aviso-perfil, /* Aplica la salida suave a los mensajes del perfil */
+.mensaje { /* Aplica la salida suave a los mensajes de formularios */
+  transition: opacity 0.3s ease, transform 0.3s ease; /* Desvanece el mensaje antes de quitarlo */
+} /* Cierra el bloque CSS */
+
+.mensaje-desvaneciendo { /* Oculta gradualmente un mensaje que ya duró cinco segundos */
+  opacity: 0; /* Hace transparente el mensaje */
+  transform: translateY(-6px); /* Lo desplaza un poco hacia arriba mientras desaparece */
+} /* Cierra el bloque CSS */
+
 .opciones-menu a:focus-visible, /* Continua el selector o el valor CSS */
 .cerrar-menu:focus-visible, /* Continua el selector o el valor CSS */
 .perfil-menu:focus-visible { /* Aplica el estilo cuando el elemento recibe el foco */

@@ -1,4 +1,23 @@
 (() => {
+  // Oculto los mensajes temporales después de dar tiempo para leerlos.
+  function ocultarMensajesTemporales() {
+    document.querySelectorAll(".aviso, .aviso-perfil, .mensaje").forEach(function (mensaje) {
+      window.setTimeout(function () {
+        mensaje.classList.add("mensaje-desvaneciendo");
+        window.setTimeout(function () {
+          mensaje.remove();
+        }, 300);
+      }, 5000);
+    });
+  }
+
+  // Espero a que el contenido de la página exista antes de buscar los mensajes.
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ocultarMensajesTemporales, { once: true });
+  } else {
+    ocultarMensajesTemporales();
+  }
+
   // Busco los botones, el fondo y el panel del menú
   const botonAbrirMenu = document.getElementById("abrir-menu");
   const botonCerrarMenu = document.getElementById("cerrar-menu");

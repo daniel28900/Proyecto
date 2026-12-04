@@ -226,31 +226,215 @@
             grid-template-columns: 1fr; /* Define las columnas de la cuadricula */
         } /* Cierra el bloque CSS */
     } /* Cierra el bloque CSS */
+
+    .cabecera-perfil {
+        position: relative;
+        align-items: flex-start;
+        background-color: #263630;
+        background-position: center;
+        background-size: cover;
+    }
+
+    .boton-portada {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        border-radius: 9px;
+        background: rgba(20, 26, 25, 0.72);
+        color: #fff;
+        cursor: pointer;
+    }
+
+    .foto-perfil {
+        position: relative;
+        align-items: center;
+        border-radius: 50%;
+        color: #ffdf79;
+        font-size: 2rem;
+        font-weight: bold;
+    }
+
+    .foto-perfil img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .boton-foto {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 36px;
+        height: 36px;
+        border: 2px solid #1d2925;
+        border-radius: 50%;
+        background: #741f3a;
+        color: #fff;
+        cursor: pointer;
+    }
+
+    .panel-formulario {
+        margin: 0 0 20px;
+        padding: 22px;
+        border: 1px solid rgba(255, 223, 121, 0.2);
+        border-radius: 12px;
+        background: #1d2925;
+    }
+
+    .panel-formulario h2 {
+        margin: 0 0 16px;
+        color: #ffdf79;
+        font-size: 1.15rem;
+    }
+
+    .panel-formulario form {
+        display: grid;
+        gap: 14px;
+    }
+
+    .panel-formulario label {
+        display: grid;
+        gap: 7px;
+        color: #cbd2cc;
+        font-weight: 600;
+    }
+
+    .panel-formulario input[type="text"],
+    .panel-formulario textarea,
+    .panel-formulario input[type="file"] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 11px;
+        border: 1px solid rgba(255, 223, 121, 0.24);
+        border-radius: 8px;
+        background: #141a19;
+        color: #f7f5ec;
+        font: inherit;
+    }
+
+    .panel-formulario textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .botones-formulario {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .botones-formulario button {
+        padding: 11px 16px;
+        border: 0;
+        border-radius: 8px;
+        background: #35664c;
+        color: #fff;
+        font: inherit;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .botones-formulario .boton-cancelar {
+        background: #3a4540;
+    }
+
+    .rejilla-publicaciones {
+        align-items: start;
+    }
+
+    .tarjeta-publicacion {
+        overflow: hidden;
+        border: 1px solid rgba(255, 223, 121, 0.18);
+        border-radius: 12px;
+        background: #1d2925;
+    }
+
+    .tarjeta-publicacion img,
+    .tarjeta-publicacion video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        background: #090c0b;
+        object-fit: cover;
+    }
+
+    .detalle-publicacion {
+        padding: 13px;
+    }
+
+    .detalle-publicacion p {
+        margin: 0 0 10px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .detalle-publicacion time {
+        color: #aab4ad;
+        font-size: 0.8rem;
+    }
+
+    .pestanas-perfil button[aria-pressed="true"] {
+        color: #ffdf79;
+        border-bottom: 2px solid #e4b83f;
+    }
+
+    .pestanas-perfil a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #cbd2cc;
+        text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+        .cabecera-perfil {
+            min-height: 160px;
+            padding: 14px;
+        }
+
+        .datos-perfil {
+            padding-right: 18px;
+            padding-left: 18px;
+        }
+
+        .panel-formulario {
+            padding: 16px;
+        }
+
+        .rejilla-publicaciones {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
   </style>
   <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
 </head>
 <body>
   {% include "_site_navigation.html" %}
-  <header class="cabecera-perfil">
-    <div class="zona-agregar-imagen">
-      <!-- Icono decorativo de cámara -->
-      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-      <circle cx="12" cy="13" r="4"/>
-      </svg> 
-      <p>añade una imagen</p>
-    </div>
+  <header class="cabecera-perfil"{% if perfil["banner_image"] %} style="background-image: linear-gradient(110deg, rgba(61, 23, 37, 0.78), rgba(20, 26, 25, 0.2)), url('{{ url_for('archivo_subido', nombre_archivo=perfil["banner_image"]) }}')"{% endif %}>
+    <button class="boton-portada" type="button" data-panel="editor-perfil">
+      <span aria-hidden="true">📷</span>
+      Cambiar portada
+    </button>
   </header>
   <section class="datos-perfil">
     <div class="datos-basicos-perfil">
-      <div class="foto-perfil"></div>
+      <div class="foto-perfil" aria-label="Foto de perfil">
+        {% if perfil["profile_image"] %}
+          <img src="{{ url_for('archivo_subido', nombre_archivo=perfil['profile_image']) }}" alt="Foto de {{ usuario['name'] }}">
+        {% else %}
+          {{ usuario["name"][0]|upper }}
+        {% endif %}
+        <button class="boton-foto" type="button" data-panel="editor-perfil" aria-label="Cambiar foto de perfil">+</button>
+      </div>
       <div>
         <h1 class="nombre-perfil">{{ usuario["name"] }}</h1>
         {% if usuario["role"] == "admin" %}
           <p>Administrador</p>
         {% endif %}
         <div class="estadisticas-perfil">
-          <div><b>0</b>publicaciones</div>
+          <div><b>{{ publicaciones|length }}</b>publicaciones</div>
           <div><b>0</b>eventos</div>
         </div>
       </div>
@@ -265,8 +449,8 @@
     {% endwith %}
     <!-- Acciones disponibles para la cuenta -->
     <div class="acciones-perfil">
-      <button>editar perfil</button>
-      <button>añadir publicación</button>
+      <button type="button" data-panel="editor-perfil">editar perfil</button>
+      <button type="button" data-panel="formulario-publicacion">añadir publicación</button>
       {% if usuario["role"] == "admin" %}
         <a href="{{ url_for('invitaciones_admin') }}">Generar invitación</a>
       {% endif %}
@@ -275,29 +459,69 @@
         <button type="submit">Cerrar sesión</button>
       </form>
     </div>
+    <section class="panel-formulario" id="editor-perfil" hidden>
+      <h2>Editar perfil</h2>
+      <form method="post" action="{{ url_for('editar_perfil') }}" enctype="multipart/form-data">
+        <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
+        <label>
+          Nombre
+          <input type="text" name="nombre" maxlength="80" value="{{ usuario['name'] }}" required>
+        </label>
+        <label>
+          Foto de perfil
+          <input type="file" name="foto_perfil" accept="image/jpeg,image/png,image/gif,image/webp">
+        </label>
+        <label>
+          Imagen de portada
+          <input type="file" name="banner" accept="image/jpeg,image/png,image/gif,image/webp">
+        </label>
+        <div class="botones-formulario">
+          <button type="submit">Guardar cambios</button>
+          <button class="boton-cancelar" type="button" data-cerrar-panel>Cancelar</button>
+        </div>
+      </form>
+    </section>
+    <section class="panel-formulario" id="formulario-publicacion" hidden>
+      <h2>Crear publicación</h2>
+      <form method="post" action="{{ url_for('crear_publicacion') }}" enctype="multipart/form-data">
+        <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
+        <label>
+          ¿Qué quieres compartir?
+          <textarea name="descripcion" maxlength="2000" placeholder="Escribe una descripción..."></textarea>
+        </label>
+        <label>
+          Foto o video
+          <input type="file" name="archivo" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,video/quicktime,video/x-m4v">
+        </label>
+        <div class="botones-formulario">
+          <button type="submit">Publicar</button>
+          <button class="boton-cancelar" type="button" data-cerrar-panel>Cancelar</button>
+        </div>
+      </form>
+    </section>
     <!-- Iconos que representan las pestañas del perfil -->
     <nav class="pestanas-perfil">
-      <button>
+      <button type="button" data-filtro="todas" aria-label="Ver publicaciones" aria-pressed="true">
         <!-- Vista de publicaciones -->
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
             <path d="M3 3h4v4H3zm7 0h4v4h-4zm7 0h4v4h-4zM3 10h4v4H3zm7 0h4v4h-4zm7 0h4v4h-4zM3 17h4v4H3zm7 0h4v4h-4zm7 0h4v4h-4z"/>
         </svg>
       </button>
-      <button>
+      <button type="button" data-filtro="video" aria-label="Ver videos" aria-pressed="false">
         <!-- Vista de videos -->
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="2" y="2" width="20" height="20" rx="5"/>
             <polygon points="10 8 16 12 10 16" fill="currentColor"/>
         </svg>
       </button>
-      <button>
+      <a href="{{ url_for('principal') }}#eventos" aria-label="Ver eventos">
         <!-- Vista de eventos -->
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="4" width="18" height="18" rx="2"/>
             <path d="M16 2v4M8 2v4M3 10h18"/>
         </svg>
-      </button>
-      <button>
+      </a>
+      <button type="button" data-panel="editor-perfil" aria-label="Editar cuenta">
         <!-- Vista de la cuenta -->
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="2" y="2" width="20" height="20" rx="4"/>
@@ -307,8 +531,63 @@
       </button>
     </nav>
     <div class="rejilla-publicaciones">
-      <div class="aviso-sin-publicaciones">Sin publicaciones</div>
+      {% for publicacion in publicaciones %}
+        <article class="tarjeta-publicacion" data-tipo="{{ publicacion['media_type'] or 'texto' }}">
+          {% if publicacion["media_type"] == "imagen" %}
+            <img src="{{ url_for('archivo_subido', nombre_archivo=publicacion['media_filename']) }}" alt="Imagen de la publicación" loading="lazy">
+          {% elif publicacion["media_type"] == "video" %}
+            <video controls preload="metadata" playsinline>
+              <source src="{{ url_for('archivo_subido', nombre_archivo=publicacion['media_filename']) }}">
+              Tu navegador no puede reproducir este video.
+            </video>
+          {% endif %}
+          <div class="detalle-publicacion">
+            {% if publicacion["descripcion"] %}
+              <p>{{ publicacion["descripcion"] }}</p>
+            {% endif %}
+            <time datetime="{{ publicacion['created_at'] }}">{{ publicacion["created_at"][:16].replace("T", " ") }}</time>
+          </div>
+        </article>
+      {% endfor %}
+      <div class="aviso-sin-publicaciones" id="aviso-publicaciones"{% if publicaciones %} hidden{% endif %}>Sin publicaciones</div>
     </div>
   </main>
+  <script>
+    const panelesPerfil = Array.from(document.querySelectorAll(".panel-formulario"));
+    document.querySelectorAll("[data-panel]").forEach((boton) => {
+      boton.addEventListener("click", () => {
+        const panel = document.getElementById(boton.dataset.panel);
+        const abrir = panel.hidden;
+        panelesPerfil.forEach((elemento) => { elemento.hidden = true; });
+        panel.hidden = !abrir;
+        if (abrir) {
+          panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    });
+    document.querySelectorAll("[data-cerrar-panel]").forEach((boton) => {
+      boton.addEventListener("click", () => {
+        boton.closest(".panel-formulario").hidden = true;
+      });
+    });
+    document.querySelectorAll("[data-filtro]").forEach((boton) => {
+      boton.addEventListener("click", () => {
+        const mostrarVideos = boton.dataset.filtro === "video";
+        document.querySelectorAll(".tarjeta-publicacion").forEach((publicacion) => {
+          publicacion.hidden = mostrarVideos && publicacion.dataset.tipo !== "video";
+        });
+        document.querySelectorAll("[data-filtro]").forEach((pestana) => {
+          pestana.setAttribute("aria-pressed", String(pestana === boton));
+        });
+        const aviso = document.querySelector(".aviso-sin-publicaciones");
+        if (aviso) {
+          const visibles = Array.from(document.querySelectorAll(".tarjeta-publicacion"))
+            .some((publicacion) => !publicacion.hidden);
+          aviso.hidden = visibles;
+          aviso.textContent = mostrarVideos ? "Sin videos" : "Sin publicaciones";
+        }
+      });
+    });
+  </script>
 </body>
 </html>

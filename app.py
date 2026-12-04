@@ -1,3 +1,5 @@
+"""Aplicación web del deportivo: cuentas, formularios, perfiles y publicaciones."""
+
 import sqlite3  # Uso SQLite para guardar usuarios e invitaciones
 from contextlib import closing  # Cierro la conexión aunque ocurra un error
 from datetime import datetime, timedelta, timezone  # Uso para manejar fechas y vencimientos
@@ -7,6 +9,7 @@ import os  # Leo opciones de configuración del entorno
 from pathlib import Path  # Construye rutas de archivos compatibles con Windows
 import re  # Checo el formato básico del correo
 import secrets  # Genero tokens; aquí los uso para los códigos aleatorios
+import uuid  # Doy nombres únicos a los archivos que se suben
 
 from flask import (  # Uso varias herramientas de Flask para crear rutas y páginas
     Flask,  # Armo la aplicación web
@@ -22,11 +25,11 @@ from flask import (  # Uso varias herramientas de Flask para crear rutas y pági
     url_for,  # Armo una ruta usando el nombre de una función
 )  # Aquí termina la lista de herramientas de Flask
 from flask_login import (
-    LoginManager,
-    UserMixin,
-    current_user,
-    login_user,
-    logout_user,
+    LoginManager,  # Administra el inicio de sesión dentro de Flask
+    UserMixin,  # Da a Usuario las funciones básicas que Flask-Login necesita
+    current_user,  # Representa a la persona conectada en esta petición
+    login_user,  # Guarda el inicio de sesión en la sesión del navegador
+    logout_user,  # Cierra el inicio de sesión actual
 )
 from jinja2 import ChoiceLoader, FileSystemLoader  # Deja cargar el perfil desde usuario
 from werkzeug.security import (  # Uso estas funciones para proteger contraseñas
@@ -42,6 +45,8 @@ CARPETA_INGLES = Path(app.root_path) / "inglés_español"  # Guardo la carpeta b
 CARPETA_USUARIO = Path(app.root_path) / "usuario"  # Guardo la carpeta del perfil
 CARPETA_INSTANCIA = Path(app.instance_path)  # Pongo la carpeta de datos privados de Flask
 CARPETA_INSTANCIA.mkdir(parents=True, exist_ok=True)  # Armo esa carpeta si aún no existe
+CARPETA_SUBIDAS = CARPETA_INSTANCIA / "subidas"  # Guardo las fotos y videos fuera de la carpeta pública
+CARPETA_SUBIDAS.mkdir(parents=True, exist_ok=True)  # Armo la carpeta de archivos subidos
 
 
 def cargar_clave():  # Saco la clave que protege las sesiones
@@ -62,9 +67,10 @@ app.config.update(  # Dejo listas la base de datos y la seguridad de las sesione
     SECRET_KEY=cargar_clave(),  # Firmo las cookies de sesión
     SESSION_COOKIE_HTTPONLY=True,  # Así evito que JavaScript lea la cookie de sesión
     SESSION_COOKIE_SAMESITE="Lax",  # Limito el envío de cookies desde otros sitios
+    MAX_CONTENT_LENGTH=100 * 1024 * 1024,  # Limito cada envío a 100 MiB
 )  # Aquí termina la configuración de Flask
 login_manager = LoginManager()
-login_manager.init_app(app)
+login_manager.init_app(app)  # Conecto Flask-Login con esta aplicación
 app.jinja_loader = ChoiceLoader(  # Busco plantillas en más de una carpeta
     [app.jinja_loader, FileSystemLoader(str(CARPETA_USUARIO))]  # Agrego la carpeta del perfil
 )  # Aquí termina la configuración de plantillas
@@ -73,13 +79,13 @@ app.jinja_loader = ChoiceLoader(  # Busco plantillas en más de una carpeta
 # Compatible con Flask-Login y las plantillas actuales
 class Usuario(UserMixin):
     def __init__(self, id, name, email, role):  # Guardo los datos que identifican a la cuenta
-        self.id = id
-        self.name = name
-        self.email = email
-        self.role = role
+        self.id = id  # Guardo el número único de la cuenta
+        self.name = name  # Guardo el nombre que se muestra en el sitio
+        self.email = email  # Guardo el correo de la cuenta
+        self.role = role  # Guardo si la cuenta es administradora o usuaria
 
     def __getitem__(self, campo):  # Permito leer los datos como si fueran un diccionario
-        return getattr(self, campo)
+        return getattr(self, campo)  # Devuelvo el atributo que pidió la plantilla
 
 
 def hora_actual():  # Saco la fecha actual en UTC
@@ -98,21 +104,21 @@ def conectar_base_datos():  # Abro una conexión a la base de datos SQLite
 @login_manager.user_loader
 def cargar_usuario(id_usuario):  # Busco en SQLite la cuenta que Flask-Login necesita
     try:
-        id_usuario = int(id_usuario)
+        id_usuario = int(id_usuario)  # Convierto el identificador de sesión en número
     except (TypeError, ValueError):
-        return None
+        return None  # Una sesión con identificador inválido no corresponde a una cuenta
 
     with closing(conectar_base_datos()) as conexion:
-        cursor = conexion.cursor()
+        cursor = conexion.cursor()  # Preparo la consulta para buscar a la persona
         cursor.execute(
             "SELECT id, name, email, role FROM users WHERE id = ?",
-            (id_usuario,),
+            (id_usuario,),  # Busco únicamente la cuenta con este identificador
         )
-        fila = cursor.fetchone()
+        fila = cursor.fetchone()  # Guardo la cuenta encontrada, o None si ya no existe
 
     if fila is None:
-        return None
-    return Usuario(fila["id"], fila["name"], fila["email"], fila["role"])
+        return None  # Flask-Login dejará la sesión como no autenticada
+    return Usuario(fila["id"], fila["name"], fila["email"], fila["role"])  # Reconstruyo el objeto de la cuenta
 
 
 def error_registro(mensaje):  # Preparo un error para mostrarlo en el registro
@@ -142,7 +148,9 @@ def iniciar_base_datos():  # Aquí armo las tablas y dejo lista la invitación i
                 email TEXT NOT NULL UNIQUE, -- Guardo un correo único por cuenta
                 password_hash TEXT NOT NULL, -- Guardo la contraseña protegida
                 role TEXT NOT NULL CHECK (role IN ('admin', 'user')), -- Dice si la cuenta es admin o usuario
-                created_at TEXT NOT NULL -- Guardo cuándo se creó la cuenta
+                created_at TEXT NOT NULL, -- Guardo cuándo se creó la cuenta
+                profile_image TEXT, -- Guardo la foto del perfil
+                banner_image TEXT -- Guardo la imagen de portada
             ); -- Aquí termina la tabla de usuarios
 
             CREATE TABLE IF NOT EXISTS invitations ( -- Guardo los códigos y su estado
@@ -181,8 +189,27 @@ def iniciar_base_datos():  # Aquí armo las tablas y dejo lista la invitación i
                 motivo TEXT NOT NULL,
                 created_at TEXT NOT NULL
             );
+
+            CREATE TABLE IF NOT EXISTS publicaciones (
+                id INTEGER PRIMARY KEY, -- Identifica cada publicación
+                user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, -- Cuenta que hizo la publicación
+                descripcion TEXT NOT NULL DEFAULT '', -- Texto opcional que acompaña el contenido
+                media_filename TEXT, -- Nombre seguro del archivo guardado
+                media_type TEXT CHECK (media_type IN ('imagen', 'video') OR media_type IS NULL), -- Indica qué tipo de archivo se subió
+                created_at TEXT NOT NULL -- Fecha y hora en que se publicó
+            );
+
+            -- Acelera la búsqueda de publicaciones recientes de cada cuenta.
+            CREATE INDEX IF NOT EXISTS publicaciones_usuario_fecha
+                ON publicaciones (user_id, created_at DESC);
             """  # Aquí termina el conjunto de instrucciones SQL
         )  # Corro la creación de tablas e índice
+        cursor.execute("PRAGMA table_info(users)")  # Reviso las columnas que ya tiene la tabla users
+        columnas_usuario = {fila["name"] for fila in cursor.fetchall()}  # Guardo sus nombres para detectar campos faltantes
+        if "profile_image" not in columnas_usuario:
+            cursor.execute("ALTER TABLE users ADD COLUMN profile_image TEXT")  # Agrego la foto sin borrar cuentas existentes
+        if "banner_image" not in columnas_usuario:
+            cursor.execute("ALTER TABLE users ADD COLUMN banner_image TEXT")  # Agrego la portada a bases de datos antiguas
         fecha = hora_actual()  # Saco la hora para revisar la invitación inicial
         cursor.execute(  # Busco una cuenta administradora ya creada
             "SELECT 1 FROM users WHERE role = 'admin' LIMIT 1"  # Con saber si existe basta
@@ -232,15 +259,15 @@ def iniciar_base_datos():  # Aquí armo las tablas y dejo lista la invitación i
 
 @app.before_request  # Corro esta función antes de cada petición web
 def cargar_usuario_sesion():  # Migra sesiones anteriores y carga la cuenta
-    id_anterior = session.pop("user_id", None)
+    id_anterior = session.pop("user_id", None)  # Busco el identificador usado por la versión anterior del inicio de sesión
     if id_anterior is not None and not current_user.is_authenticated:
-        usuario = cargar_usuario(id_anterior)
+        usuario = cargar_usuario(id_anterior)  # Recupero la cuenta antigua desde SQLite
         if usuario is None:
-            session.clear()
+            session.clear()  # Borro una sesión antigua si su cuenta ya no existe
         else:
-            login_user(usuario)
+            login_user(usuario)  # Actualizo la sesión al formato actual de Flask-Login
 
-    g.usuario = current_user if current_user.is_authenticated else None
+    g.usuario = current_user if current_user.is_authenticated else None  # Dejo la cuenta disponible para las rutas y plantillas
 
 
 def token_formulario():  # Saco o creo el token que protege los formularios
@@ -256,6 +283,73 @@ def revisar_token_formulario():  # Checo que el formulario vino de esta sesión
     token_recibido = request.form.get("token_formulario", "")  # Leo el token que mandó el formulario
     if not token_esperado or not hmac.compare_digest(token_esperado, token_recibido):  # No deja pasar tokens ausentes o incorrectos
         abort(400, description="La sesión del formulario venció. Intenta de nuevo.")  # Paro la petición si el token no sirve
+
+
+@app.errorhandler(413)
+def manejar_archivo_demasiado_grande(error):
+    # Regreso al perfil solo si el error ocurrió al crear una publicación.
+    if request.endpoint == "crear_publicacion":
+        flash("Archivo demasiado grande. El tamaño máximo es de 100 MB.", "error")
+        return redirect(url_for("perfil"))
+    return error  # Mantengo la respuesta normal para otros formularios demasiado grandes
+
+
+def validar_archivo_subido(archivo, categorias, limite_bytes):
+    # Un campo de archivo vacío es válido cuando el formulario no exige una imagen.
+    if archivo is None or not archivo.filename:
+        return None
+
+    extension = Path(archivo.filename).suffix.lower()  # Leo solo la extensión y la normalizo a minúsculas
+    # Cada extensión debe corresponder a una categoría y a una firma de archivo conocida.
+    tipos = {
+        ".jpg": ("imagen", (b"\xff\xd8\xff",)),
+        ".jpeg": ("imagen", (b"\xff\xd8\xff",)),
+        ".png": ("imagen", (b"\x89PNG\r\n\x1a\n",)),
+        ".gif": ("imagen", (b"GIF87a", b"GIF89a")),
+        ".webp": ("imagen", (b"RIFF",)),
+        ".mp4": ("video", (b"",)),
+        ".m4v": ("video", (b"",)),
+        ".mov": ("video", (b"",)),
+        ".webm": ("video", (b"\x1aE\xdf\xa3",)),
+    }
+    tipo = tipos.get(extension)  # Busco el tipo esperado para la extensión
+    if tipo is None or tipo[0] not in categorias:
+        raise ValueError("Elige un archivo de imagen o video en un formato permitido.")  # Rechazo extensiones no aceptadas
+
+    archivo.stream.seek(0, os.SEEK_END)  # Muevo la lectura al final para medir el archivo
+    tamano = archivo.stream.tell()  # Guardo su tamaño en bytes
+    archivo.stream.seek(0)  # Regreso al inicio para poder leer el contenido después
+    if tamano > limite_bytes:
+        raise ValueError("El archivo supera el tamaño máximo permitido.")  # Evito aceptar archivos demasiado grandes
+
+    encabezado = archivo.stream.read(12)  # Leo los primeros bytes para revisar el formato real
+    archivo.stream.seek(0)  # Dejo el archivo listo para guardarlo completo
+    firmas = tipo[1]  # Recupero las firmas válidas para esta extensión
+    if extension == ".webp":
+        es_valido = encabezado.startswith(b"RIFF") and encabezado[8:12] == b"WEBP"  # WebP lleva RIFF y WEBP en su encabezado
+    elif extension in {".mp4", ".m4v", ".mov"}:
+        es_valido = len(encabezado) >= 8 and encabezado[4:8] == b"ftyp"  # Estos videos suelen identificarse con la marca ftyp
+    else:
+        es_valido = any(encabezado.startswith(firma) for firma in firmas)  # Comparo el encabezado con las firmas de imagen o WebM
+    if not es_valido:
+        raise ValueError("El contenido del archivo no coincide con su formato.")  # Rechazo archivos renombrados con otra extensión
+
+    return extension, tipo[0]  # Devuelvo la extensión y la categoría ya verificadas
+
+
+def guardar_archivo_subido(archivo, datos_archivo):
+    extension, _ = datos_archivo  # Uso la extensión validada, nunca el nombre que eligió la persona
+    nombre_archivo = f"{uuid.uuid4().hex}{extension}"  # Creo un nombre aleatorio para evitar colisiones y rutas manipuladas
+    archivo.save(CARPETA_SUBIDAS / nombre_archivo)  # Guardo el archivo en la carpeta privada de subidas
+    return nombre_archivo  # Devuelvo el nombre que se guarda en SQLite
+
+
+def eliminar_archivo_subido(nombre_archivo):
+    # Solo borro nombres simples dentro de la carpeta de subidas.
+    if nombre_archivo and Path(nombre_archivo).name == nombre_archivo:
+        ruta_archivo = CARPETA_SUBIDAS / nombre_archivo  # Armo la ruta completa del archivo
+        if ruta_archivo.is_file():
+            ruta_archivo.unlink()  # Quito el archivo antiguo o incompleto del disco
 
 
 @app.context_processor  # Comparte estos valores con todas las plantillas
@@ -276,12 +370,12 @@ def principal():  # Pongo la página de inicio
 @app.route("/croquis")  # Abre el croquis del deportivo
 @app.route("/croquis/")  # También permite abrirlo con barra final
 def croquis():  # Muestra el croquis y el mapa de ubicación
-    return render_template("croquis.html")
+    return render_template("croquis.html")  # Cargo la página del mapa
 
 
-@app.route("/registro-deporte", methods=["GET", "POST"])
+@app.route("/registro-deporte", methods=["GET", "POST"])  # Permito abrir y enviar el formulario de inscripción
 def registro_deporte():  # Valido y guardo solicitudes para practicar un deporte
-    deportes = (
+    deportes = (  # Esta es la lista de deportes que se pueden elegir
         "Fútbol",
         "Basquetbol",
         "Atletismo",
@@ -297,15 +391,16 @@ def registro_deporte():  # Valido y guardo solicitudes para practicar un deporte
         "Voleibol",
     )
     if request.method == "POST":
-        revisar_token_formulario()
-        nombre = request.form.get("nombre", "").strip()
-        correo = request.form.get("correo", "").strip().lower()
-        telefono = request.form.get("telefono", "").strip()
-        edad_texto = request.form.get("edad", "").strip()
-        deporte = request.form.get("deporte", "").strip()
-        comentario = request.form.get("comentario", "").strip()
-        digitos_telefono = re.sub(r"\D", "", telefono)
+        revisar_token_formulario()  # Compruebo que el formulario venga de esta sesión
+        nombre = request.form.get("nombre", "").strip()  # Leo el nombre y quito espacios exteriores
+        correo = request.form.get("correo", "").strip().lower()  # Leo el correo y lo normalizo
+        telefono = request.form.get("telefono", "").strip()  # Leo el número de teléfono
+        edad_texto = request.form.get("edad", "").strip()  # Leo la edad como texto antes de convertirla
+        deporte = request.form.get("deporte", "").strip()  # Leo el deporte que seleccionó la persona
+        comentario = request.form.get("comentario", "").strip()  # Leo el comentario opcional
+        digitos_telefono = re.sub(r"\D", "", telefono)  # Cuento solo los números del teléfono
 
+        # Reviso cada campo antes de guardar la inscripción.
         if not nombre or len(nombre) > 100:
             flash("Escribe tu nombre (máximo 100 caracteres).", "error")
         elif len(correo) > 254 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", correo):
@@ -319,50 +414,53 @@ def registro_deporte():  # Valido y guardo solicitudes para practicar un deporte
         elif len(comentario) > 1000:
             flash("El comentario no puede tener más de 1000 caracteres.", "error")
         else:
+            # Si todos los datos son válidos, guardo la solicitud en SQLite.
             with closing(conectar_base_datos()) as conexion:
-                cursor = conexion.cursor()
+                cursor = conexion.cursor()  # Preparo la consulta para insertar la inscripción
                 cursor.execute(
                     """INSERT INTO registros
                        (user_id, nombre, correo, telefono, edad, deporte, comentario, created_at)
                        VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
                     (
-                        g.usuario["id"] if g.usuario else None,
-                        nombre,
-                        correo,
-                        telefono,
-                        int(edad_texto) if edad_texto else None,
-                        deporte,
-                        comentario,
-                        hora_actual().isoformat(timespec="seconds"),
+                        g.usuario["id"] if g.usuario else None,  # Relaciono la inscripción con la cuenta si inició sesión
+                        nombre,  # Guardo el nombre de quien se inscribe
+                        correo,  # Guardo su correo de contacto
+                        telefono,  # Guardo su teléfono
+                        int(edad_texto) if edad_texto else None,  # Convierto la edad o guardo None si quedó vacía
+                        deporte,  # Guardo el deporte que seleccionó
+                        comentario,  # Guardo el comentario
+                        hora_actual().isoformat(timespec="seconds"),  # Guardo la fecha y hora de la solicitud
                     ),
                 )
-                conexion.commit()
-            flash("Tu solicitud de inscripción quedó registrada.", "exito")
-            return redirect(url_for("registro_deporte"))
+                conexion.commit()  # Confirmo la inscripción en la base
+            flash("Tu solicitud de inscripción quedó registrada.", "exito")  # Aviso que se guardó correctamente
+            return redirect(url_for("registro_deporte"))  # Vuelvo al formulario para evitar reenviar los datos
 
-    return render_template("registro_deporte.html", deportes=deportes)
+    return render_template("registro_deporte.html", deportes=deportes)  # Muestro el formulario y sus deportes disponibles
 
 
-@app.route("/agendar-cita", methods=["GET", "POST"])
+@app.route("/agendar-cita", methods=["GET", "POST"])  # Permito abrir y enviar el formulario de citas
 def agendar_cita():  # Valido y guardo solicitudes para agendar una cita
     if request.method == "POST":
-        revisar_token_formulario()
-        nombre = request.form.get("nombre", "").strip()
-        correo = request.form.get("correo", "").strip().lower()
-        telefono = request.form.get("telefono", "").strip()
-        fecha = request.form.get("fecha", "").strip()
-        hora = request.form.get("hora", "").strip()
-        motivo = request.form.get("motivo", "").strip()
-        digitos_telefono = re.sub(r"\D", "", telefono)
+        revisar_token_formulario()  # Compruebo que el formulario pertenece a la sesión actual
+        nombre = request.form.get("nombre", "").strip()  # Leo el nombre y quito espacios exteriores
+        correo = request.form.get("correo", "").strip().lower()  # Leo el correo y lo normalizo
+        telefono = request.form.get("telefono", "").strip()  # Leo el número de teléfono
+        fecha = request.form.get("fecha", "").strip()  # Leo la fecha que seleccionó la persona
+        hora = request.form.get("hora", "").strip()  # Leo la hora seleccionada
+        motivo = request.form.get("motivo", "").strip()  # Leo el motivo de la cita
+        digitos_telefono = re.sub(r"\D", "", telefono)  # Cuento solo los números del teléfono
 
+        # Convierto fecha y hora al tipo de dato que permite compararlas.
         try:
-            fecha_cita = datetime.strptime(fecha, "%Y-%m-%d").date()
-            hora_cita = datetime.strptime(hora, "%H:%M").time()
+            fecha_cita = datetime.strptime(fecha, "%Y-%m-%d").date()  # Convierto el texto en una fecha
+            hora_cita = datetime.strptime(hora, "%H:%M").time()  # Convierto el texto en una hora
         except ValueError:
-            fecha_cita = None
-            hora_cita = None
+            fecha_cita = None  # Marco la fecha como inválida si no tiene el formato esperado
+            hora_cita = None  # Marco la hora como inválida si no tiene el formato esperado
 
-        ahora = datetime.now()
+        ahora = datetime.now()  # Guardo la fecha y hora actuales para comprobar que la cita sea futura
+        # Reviso los datos en orden y aviso cuál campo debe corregirse.
         if not nombre or len(nombre) > 100:
             flash("Escribe tu nombre (máximo 100 caracteres).", "error")
         elif len(correo) > 254 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", correo):
@@ -378,31 +476,32 @@ def agendar_cita():  # Valido y guardo solicitudes para agendar una cita
         elif not motivo or len(motivo) > 500:
             flash("Escribe el motivo de la cita (máximo 500 caracteres).", "error")
         else:
+            # Cuando todo está correcto, guardo la cita y la relaciono con la cuenta si existe.
             with closing(conectar_base_datos()) as conexion:
-                cursor = conexion.cursor()
+                cursor = conexion.cursor()  # Preparo la consulta para guardar la cita
                 cursor.execute(
                     """INSERT INTO agendacitas
                        (user_id, nombre, correo, telefono, fecha, hora, motivo, created_at)
                        VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
                     (
-                        g.usuario["id"] if g.usuario else None,
-                        nombre,
-                        correo,
-                        telefono,
-                        fecha_cita.isoformat(),
-                        hora_cita.strftime("%H:%M"),
-                        motivo,
-                        hora_actual().isoformat(timespec="seconds"),
+                        g.usuario["id"] if g.usuario else None,  # Relaciono la cita con la cuenta conectada
+                        nombre,  # Guardo el nombre de contacto
+                        correo,  # Guardo el correo de contacto
+                        telefono,  # Guardo el teléfono de contacto
+                        fecha_cita.isoformat(),  # Guardo la fecha en formato estándar
+                        hora_cita.strftime("%H:%M"),  # Guardo la hora en formato de 24 horas
+                        motivo,  # Guardo el motivo de la cita
+                        hora_actual().isoformat(timespec="seconds"),  # Guardo cuándo se solicitó
                     ),
                 )
-                conexion.commit()
-            flash("Tu solicitud de cita quedó registrada.", "exito")
-            return redirect(url_for("agendar_cita"))
+                conexion.commit()  # Confirmo el registro en la base
+            flash("Tu solicitud de cita quedó registrada.", "exito")  # Aviso que se guardó correctamente
+            return redirect(url_for("agendar_cita"))  # Vuelvo al formulario para evitar reenviar la cita
 
     return render_template(
-        "agendar_cita.html",
-        fecha_minima=datetime.now().date().isoformat(),
-    )
+        "agendar_cita.html",  # Muestro la página de solicitud de citas
+        fecha_minima=datetime.now().date().isoformat(),  # Evito ofrecer fechas anteriores a hoy
+    )  # Aquí termina la respuesta de la página
 
 
 @app.route("/ingles")
@@ -412,12 +511,12 @@ def redirigir_ingles():  # Llevo a la página bilingüe con la ruta principal
 
 @app.route("/ingles/")
 def ingles_espanol():  # Muestro la página con información en inglés y español
-    return send_from_directory(CARPETA_INGLES, "in_es.html")
+    return send_from_directory(CARPETA_INGLES, "in_es.html")  # Sirvo el archivo HTML bilingüe
 
 
 @app.route("/ingles/<path:nombre_archivo>")
 def archivo_ingles(nombre_archivo):  # Sirvo los audios y archivos de la página bilingüe
-    return send_from_directory(CARPETA_INGLES, nombre_archivo)
+    return send_from_directory(CARPETA_INGLES, nombre_archivo)  # Sirvo el recurso pedido desde la carpeta de inglés
 
 
 # Registro, inicio y cierre de sesión
@@ -510,7 +609,7 @@ def registro():  # Aquí reviso y guardo las cuentas nuevas
         conexion.commit()  # Guardo la cuenta y la invitación usada juntas
 
     session.clear()  # Limpio la sesión para la cuenta nueva
-    login_user(Usuario(id_usuario, nombre, correo, invitacion["role"]))
+    login_user(Usuario(id_usuario, nombre, correo, invitacion["role"]))  # Inicio sesión con la cuenta recién creada
     flash("Se ha creado tu cuenta correctamente. Tu perfil ya está listo.", "exito")  # Confirma el registro exitoso
     return redirect(url_for("perfil"))  # Mando a la cuenta recién creada
 
@@ -543,8 +642,8 @@ def iniciar_sesion():  # Aquí reviso el inicio de sesión
 
     session.clear()  # Borro datos viejos de la sesión
     login_user(
-        Usuario(usuario["id"], usuario["name"], usuario["email"], usuario["role"])
-    )
+        Usuario(usuario["id"], usuario["name"], usuario["email"], usuario["role"])  # Preparo la cuenta para iniciar sesión
+    )  # Guardo la sesión de la persona que ingresó correctamente
     return redirect(url_for("perfil"))  # Abro el perfil de la cuenta
 
 
@@ -554,7 +653,7 @@ def cerrar_sesion():  # Cierro la sesión activa
         flash("Inicia sesión para continuar.", "error")  # Aviso que no hay sesión activa
         return redirect(url_for("iniciar_sesion"))  # Mando al formulario de acceso
     revisar_token_formulario()  # Protejo el cierre contra envíos ajenos a la sesión
-    logout_user()
+    logout_user()  # Cierro la sesión que estaba activa
     session.clear()  # Borra los datos de autenticación
     flash("Se cerró tu sesión.", "exito")  # Confirma el cierre de sesión
     return redirect(url_for("principal"))  # Vuelve a la página principal
@@ -580,18 +679,197 @@ def memorama():  # Sirve la página HTML del memorama
 
 @app.route("/memorama/<path:nombre_archivo>")  # Mando los archivos del juego, como CSS, JavaScript e imágenes
 def archivo_memorama(nombre_archivo):  # Recibe el nombre del archivo solicitado
-    return send_from_directory(CARPETA_MEMORAMA, nombre_archivo)  # Mando el archivo desde la carpeta del juego
+    return send_from_directory(CARPETA_MEMORAMA, nombre_archivo)  # Sirvo el recurso desde la carpeta del juego
 
 
 @app.route("/saber-mas")  # Deja abrir Saber más sin barra final
 @app.route("/saber-mas/")  # Deja abrir Saber más con barra final
 def saber_mas():  # Sirve la página informativa
-    return send_from_directory(CARPETA_SABER_MAS, "info.html")  # Mando el archivo de información
+    return send_from_directory(CARPETA_SABER_MAS, "info.html")  # Sirvo el archivo principal de la sección
 
 
 @app.route("/saber-mas/<path:nombre_archivo>")  # Mando los archivos que usa Saber más
 def archivo_saber_mas(nombre_archivo):  # Recibe el nombre del recurso solicitado
-    return send_from_directory(CARPETA_SABER_MAS, nombre_archivo)  # Mando el recurso desde su carpeta
+    return send_from_directory(CARPETA_SABER_MAS, nombre_archivo)  # Sirvo el recurso desde la carpeta de la sección
+
+
+@app.route("/subidas/<path:nombre_archivo>")  # Permito abrir archivos que ya se guardaron
+def archivo_subido(nombre_archivo):
+    # Entrego fotos o videos con el nombre guardado en la base de datos.
+    return send_from_directory(CARPETA_SUBIDAS, nombre_archivo)  # Mantengo los archivos dentro de su carpeta segura
+
+
+@app.route("/perfil/editar", methods=["POST"])  # Recibo los cambios del nombre, foto y portada
+def editar_perfil():
+    # Solo una persona con sesión iniciada puede cambiar su perfil.
+    if g.usuario is None:
+        flash("Inicia sesión para editar tu perfil.", "error")  # Explico por qué no se puede continuar
+        return redirect(url_for("iniciar_sesion"))  # Pido que inicie sesión
+
+    revisar_token_formulario()  # Compruebo que el formulario venga de esta sesión
+    nombre = request.form.get("nombre", "").strip()  # Leo el nombre nuevo y quito espacios exteriores
+    if not nombre or len(nombre) > 80:
+        flash("Escribe un nombre de hasta 80 caracteres.", "error")  # Aviso si falta el nombre o es muy largo
+        return redirect(url_for("perfil"))  # Regreso al perfil para que lo corrija
+
+    foto = request.files.get("foto_perfil")  # Leo la nueva foto, si la persona eligió una
+    banner = request.files.get("banner")  # Leo la nueva portada, si la persona eligió una
+    try:
+        # Acepto solo imágenes válidas y de hasta 12 MiB para cada parte del perfil.
+        datos_foto = validar_archivo_subido(foto, {"imagen"}, 12 * 1024 * 1024)
+        datos_banner = validar_archivo_subido(banner, {"imagen"}, 12 * 1024 * 1024)
+    except ValueError as error:
+        flash(str(error), "error")  # Muestro por qué el archivo no se puede usar
+        return redirect(url_for("perfil"))  # Regreso al perfil sin cambiar los datos
+
+    archivos_nuevos = []  # Registro los archivos nuevos para guardarlos en SQLite y limpiar si hay un error
+    if datos_foto:
+        archivos_nuevos.append((foto, guardar_archivo_subido(foto, datos_foto)))  # Guardo la foto nueva con un nombre seguro
+    if datos_banner:
+        archivos_nuevos.append((banner, guardar_archivo_subido(banner, datos_banner)))  # Guardo la portada con un nombre seguro
+
+    try:
+        # Actualizo el perfil y conservo la foto anterior si no se subió una nueva.
+        with closing(conectar_base_datos()) as conexion:
+            cursor = conexion.cursor()  # Preparo las consultas de la cuenta
+            cursor.execute(
+                "SELECT profile_image, banner_image FROM users WHERE id = ?",
+                (g.usuario["id"],),  # Busco los nombres de las imágenes que se reemplazarán
+            )
+            perfil_anterior = cursor.fetchone()  # Guardo los archivos anteriores para borrarlos después
+            cursor.execute(
+                """UPDATE users
+                   SET name = ?, profile_image = COALESCE(?, profile_image),
+                       banner_image = COALESCE(?, banner_image)
+                   WHERE id = ?""",
+                (
+                    nombre,  # Guardo el nuevo nombre que se mostrará en el perfil
+                    next((nombre_archivo for archivo, nombre_archivo in archivos_nuevos
+                          if archivo is foto), None),  # Guardo la foto nueva, o dejo la anterior si no se cambió
+                    next((nombre_archivo for archivo, nombre_archivo in archivos_nuevos
+                          if archivo is banner), None),  # Guardo la portada nueva, o dejo la anterior
+                    g.usuario["id"],  # Limito el cambio a la cuenta que inició sesión
+                ),
+            )
+            conexion.commit()  # Confirmo los cambios del perfil
+    except sqlite3.Error:
+        # Si SQLite falla, elimino archivos nuevos para no dejar basura en el disco.
+        for _, nombre_archivo in archivos_nuevos:
+            eliminar_archivo_subido(nombre_archivo)  # Quito el archivo que no llegó a quedar vinculado
+        raise  # Dejo visible el error para que la aplicación no finja que tuvo éxito
+
+    g.usuario.name = nombre  # Actualizo también el nombre de esta sesión
+    nombres_anteriores = []  # Preparo la lista de imágenes que ya no se usarán
+    if perfil_anterior:
+        nombres_anteriores.extend(
+            (
+                perfil_anterior["profile_image"],  # Agrego la foto que tenía el perfil
+                perfil_anterior["banner_image"],  # Agrego la portada que tenía el perfil
+            )
+        )
+    nombres_nuevos = {nombre_archivo for _, nombre_archivo in archivos_nuevos}  # Identifico las imágenes que se acaban de guardar
+    for nombre_anterior in nombres_anteriores:
+        if nombre_anterior and nombre_anterior not in nombres_nuevos:
+            eliminar_archivo_subido(nombre_anterior)  # Borro la imagen reemplazada para no ocupar espacio de más
+
+    flash("Tu perfil se actualizó correctamente.", "exito")  # Confirmo que el perfil quedó actualizado
+    return redirect(url_for("perfil"))  # Vuelvo a mostrar el perfil con los cambios
+
+
+@app.route("/perfil/publicaciones", methods=["POST"])  # Recibo una publicación nueva
+def crear_publicacion():
+    # Solo las personas con sesión iniciada pueden publicar.
+    if g.usuario is None:
+        flash("Inicia sesión para publicar.", "error")  # Explico por qué no se puede continuar
+        return redirect(url_for("iniciar_sesion"))  # Pido que inicie sesión
+
+    revisar_token_formulario()  # Compruebo que el formulario venga de esta sesión
+    descripcion = request.form.get("descripcion", "").strip()  # Leo la descripción y quito espacios exteriores
+    archivo = request.files.get("archivo")  # Leo la foto o el video opcional
+    if len(descripcion) > 2000:
+        flash("La descripción no puede tener más de 2000 caracteres.", "error")  # Aviso si el texto es muy largo
+        return redirect(url_for("perfil"))  # Regreso al perfil para que lo corrija
+
+    try:
+        # Reviso que el archivo sea imagen o video y que no pase de 100 MiB.
+        datos_archivo = validar_archivo_subido(
+            archivo,
+            {"imagen", "video"},
+            100 * 1024 * 1024,
+        )
+    except ValueError as error:
+        flash(str(error), "error")  # Muestro el motivo por el que se rechazó el archivo
+        return redirect(url_for("perfil"))  # Regreso al perfil sin crear la publicación
+
+    if not descripcion and not datos_archivo:
+        flash("Escribe una descripción o selecciona una foto o video.", "error")  # Pido contenido para la publicación
+        return redirect(url_for("perfil"))  # Regreso al perfil para completar el formulario
+
+    # Guardo el archivo solo después de comprobar su extensión, firma y tamaño.
+    nombre_archivo = (
+        guardar_archivo_subido(archivo, datos_archivo) if datos_archivo else None
+    )
+    try:
+        # Guardo el texto y la referencia al archivo en una sola fila.
+        with closing(conectar_base_datos()) as conexion:
+            cursor = conexion.cursor()  # Preparo la consulta para crear la publicación
+            cursor.execute(
+                """INSERT INTO publicaciones
+                   (user_id, descripcion, media_filename, media_type, created_at)
+                   VALUES (?, ?, ?, ?, ?)""",
+                (
+                    g.usuario["id"],  # Relaciono la publicación con quien la creó
+                    descripcion,  # Guardo el texto que escribió
+                    nombre_archivo,  # Guardo el archivo, o None si fue solo texto
+                    datos_archivo[1] if datos_archivo else None,  # Guardo si el archivo es imagen o video
+                    hora_actual().isoformat(timespec="seconds"),  # Guardo cuándo se publicó
+                ),
+            )
+            conexion.commit()  # Confirmo la publicación en la base
+    except sqlite3.Error:
+        eliminar_archivo_subido(nombre_archivo)  # Quito el archivo si no se pudo registrar la publicación
+        raise  # Dejo visible el error en vez de indicar que la publicación tuvo éxito
+
+    flash("Tu publicación se compartió correctamente.", "exito")  # Confirmo que quedó publicada
+    return redirect(url_for("perfil"))  # Vuelvo al perfil para mostrar la publicación nueva
+
+
+@app.route("/videos")  # Abro la página con videos de la comunidad y YouTube
+def videos():
+    # Reúno los videos subidos por las cuentas de la comunidad.
+    with closing(conectar_base_datos()) as conexion:
+        cursor = conexion.cursor()  # Preparo la consulta de videos
+        cursor.execute(
+            """SELECT publicaciones.id, publicaciones.descripcion,
+                      publicaciones.media_filename, publicaciones.created_at,
+                      users.name
+               FROM publicaciones
+               JOIN users ON users.id = publicaciones.user_id
+               WHERE publicaciones.media_type = 'video'
+               ORDER BY publicaciones.created_at DESC"""
+        )
+        videos_publicados = cursor.fetchall()  # Guardo todos los videos, empezando por los más recientes
+
+    # Muestro videos públicos relacionados con actividades del deportivo en YouTube.
+    videos_youtube = (
+        {
+            "id": "t7pJp6Z0yhU",  # Identificador del video en YouTube
+            "titulo": "Deportivo Tepalcates: talleres, instalaciones y entrenamientos",  # Texto que aparece bajo el video
+        },
+        {
+            "id": "PGn7U8pl1Dw",  # Identificador del video de cachibol
+            "titulo": "Cachibol por las mañanas en el Deportivo Tepalcates",  # Descripción visible del video
+        },
+        {
+            "id": "JAfAtZKKCCk",  # Identificador de otro video de cachibol
+            "titulo": "Cachibol en el Deportivo Tepalcates, Chimalhuacán",  # Descripción visible del video
+        },
+    )
+    return render_template(
+        "videos.html",  # Abro la interfaz de videos
+        videos_publicados=videos_publicados,  # Envío los videos que subieron las personas
+        videos_youtube=videos_youtube,  # Envío los videos seleccionados de YouTube
+    )  # Aquí termina la respuesta de la página
 
 
 @app.route("/perfil")  # Deja abrir el perfil sin barra final
@@ -613,7 +891,28 @@ def perfil():  # Muestro el perfil de la cuenta conectada
         flash("Inicia sesión para ver tu perfil.", "error")  # Aviso que debe iniciar sesión
         return redirect(url_for("iniciar_sesion"))  # Mando al formulario de acceso
 
-    return render_template("perfil.html", usuario=g.usuario)  # Muestro los datos de la cuenta actual
+    with closing(conectar_base_datos()) as conexion:
+        cursor = conexion.cursor()  # Preparo las consultas para leer el perfil y sus publicaciones
+        cursor.execute(
+            """SELECT id, name, email, role, profile_image, banner_image
+               FROM users WHERE id = ?""",
+            (g.usuario["id"],),  # Busco solo la cuenta que inició sesión
+        )
+        perfil_usuario = cursor.fetchone()  # Guardo sus datos y las imágenes de perfil
+        cursor.execute(
+            """SELECT id, descripcion, media_filename, media_type, created_at
+               FROM publicaciones WHERE user_id = ?
+               ORDER BY created_at DESC""",
+            (g.usuario["id"],),  # Busco las publicaciones de esta misma cuenta
+        )
+        publicaciones = cursor.fetchall()  # Guardo todas sus publicaciones, de la más nueva a la más antigua
+
+    return render_template(
+        "perfil.html",  # Muestro la página del perfil
+        usuario=g.usuario,  # Envío los datos de la cuenta conectada
+        perfil=perfil_usuario,  # Envío su foto y su portada
+        publicaciones=publicaciones,  # Envío sus publicaciones para mostrarlas debajo del perfil
+    )  # Aquí termina la respuesta del perfil
 
 
 @app.route("/admin/invitaciones", methods=["GET", "POST"])  # Deja a la administradora emitir códigos
@@ -662,4 +961,4 @@ iniciar_base_datos()  # Armo las tablas y, si hace falta, saco el primer código
 
 
 if __name__ == "__main__": 
-    app.run(debug=False)
+    app.run(debug=False)  # Inicio el servidor al ejecutar este archivo directamente
