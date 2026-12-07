@@ -422,16 +422,51 @@
         border-bottom: 2px solid #2c82a1;
     }
 
+    nav.pestanas-perfil {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          align-items: stretch;
+          gap: 12px;
+          padding: 8px 0 12px;
+    }
+
+    .pestanas-perfil button,
     .pestanas-perfil a {
         display: flex;
+          width: 100%;
+          min-width: 0;
+          min-height: 54px;
         align-items: center;
         justify-content: center;
+          padding: 10px;
+          border: 1px solid rgba(44, 130, 161, 0.24);
+          border-radius: 10px;
+          background: #152637;
         color: #c1d0dc;
-        text-decoration: none;
+          cursor: pointer;
+          transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .pestanas-perfil a {
+          text-decoration: none;
+    }
+
+    .pestanas-perfil button[aria-pressed="true"] {
+          border-color: #2c82a1;
+          border-bottom: 2px solid #34acd1;
+          background: rgba(44, 130, 161, 0.16);
+    }
+
+    .pestanas-perfil svg {
+          display: block;
+          flex: 0 0 22px;
     }
 
     .pestanas-perfil a:hover,
-    .pestanas-perfil a:focus-visible {
+    .pestanas-perfil a:focus-visible,
+    .pestanas-perfil button:hover,
+    .pestanas-perfil button:focus-visible {
+          border-color: #34acd1;
+          background: #1d3244;
         color: #34acd1;
     }
 
@@ -496,8 +531,8 @@
     {% endwith %}
     <!-- Acciones disponibles para la cuenta -->
     <div class="acciones-perfil">
-      <button type="button" data-panel="editor-perfil">editar perfil</button>
-      <button type="button" data-panel="formulario-publicacion">añadir publicación</button>
+      <button type="button" data-panel="editor-perfil">Editar perfil</button>
+      <button type="button" data-panel="formulario-publicacion">Añadir publicación</button>
       {% if usuario["role"] == "admin" %}
         <a href="{{ url_for('invitaciones_admin') }}">Generar invitación</a>
       {% endif %}
@@ -548,13 +583,13 @@
     </section>
     <!-- Iconos que representan las pestañas del perfil -->
     <nav class="pestanas-perfil">
-      <button type="button" data-filtro="todas" aria-label="Ver publicaciones" aria-pressed="true">
+      <button type="button" data-filtro="todas" aria-label="Ver publicaciones" title="Ver publicaciones" aria-pressed="true">
         <!-- Vista de publicaciones -->
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
             <path d="M3 3h4v4H3zm7 0h4v4h-4zm7 0h4v4h-4zM3 10h4v4H3zm7 0h4v4h-4zm7 0h4v4h-4zM3 17h4v4H3zm7 0h4v4h-4zm7 0h4v4h-4z"/>
         </svg>
       </button>
-      <button type="button" data-filtro="video" aria-label="Ver videos" aria-pressed="false">
+      <button type="button" data-filtro="video" aria-label="Ver videos" title="Ver videos" aria-pressed="false">
         <!-- Vista de videos -->
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="2" y="2" width="20" height="20" rx="5"/>
@@ -591,7 +626,7 @@
     </nav>
     {% if mis_solicitudes %}
       <section class="panel-formulario" aria-labelledby="titulo-mis-solicitudes">
-        <h2 id="titulo-mis-solicitudes">Estado de tus solicitudes</h2>
+        <h2 id="titulo-mis-solicitudes">Mis solicitudes</h2>
         <div class="lista-mis-solicitudes">
           {% for solicitud in mis_solicitudes %}
             <article class="solicitud-perfil">
@@ -602,7 +637,6 @@
                   Solicitud de cita
                 {% endif %}
               </strong>
-              <p class="estado-solicitud">Estado: {{ solicitud["estado"]|capitalize }}</p>
               <time datetime="{{ solicitud['created_at'] }}">{{ solicitud["created_at"][:16].replace("T", " ") }}</time>
               {% if solicitud["tipo"] == "cita" or solicitud["comentario"] %}
                 <p>{{ solicitud["detalle"] if solicitud["tipo"] == "cita" else solicitud["comentario"] }}</p>

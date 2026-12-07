@@ -652,6 +652,77 @@
       text-align: center; /* Alinea el texto */
     } /* Cierra el bloque CSS */
 
+    .seccion-inscripcion {
+      background: var(--color-fondo-oscuro);
+    }
+
+    .rejilla-inscripcion {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .tarjeta-inscripcion {
+      padding: 26px;
+      border: 1px solid rgba(44, 130, 161, 0.22);
+      border-radius: 16px;
+      background: var(--color-fondo-panel);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.16);
+    }
+
+    .tarjeta-inscripcion h3 {
+      margin: 0 0 12px;
+      color: var(--color-azul-claro);
+      font-size: 19px;
+    }
+
+    .tarjeta-inscripcion p,
+    .tarjeta-inscripcion li {
+      color: var(--color-texto-secundario);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .tarjeta-inscripcion p {
+      margin: 0 0 12px;
+    }
+
+    .tarjeta-inscripcion p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tarjeta-inscripcion ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .tarjeta-inscripcion li + li {
+      margin-top: 6px;
+    }
+
+    .tarjeta-ubicacion {
+      grid-column: 1 / -1;
+    }
+
+    .rejilla-ubicacion {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .rejilla-ubicacion p {
+      margin: 0;
+    }
+
+    .aviso-inscripcion {
+      max-width: 900px;
+      margin: 22px auto 0;
+      color: var(--color-texto-secundario);
+      font-size: 13px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
     body { /* Estilos para body */
       min-width: 320px; /* Define el ancho minimo del elemento */
       background: /* Define el fondo del elemento */
@@ -934,6 +1005,15 @@
         grid-template-columns: 1fr; /* Define las columnas de la cuadricula */
       } /* Cierra el bloque CSS */
 
+      .rejilla-inscripcion,
+      .rejilla-ubicacion {
+        grid-template-columns: 1fr;
+      }
+
+      .tarjeta-ubicacion {
+        grid-column: auto;
+      }
+
       .tarjeta-deporte { /* Estilos para .tarjeta-deporte */
         min-height: auto; /* Define la altura minima del elemento */
       } /* Cierra el bloque CSS */
@@ -983,6 +1063,25 @@
 <body>
   {% include "_site_navigation.html" %}
 
+  <div id="banner-cookies" style="position: fixed; bottom: 0; left: 0; right: 0; background: #222; color: #fff; padding: 16px; display: none; justify-content: space-between; align-items: center; gap: 12px; z-index: 9999;">
+  <span>Usamos cookies para mejorar tu experiencia en este sitio.</span>
+  <button id="btn-aceptar-cookies" type="button" style="padding: 8px 16px; cursor: pointer;">Aceptar</button>
+</div>
+
+<script>
+  const banner = document.getElementById('banner-cookies');
+  const btnAceptar = document.getElementById('btn-aceptar-cookies');
+
+  if (!localStorage.getItem('cookiesAceptadas')) {
+    banner.style.display = 'flex';
+  }
+
+  btnAceptar.addEventListener('click', () => {
+    localStorage.setItem('cookiesAceptadas', 'true');
+    banner.style.display = 'none';
+  });
+</script>
+
   <!-- Portada con accesos a deportes y comunidad -->
   <div class="portada" id="inicio">
     <div>
@@ -990,7 +1089,7 @@
       <h1>El deporte nos une</h1>
       <p class="texto-portada">
         En Deportivo Tepalcates creemos que cada partido, entrenamiento y nuevo reto
-        es una oportunidad para crecer. Ven a compartir tu pasion por de deporte.
+        es una oportunidad para crecer. Ven a compartir tu pasión por el deporte.
       </p>
       <div class="fila-botones">
         <a class="boton" href="#deportes">Conoce los deportes</a>
@@ -1023,7 +1122,7 @@
     </div>
   </div>
 
-  <!-- Información sobre la comunidad del deportivo -->
+  <!-- Información sobre la comunidad del deportivo ---------------------------------------------------------------------------------------------------------------->
   <div class="seccion acerca">
     <div>
       <p class="etiqueta">Más que deporte</p>
@@ -1031,22 +1130,22 @@
       <p>
         El deporte ayuda a cuidar nuestra salud, descubrir nuevas habilidades y
         formar amistades. En Tepalcates queremos que todas las personas encuentren
-        un motivo para ponerse en movimiento y sentirse parte de un equipo, buscamos que todos
-        se integren de manera colaborativa.
+        un motivo para ponerse en movimiento y sentirse parte de un equipo.
+        Buscamos que todas las personas se integren de manera colaborativa.
       </p>
     </div>
     <div class="tarjeta-acerca">
       <strong>Pasión que se comparte</strong>
       <p>
         Ven con tus amigos, conoce a otras personas y disfruta de un ambiente
-        donde el esfuerzo, el respeto y la buena actitud siempre cuentan, reccuerda
-        que cada partido es un escalon mas al exito y ayuda a tu cuerpo a tener 
-        una buena salud cardiaca.
+        donde el esfuerzo, el respeto y la buena actitud siempre cuentan. Recuerda
+        que cada partido es un escalón más hacia el éxito y ayuda a cuidar la salud
+        de tu corazón.
       </p>
     </div>
   </div>
 
-  <!-- Deportes, características y equipo sugerido -->
+  <!-- Deportes, características y equipo sugerido ---------------------------------------------------------------------------------------------------------------->
   <div class="seccion-deportes" id="deportes">
     <div class="seccion">
       <div class="encabezado-seccion">
@@ -1066,7 +1165,7 @@
         </div>
         <div class="tarjeta-deporte">
           <img class="imagen-deporte" src="/static/basquet_info.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
-          <h3>Basquetbol</h3>
+          <h3>Básquetbol</h3>
           <p>
             Dos equipos de cinco jugadores compiten por anotar puntos encestando el balón en el aro rival, ubicado a 3.05 metros de altura.
             <br><strong>Se practica:</strong> bote, pases, tiros, defensa y colaboración con el equipo.
@@ -1088,12 +1187,12 @@
           <p>
             Es el desplazamiento en el agua mediante movimientos coordinados del cuerpo y distintas técnicas de nado.
             <br><strong>Se practica:</strong> respiración, coordinación, resistencia y control del cuerpo en el agua.
-            <br><strong>Equipo personal sugerido:</strong> traje de baño, gorra, goggles y toalla.
+            <br><strong>Equipo personal sugerido:</strong> traje de baño, gorra, lentes de natación y toalla.
           </p>
         </div>
         <div class="tarjeta-deporte">
           <img class="imagen-deporte" src="/static/kickboxing_info.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-          <h3>Kick-Boxing</h3>
+          <h3>Kickboxing</h3>
           <p>
             Deporte de contacto que combina técnicas de boxeo y patadas.
             <br><strong>Se trabaja:</strong> condición física, coordinación, técnica y disciplina.
@@ -1108,7 +1207,7 @@
             Disciplina de movimientos coordinados que puede practicarse en el suelo y en aparatos.
             <br><strong>Se trabaja:</strong> fuerza, flexibilidad, equilibrio y coordinación motriz.
             <br><strong>Grupos y edades indicados:</strong> grupos de 12; iniciación de 6 a 13 años y gimnasia mixta a partir de los 15.
-            <br><strong>Material:</strong> colchonetas, barras cimétricas, trampolines, muñequeras, magnesio y logas.
+            <br><strong>Material:</strong> colchonetas, barras de gimnasia, trampolines, muñequeras, magnesio y ropa deportiva.
             <br><strong>Importante:</strong> es una actividad de riesgo; sigue las indicaciones del personal y utiliza el equipo adecuado.
           </p>
         </div>
@@ -1177,8 +1276,61 @@
         </div>
       </div>
       <p class="nota-deportes">El equipo personal sugerido no reemplaza los requisitos del Deportivo. Confirma con el personal los horarios, edades y materiales vigentes antes de inscribirte.</p>
+      <p class="nota-deportes"><a class="boton boton-contorno" href="#inscripciones">Consulta la oferta y los requisitos de inscripción</a></p>
     </div>
   </div>
+
+  <section class="seccion-inscripcion" id="inscripciones">
+    <div class="seccion">
+      <div class="encabezado-seccion">
+        <p class="etiqueta">Información para tu visita</p>
+        <h2>Actividades e inscripciones</h2>
+        <p>El Complejo Deportivo El Tepalcate, también conocido como Deportivo Tepalcates, es un espacio deportivo y recreativo de Chimalhuacán coordinado con el IMCUFIDECh. Consulta la oferta, los documentos habituales y dónde pedir informes antes de acudir.</p>
+      </div>
+
+      <div class="rejilla-inscripcion">
+        <article class="tarjeta-inscripcion">
+          <h3>Oferta deportiva</h3>
+          <p>Además de fútbol y atletismo, se imparten clases gratuitas de:</p>
+          <ul>
+            <li>Boxeo, karate, taekwondo y luchas asociadas.</li>
+            <li>Lima Lama, kickboxing, sanda y wushu.</li>
+            <li>Halterofilia, básquetbol, voleibol y frontón.</li>
+          </ul>
+        </article>
+
+        <article class="tarjeta-inscripcion">
+          <h3>Cuándo y dónde inscribirte</h3>
+          <p>Los talleres individuales reciben a personas desde los 6 años.</p>
+          <p>Las inscripciones se abren durante los primeros 10 días de cada mes en la Dirección Operativa, ubicada en Calle Cajetito s/n.</p>
+          <p><strong>Atención:</strong> lunes a viernes, de 9:00 a 16:00; sábados, de 9:00 a 14:00.</p>
+        </article>
+
+        <article class="tarjeta-inscripcion">
+          <h3>Documentos habituales</h3>
+          <ul>
+            <li>Examen médico expedido por una dependencia de gobierno.</li>
+            <li>Acta de nacimiento y CURP.</li>
+            <li>Comprobante de domicilio.</li>
+            <li>Dos fotografías tamaño infantil.</li>
+            <li>Identificación oficial (INE) de la persona interesada o de su madre, padre o tutor si es menor de edad.</li>
+          </ul>
+          <p><strong>Deportes de contacto y natación:</strong> también pueden solicitar electrocardiograma y certificado podológico. Según la información compartida, el certificado médico general se tramita ahí sin cita, de 7:00 a 19:00, con un costo aproximado de $30 MXN.</p>
+        </article>
+
+        <article class="tarjeta-inscripcion tarjeta-ubicacion">
+          <h3>Ubicación, horario y contacto</h3>
+          <div class="rejilla-ubicacion">
+            <p><strong>Dirección:</strong> Calle Comalito, esquina con Avenida Arenal (también referida como calle Cajetito), colonia Nueva Tepalcates / Acuitlapilco, Chimalhuacán, Estado de México.</p>
+            <p><strong>Horario habitual:</strong> lunes a domingo, de 7:00 a 19:00. Algunas clases y talleres pueden tener horarios específicos.</p>
+            <p><strong>Informes:</strong> IMCUFIDECh, teléfono 5044-7448, o directamente en las oficinas administrativas del deportivo.</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="aviso-inscripcion">Los horarios, costos, actividades y documentos pueden cambiar. Confirma la información con el deportivo antes de tu visita.</p>
+    </div>
+  </section>
 
   <!-- Actividades y convivencia de la comunidad ------------------------------------------------------------------------------------------------------------->
   <div class="seccion comunidad" id="comunidad">
@@ -1236,7 +1388,7 @@
 
   <!-- Invitación para acercarse al deportivo -->
   <div class="seccion unete" id="contacto">
-    <p class="etiqueta">Tu proxima jugada comienza aqui</p>
+    <p class="etiqueta">Tu próxima jugada comienza aquí</p>
     <h2>¿Te unes al equipo?</h2>
     <p>
       Acércate al Deportivo Tepalcates para conocer más sobre las actividades y

@@ -1,10 +1,7 @@
-"""Aplicación web del deportivo: cuentas, formularios, perfiles y publicaciones."""
-
 import sqlite3  # Uso SQLite para guardar usuarios e invitaciones
 from contextlib import closing  # Cierro la conexión aunque ocurra un error
 from datetime import datetime, timedelta, timezone  # Uso para manejar fechas y vencimientos
 from hashlib import sha256  # Saco huellas seguras para los códigos
-import hmac  # Comparo tokens CSRF de forma segura
 import os  # Leo opciones de configuración del entorno
 from pathlib import Path  # Construye rutas de archivos compatibles con Windows
 import re  # Checo el formato básico del correo
@@ -31,7 +28,11 @@ from flask_login import (
     login_user,  # Guarda el inicio de sesión en la sesión del navegador
     logout_user,  # Cierra el inicio de sesión actual
 )
+from flask_wtf import CSRFProtect, FlaskForm
+from flask_wtf.csrf import generate_csrf
 from jinja2 import ChoiceLoader, FileSystemLoader  # Deja cargar el perfil desde usuario
+from wtforms import StringField, SubmitField, TextAreaField
+from wtforms.validators import DataRequired, Length, Optional
 from werkzeug.security import (  # Uso estas funciones para proteger contraseñas
     check_password_hash,  # Checo si la contraseña coincide
     generate_password_hash,  # Guardo la contraseña como un hash seguro
@@ -68,12 +69,30 @@ app.config.update(  # Dejo listas la base de datos y la seguridad de las sesione
     SESSION_COOKIE_HTTPONLY=True,  # Así evito que JavaScript lea la cookie de sesión
     SESSION_COOKIE_SAMESITE="Lax",  # Limito el envío de cookies desde otros sitios
     MAX_CONTENT_LENGTH=100 * 1024 * 1024,  # Limito cada envío a 100 MiB
+    WTF_CSRF_FIELD_NAME="token_formulario",
 )  # Aquí termina la configuración de Flask
+proteccion_formularios = CSRFProtect(app)
 administrador_sesiones = LoginManager()
 administrador_sesiones.init_app(app)  # Conecto Flask-Login con esta aplicación
 app.jinja_loader = ChoiceLoader(  # Busco plantillas en más de una carpeta
     [app.jinja_loader, FileSystemLoader(str(CARPETA_USUARIO))]  # Agrego la carpeta del perfil
 )  # Aquí termina la configuración de plantillas
+
+
+class FormularioResena(FlaskForm):
+    class Meta(FlaskForm.Meta):
+        csrf_field_name = "token_formulario"
+
+    nombre = StringField(
+        validators=[Optional(), Length(max=80)],
+    )
+    opinion = TextAreaField(
+        validators=[
+            DataRequired(message="Escribe tu opinión."),
+            Length(max=1000, message="La opinión no puede superar los 1000 caracteres."),
+        ],
+    )
+    publicar = SubmitField("Publicar")
 
 
 # Compatible con Flask-Login y las plantillas actuales
@@ -216,6 +235,13 @@ def iniciar_base_datos():  # Aquí armo las tablas y dejo lista la invitación i
                 created_at TEXT NOT NULL
             );
 
+            CREATE TABLE IF NOT EXISTS resenas (
+                id INTEGER PRIMARY KEY,
+                nombre TEXT NOT NULL,
+                opinion TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            );
+
             -- Acelera la búsqueda de publicaciones recientes de cada cuenta.
             CREATE INDEX IF NOT EXISTS publicaciones_usuario_fecha
                 ON publicaciones (user_id, created_at DESC);
@@ -304,18 +330,7 @@ def cargar_usuario_sesion():  # Migra sesiones anteriores y carga la cuenta
 
 
 def token_formulario():  # Saco o creo el token que protege los formularios
-    token = session.get("token_formulario")  # Busco el token actual de esta sesión
-    if token is None:  # Lo creo solo si todavía no existe
-        token = secrets.token_urlsafe(32)  # Genero un token aleatorio
-        session["token_formulario"] = token  # Lo guardo para revisar el formulario
-    return token  # Regresa el token a la plantilla
-
-
-def revisar_token_formulario():  # Checo que el formulario vino de esta sesión
-    token_esperado = session.get("token_formulario", "")  # Leo el token que quedó en la sesión
-    token_recibido = request.form.get("token_formulario", "")  # Leo el token que mandó el formulario
-    if not token_esperado or not hmac.compare_digest(token_esperado, token_recibido):  # No deja pasar tokens ausentes o incorrectos
-        abort(400, description="La sesión del formulario venció. Intenta de nuevo.")  # Paro la petición si el token no sirve
+    return generate_csrf()
 
 
 @app.errorhandler(413)
@@ -442,8 +457,6 @@ def administrar_eventos():
         return respuesta
 
     if request.method == "POST":
-        # Verifico el token antes de procesar los datos enviados por el formulario.
-        revisar_token_formulario()
         titulo = request.form.get("titulo", "").strip()
         descripcion = request.form.get("descripcion", "").strip()
         fecha = request.form.get("fecha", "").strip()
@@ -523,8 +536,6 @@ def eliminar_evento(evento_id):
     respuesta = exigir_admin()
     if respuesta is not None:
         return respuesta
-    revisar_token_formulario()
-
     with closing(conectar_base_datos()) as conexion:
         cursor = conexion.cursor()
         cursor.execute("DELETE FROM eventos WHERE id = ?", (evento_id,))
@@ -548,10 +559,10 @@ def croquis():  # Muestra el croquis y el mapa de ubicación
 def registro_deporte():  # Valido y guardo solicitudes para practicar un deporte
     deportes = (  # Esta es la lista de deportes que se pueden elegir
         "Fútbol",
-        "Basquetbol",
+        "Básquetbol",
         "Atletismo",
         "Natación",
-        "Kick-Boxing",
+        "Kickboxing",
         "Gimnasia",
         "Wushu",
         "Taekwondo",
@@ -562,7 +573,6 @@ def registro_deporte():  # Valido y guardo solicitudes para practicar un deporte
         "Voleibol",
     )
     if request.method == "POST":
-        revisar_token_formulario()  # Compruebo que el formulario venga de esta sesión
         nombre = request.form.get("nombre", "").strip()  # Leo el nombre y quito espacios exteriores
         correo = request.form.get("correo", "").strip().lower()  # Leo el correo y lo normalizo
         telefono = request.form.get("telefono", "").strip()  # Leo el número de teléfono
@@ -613,7 +623,6 @@ def registro_deporte():  # Valido y guardo solicitudes para practicar un deporte
 @app.route("/agendar-cita", methods=["GET", "POST"])  # Permito abrir y enviar el formulario de citas
 def agendar_cita():  # Valido y guardo solicitudes para agendar una cita
     if request.method == "POST":
-        revisar_token_formulario()  # Compruebo que el formulario pertenece a la sesión actual
         nombre = request.form.get("nombre", "").strip()  # Leo el nombre y quito espacios exteriores
         correo = request.form.get("correo", "").strip().lower()  # Leo el correo y lo normalizo
         telefono = request.form.get("telefono", "").strip()  # Leo el número de teléfono
@@ -680,6 +689,30 @@ def redirigir_ingles():  # Llevo a la página bilingüe con la ruta principal
     return redirect(url_for("ingles_espanol"))
 
 
+@app.route("/resenas", methods=["GET", "POST"])
+def resenas():
+    form = FormularioResena()
+    if form.validate_on_submit():
+        nombre = (form.nombre.data or "").strip() or "Anónimo"
+        opinion = form.opinion.data.strip()
+        with closing(conectar_base_datos()) as conexion:
+            conexion.execute(
+                "INSERT INTO resenas (nombre, opinion, created_at) VALUES (?, ?, ?)",
+                (nombre, opinion, hora_actual().isoformat(timespec="seconds")),
+            )
+            conexion.commit()
+        flash("Gracias por compartir tu opinión.", "exito")
+        return redirect(url_for("resenas"))
+
+    with closing(conectar_base_datos()) as conexion:
+        opiniones = conexion.execute(
+            """SELECT nombre, opinion, created_at
+               FROM resenas
+               ORDER BY created_at DESC, id DESC"""
+        ).fetchall()
+    return render_template("resenas.html", form=form, opiniones=opiniones)
+
+
 @app.route("/ingles/")
 def ingles_espanol():  # Muestro la página con información en inglés y español
     return send_from_directory(CARPETA_INGLES, "in_es.html")  # Sirvo el archivo HTML bilingüe
@@ -699,7 +732,6 @@ def registro():  # Aquí reviso y guardo las cuentas nuevas
     if request.method == "GET":  # Checo si solo se está abriendo la página
         return render_template("registrarse.html")  # Muestro el formulario de registro
 
-    revisar_token_formulario()  # Checo que el formulario pertenece a la sesión actual
     nombre = request.form.get("nombre", "").strip()  # Leo y limpio el nombre
     correo = request.form.get("correo", "").strip().lower()  # Leo el correo y lo dejo en minúsculas
     codigo_invitacion = request.form.get("codigo_invitacion", "").strip()  # Leo el código de invitación
@@ -792,7 +824,6 @@ def iniciar_sesion():  # Aquí reviso el inicio de sesión
     if request.method == "GET":  # Checo si se está abriendo el formulario
         return render_template("iniciar_sesion.html")  # Muestro el formulario de acceso
 
-    revisar_token_formulario()  # Checo el token de seguridad del formulario
     correo = request.form.get("correo", "").strip().lower()  # Leo el correo y lo dejo en minúsculas
     contrasena = request.form.get("contrasena", "")  # Leo la contraseña
     with closing(conectar_base_datos()) as conexion:  # Abro SQLite y se cierra al salir
@@ -823,7 +854,6 @@ def cerrar_sesion():  # Cierro la sesión activa
     if g.usuario is None:  # Checo que haya una persona conectada
         flash("Inicia sesión para continuar.", "error")  # Aviso que no hay sesión activa
         return redirect(url_for("iniciar_sesion"))  # Mando al formulario de acceso
-    revisar_token_formulario()  # Protejo el cierre contra envíos ajenos a la sesión
     logout_user()  # Cierro la sesión que estaba activa
     session.clear()  # Borra los datos de autenticación
     flash("Se cerró tu sesión.", "exito")  # Confirma el cierre de sesión
@@ -877,7 +907,6 @@ def editar_perfil():
         flash("Inicia sesión para editar tu perfil.", "error")  # Explico por qué no se puede continuar
         return redirect(url_for("iniciar_sesion"))  # Pido que inicie sesión
 
-    revisar_token_formulario()  # Compruebo que el formulario venga de esta sesión
     nombre = request.form.get("nombre", "").strip()  # Leo el nombre nuevo y quito espacios exteriores
     if not nombre or len(nombre) > 80:
         flash("Escribe un nombre de hasta 80 caracteres.", "error")  # Aviso si falta el nombre o es muy largo
@@ -954,7 +983,6 @@ def crear_publicacion():
         flash("Inicia sesión para publicar.", "error")  # Explico por qué no se puede continuar
         return redirect(url_for("iniciar_sesion"))  # Pido que inicie sesión
 
-    revisar_token_formulario()  # Compruebo que el formulario venga de esta sesión
     descripcion = request.form.get("descripcion", "").strip()  # Leo la descripción y quito espacios exteriores
     archivo = request.files.get("archivo")  # Leo la foto o el video opcional
     if len(descripcion) > 2000:
@@ -1011,7 +1039,6 @@ def eliminar_publicacion(publicacion_id):
         flash("Inicia sesión para eliminar una publicación.", "error")
         return redirect(url_for("iniciar_sesion"))
 
-    revisar_token_formulario()
     with closing(conectar_base_datos()) as conexion:
         cursor = conexion.cursor()
         # Limito la búsqueda al propietario para impedir borrar publicaciones ajenas.
@@ -1111,11 +1138,11 @@ def perfil():  # Muestro el perfil de la cuenta conectada
         publicaciones = cursor.fetchall()  # Guardo todas sus publicaciones, de la más nueva a la más antigua
         cursor.execute(
             """SELECT id, 'deporte' AS tipo, deporte AS detalle, comentario,
-                      created_at, estado, respuesta
+                      created_at, respuesta
                FROM registros WHERE user_id = ?
                UNION ALL
                SELECT id, 'cita' AS tipo, motivo AS detalle, '' AS comentario,
-                      created_at, estado, respuesta
+                      created_at, respuesta
                FROM agendacitas WHERE user_id = ?
                ORDER BY created_at DESC""",
             (g.usuario["id"], g.usuario["id"]),
@@ -1172,7 +1199,7 @@ def actualizar_solicitud(tipo, solicitud_id):
     respuesta = exigir_admin()
     if respuesta is not None:
         return respuesta
-    revisar_token_formulario()
+
 
     # Selecciono únicamente tablas conocidas; no uso directamente el valor de la URL en SQL.
     tablas_solicitudes = {"deporte": "registros", "cita": "agendacitas"}
@@ -1216,7 +1243,6 @@ def invitaciones_admin():  # Muestro la página o genero una invitación nueva
     fecha_vencimiento = None  # El vencimiento aparece hasta generar un código
 
     if request.method == "POST":  # Checo si se envió el formulario para crear código
-        revisar_token_formulario()  # Checo el token de seguridad del formulario
         codigo = crear_codigo_invitacion()  # Genero un código corto para una cuenta normal
         fecha = hora_actual()  # Saco la hora para registrar la invitación
         vencimiento = fecha + timedelta(days=7)  # Pongo el vencimiento dentro de siete días

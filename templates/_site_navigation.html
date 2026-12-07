@@ -32,10 +32,11 @@
   <ul class="opciones-menu">
     <li><a href="{{ url_for('croquis') }}" {% if request.endpoint == 'croquis' %}aria-current="page"{% endif %}>Croquis</a></li>
     <li><a href="{{ url_for('agendar_cita') }}" {% if request.endpoint == 'agendar_cita' %}aria-current="page"{% endif %}>Agendar citas</a></li>
-    <li><a href="{{ url_for('registro_deporte') }}" {% if request.endpoint == 'registro_deporte' %}aria-current="page"{% endif %}>Registrarme a un deporte</a></li>
+    <li><a href="{{ url_for('registro_deporte') }}" {% if request.endpoint == 'registro_deporte' %}aria-current="page"{% endif %}>Inscribirme a un deporte</a></li>
     <li><a href="{{ url_for('memorama') }}" {% if request.endpoint in ('memorama', 'archivo_memorama') %}aria-current="page"{% endif %}>Juego</a></li>
     <li><a href="{{ url_for('saber_mas') }}" {% if request.endpoint in ('saber_mas', 'archivo_saber_mas') %}aria-current="page"{% endif %}>Saber más</a></li>
     <li><a href="{{ url_for('videos') }}" {% if request.endpoint == 'videos' %}aria-current="page"{% endif %}>Videos</a></li>
+    <li><a href="{{ url_for('resenas') }}" {% if request.endpoint == 'resenas' %}aria-current="page"{% endif %}>Reseñas</a></li>
     <li><a href="{{ url_for('ingles_espanol') }}" {% if request.endpoint in ('ingles_espanol', 'archivo_ingles') %}aria-current="page"{% endif %}>Inglés</a></li>
   </ul>
   <!-- Este enlace muestra el nombre de la cuenta si inició sesión -->

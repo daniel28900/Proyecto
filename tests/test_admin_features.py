@@ -1,3 +1,4 @@
+import re
 import sqlite3
 import tempfile
 import unittest
@@ -16,10 +17,12 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):
         self.carpeta_subidas_anterior = modulo_aplicacion.CARPETA_SUBIDAS
         self.modo_pruebas_anterior = modulo_aplicacion.app.config.get("TESTING", False)
         self.clave_secreta_anterior = modulo_aplicacion.app.config["SECRET_KEY"]
+        self.csrf_habilitado_anterior = modulo_aplicacion.app.config.get("WTF_CSRF_ENABLED", True)
         modulo_aplicacion.app.config.update(
             RUTA_BASE_DATOS=str(Path(self.directorio_temporal.name) / "test.db"),
             SECRET_KEY="test-secret",
             TESTING=True,
+            WTF_CSRF_ENABLED=False,
         )
         modulo_aplicacion.CARPETA_SUBIDAS = Path(self.directorio_temporal.name) / "uploads"
         modulo_aplicacion.CARPETA_SUBIDAS.mkdir()
@@ -48,6 +51,7 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):
             RUTA_BASE_DATOS=self.ruta_base_datos_anterior,
             TESTING=self.modo_pruebas_anterior,
             SECRET_KEY=self.clave_secreta_anterior,
+            WTF_CSRF_ENABLED=self.csrf_habilitado_anterior,
         )
         modulo_aplicacion.CARPETA_SUBIDAS = self.carpeta_subidas_anterior
         self.directorio_temporal.cleanup()
@@ -58,6 +62,73 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):
             sesion["user_id"] = usuario_id
             sesion["token_formulario"] = "token-de-prueba"
         return cliente
+
+    def test_pagina_principal_muestra_informacion_de_inscripcion_y_ubicacion(self):
+        respuesta = modulo_aplicacion.app.test_client().get("/")
+
+        self.assertEqual(respuesta.status_code, 200)
+        for texto in (
+            "Actividades e inscripciones",
+            "primeros 10 días de cada mes",
+            "Documentos habituales",
+            "Calle Comalito",
+            "5044-7448",
+        ):
+            with self.subTest(texto=texto):
+                self.assertIn(texto.encode("utf-8"), respuesta.data)
+
+    def test_resenas_solicitan_csrf_y_guardan_opiniones_anonimas(self):
+        modulo_aplicacion.app.config["WTF_CSRF_ENABLED"] = True
+        cliente = modulo_aplicacion.app.test_client()
+        sin_token = cliente.post(
+            "/resenas",
+            data={"nombre": "", "opinion": "Me gustó mucho."},
+        )
+        self.assertEqual(sin_token.status_code, 400)
+
+        formulario = cliente.get("/resenas")
+        self.assertEqual(formulario.status_code, 200)
+        token = re.search(
+            rb'name="token_formulario" type="hidden" value="([^"]+)"',
+            formulario.data,
+        )
+        self.assertIsNotNone(token)
+        token_formulario = token.group(1).decode()
+        for opinion_invalida, error_esperado in (
+            ("   ", "Escribe tu opinión."),
+            ("a" * 1001, "La opinión no puede superar los 1000 caracteres."),
+        ):
+            with self.subTest(opinion=opinion_invalida[:10]):
+                respuesta_invalida = cliente.post(
+                    "/resenas",
+                    data={
+                        "token_formulario": token_formulario,
+                        "nombre": "",
+                        "opinion": opinion_invalida,
+                    },
+                )
+                self.assertEqual(respuesta_invalida.status_code, 200)
+                self.assertIn(error_esperado.encode("utf-8"), respuesta_invalida.data)
+
+        respuesta = cliente.post(
+            "/resenas",
+            data={
+                "token_formulario": token_formulario,
+                "nombre": "",
+                "opinion": "Me gustó mucho.",
+            },
+            follow_redirects=True,
+        )
+
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertIn("Anónimo".encode("utf-8"), respuesta.data)
+        self.assertIn("Me gustó mucho.".encode("utf-8"), respuesta.data)
+        with closing(modulo_aplicacion.conectar_base_datos()) as conexion:
+            resena = conexion.execute(
+                "SELECT nombre, opinion FROM resenas"
+            ).fetchone()
+        self.assertEqual(resena["nombre"], "Anónimo")
+        self.assertEqual(resena["opinion"], "Me gustó mucho.")
 
     def test_admin_publica_eventos_y_solo_admin_puede_administrarlos(self):
         cliente_admin = self.cliente_para(self.id_administradora)
@@ -142,14 +213,17 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):
         self.assertEqual(respuesta_cita.status_code, 302)
         perfil = self.cliente_para(self.id_usuario).get("/perfil")
         self.assertEqual(perfil.status_code, 200)
-        self.assertIn(b"Aprobada", perfil.data)
+        self.assertIn(b"Mis solicitudes", perfil.data)
+        self.assertNotIn(b"Estado: Aprobada", perfil.data)
         self.assertIn(b"Trae tu comprobante de edad.", perfil.data)
-        self.assertIn(b"Denegada", perfil.data)
         self.assertIn(b"Elige otro horario disponible.", perfil.data)
         perfil_admin = cliente_admin.get("/perfil")
         self.assertEqual(perfil_admin.status_code, 200)
         panel_solicitudes = cliente_admin.get("/admin/solicitudes")
         self.assertEqual(panel_solicitudes.status_code, 200)
+        self.assertIn(b"<table>", panel_solicitudes.data)
+        self.assertIn(b"Inscripciones a deportes", panel_solicitudes.data)
+        self.assertIn(b"Estado y respuesta", panel_solicitudes.data)
         self.assertIn(b"Abrir correo para enviar", panel_solicitudes.data)
 
     def test_publicacion_solo_la_puede_eliminar_su_dueno_y_se_borra_su_video(self):

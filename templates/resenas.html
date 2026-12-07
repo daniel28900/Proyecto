@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comparte tu opinión sobre el Deportivo Tepalcates y consulta las reseñas publicadas.">
+  <title>Reseñas | Deportivo Tepalcates</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+  <style>
+    body {
+      margin: 0;
+      background: #0d1722;
+      color: #f2f7fa;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    main {
+      width: min(1050px, 94%);
+      margin: 42px auto 70px;
+    }
+
+    h1, h2 {
+      color: #34acd1;
+    }
+
+    .introduccion {
+      color: #c1d0dc;
+      line-height: 1.6;
+    }
+
+    .panel-resena {
+      max-width: 700px;
+      margin: 28px auto 42px;
+      padding: clamp(20px, 4vw, 34px);
+      border: 1px solid rgba(44, 130, 161, 0.3);
+      border-radius: 16px;
+      background: #152637;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.2);
+    }
+
+    .panel-resena form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .panel-resena label {
+      display: grid;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .panel-resena input,
+    .panel-resena textarea {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      border: 1px solid rgba(44, 130, 161, 0.45);
+      border-radius: 8px;
+      background: #0d1722;
+      color: #f2f7fa;
+      font: inherit;
+    }
+
+    .panel-resena textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .panel-resena input:focus-visible,
+    .panel-resena textarea:focus-visible {
+      outline: 2px solid #34acd1;
+      outline-offset: 2px;
+    }
+
+    .boton-publicar {
+      justify-self: start;
+      min-height: 44px;
+      padding: 10px 22px;
+      border: 0;
+      border-radius: 8px;
+      background: #267894;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .boton-publicar:hover {
+      background: #246f89;
+    }
+
+    .error-campo,
+    .aviso {
+      color: #ffd1c9;
+    }
+
+    .aviso {
+      padding: 12px 15px;
+      border-radius: 8px;
+      background: #1d3244;
+    }
+
+    .tabla-contenedor {
+      overflow-x: auto;
+      border: 1px solid rgba(44, 130, 161, 0.22);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 600px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 15px;
+      border-bottom: 1px solid rgba(44, 130, 161, 0.2);
+      vertical-align: top;
+    }
+
+    th {
+      background: #102638;
+      color: #34acd1;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(21, 38, 55, 0.72);
+    }
+
+    td.opinion {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    td time {
+      color: #c1d0dc;
+      white-space: nowrap;
+    }
+
+    .sin-opiniones {
+      padding: 22px;
+      border: 1px dashed rgba(44, 130, 161, 0.35);
+      border-radius: 12px;
+      color: #c1d0dc;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        margin-top: 28px;
+      }
+
+      th, td {
+        padding: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+  {% include "_site_navigation.html" %}
+  <main>
+    <h1>Reseñas del Deportivo</h1>
+    <p class="introduccion">Cuéntanos cómo ha sido tu experiencia. Puedes dejar tu opinión sin poner tu nombre.</p>
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% for categoria, mensaje in mensajes %}
+        <p class="aviso {{ categoria }}" role="status">{{ mensaje }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <section class="panel-resena" aria-labelledby="titulo-formulario-resena">
+      <h2 id="titulo-formulario-resena">Comparte tu opinión</h2>
+      <form method="post" action="{{ url_for('resenas') }}">
+        {{ form.hidden_tag() }}
+        <label for="nombre">Tu nombre (opcional)</label>
+        {{ form.nombre(id="nombre", placeholder="Anónimo", maxlength=80, autocomplete="name") }}
+        {% for error in form.nombre.errors %}
+          <span class="error-campo">{{ error }}</span>
+        {% endfor %}
+
+        <label for="opinion">Escribe tu opinión</label>
+        {{ form.opinion(id="opinion", rows=5, maxlength=1000) }}
+        {% for error in form.opinion.errors %}
+          <span class="error-campo">{{ error }}</span>
+        {% endfor %}
+
+        {{ form.publicar(class_="boton-publicar") }}
+      </form>
+    </section>
+
+    <section aria-labelledby="titulo-opiniones">
+      <h2 id="titulo-opiniones">Opiniones publicadas</h2>
+      {% if opiniones %}
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Nombre</th>
+                <th scope="col">Opinión</th>
+                <th scope="col">Fecha</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for opinion in opiniones %}
+                <tr>
+                  <td>{{ opinion["nombre"] }}</td>
+                  <td class="opinion">{{ opinion["opinion"] }}</td>
+                  <td><time datetime="{{ opinion['created_at'] }}">{{ opinion["created_at"][:10] }}</time></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="sin-opiniones">Todavía no hay opiniones publicadas. ¡Sé la primera persona en compartir la tuya!</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

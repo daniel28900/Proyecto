@@ -14,7 +14,7 @@
     }
 
     main {
-      width: min(1200px, 94%);
+      width: min(1440px, 96%);
       margin: 38px auto 70px;
     }
 
@@ -30,41 +30,76 @@
       background: #152637;
     }
 
+    .panel h2 {
+      margin-top: 0;
+    }
+
     .tabla-contenedor {
       overflow-x: auto;
+      border: 1px solid rgba(44, 130, 161, 0.18);
+      border-radius: 10px;
     }
 
     table {
       width: 100%;
+      min-width: 1180px;
+      table-layout: fixed;
       border-collapse: collapse;
       text-align: left;
     }
 
     th, td {
-      min-width: 120px;
-      padding: 13px;
+      padding: 15px;
       border-bottom: 1px solid rgba(44, 130, 161, 0.18);
       vertical-align: top;
     }
 
+    th:nth-child(1) { width: 20%; }
+    th:nth-child(2) { width: 21%; }
+    th:nth-child(3) { width: 14%; }
+    th:nth-child(4) { width: 45%; }
+
     th {
       color: #34acd1;
+      background: #102638;
+      font-size: 14px;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(13, 23, 34, 0.28);
     }
 
     td.contacto {
-      min-width: 190px;
+      overflow-wrap: anywhere;
     }
 
     td.detalle {
-      min-width: 200px;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
 
+    td.detalle strong {
+      display: inline-block;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow-wrap: normal;
+    }
+
+    td.detalle p {
+      margin: 10px 0 0;
+    }
+
+    td time {
+      display: inline-block;
+      min-width: 110px;
+      color: #c1d0dc;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
     .form-respuesta {
       display: grid;
-      min-width: 230px;
-      gap: 9px;
+      gap: 12px;
     }
 
     select, textarea {
@@ -79,7 +114,7 @@
     }
 
     textarea {
-      min-height: 92px;
+      min-height: 84px;
       resize: vertical;
     }
 
@@ -114,9 +149,19 @@
 
     .estado-actual {
       display: inline-block;
-      margin-bottom: 7px;
+      margin-bottom: 10px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(44, 130, 161, 0.16);
       color: #34acd1;
       font-weight: 700;
+    }
+
+    .nota-correo {
+      margin: 12px 0 8px;
+      color: #c1d0dc;
+      font-size: 13px;
+      line-height: 1.5;
     }
 
     @media (max-width: 680px) {
@@ -125,7 +170,7 @@
       }
 
       th, td {
-        padding: 10px;
+        padding: 12px;
       }
     }
   </style>
@@ -187,7 +232,7 @@
                       </label>
                       <button type="submit">Guardar respuesta</button>
                     </form>
-                    <p>Guarda primero los cambios; el correo incluirá el estado y comentario guardados.</p>
+                    <p class="nota-correo">Guarda primero los cambios; el correo incluirá el estado y el comentario guardados.</p>
                     <a class="enlace-correo" href="mailto:{{ solicitud['correo']|urlencode }}?subject={{ 'Respuesta a tu inscripción deportiva'|urlencode }}&amp;body={{ ('Estado: ' ~ (solicitud['estado']|capitalize) ~ '\n\n' ~ solicitud['respuesta'])|urlencode }}">Abrir correo para enviar</a>
                   </td>
                 </tr>
@@ -244,7 +289,7 @@
                       </label>
                       <button type="submit">Guardar respuesta</button>
                     </form>
-                    <p>Guarda primero los cambios; el correo incluirá el estado y comentario guardados.</p>
+                    <p class="nota-correo">Guarda primero los cambios; el correo incluirá el estado y el comentario guardados.</p>
                     <a class="enlace-correo" href="mailto:{{ solicitud['correo']|urlencode }}?subject={{ 'Respuesta a tu solicitud de cita'|urlencode }}&amp;body={{ ('Estado: ' ~ (solicitud['estado']|capitalize) ~ '\n\n' ~ solicitud['respuesta'])|urlencode }}">Abrir correo para enviar</a>
                   </td>
                 </tr>

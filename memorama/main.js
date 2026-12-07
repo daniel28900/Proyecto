@@ -10,6 +10,9 @@ let temporizadorIniciado = false;
 let segundosRestantes = 60;
 const duracionInicialSegundos = 60;
 let identificadorIntervaloTiempo = null;
+let identificadorVolteo = null;
+let entradaBloqueada = false;
+let juegoTerminado = false;
 
 // Preparo los sonidos que usa el juego
 const sonidoClic = new Audio('/memorama/sounds/click.wav');
@@ -80,6 +83,7 @@ function contarTiempo() {
         if (segundosRestantes <= 0) {
             clearInterval(identificadorIntervaloTiempo);
             identificadorIntervaloTiempo = null;
+            juegoTerminado = true;
             bloquearTarjetas();
             reproducirSonido(sonidoDerrota);
         }
@@ -89,6 +93,8 @@ function contarTiempo() {
 function reiniciarJuego() {
     clearInterval(identificadorIntervaloTiempo);
     identificadorIntervaloTiempo = null;
+    clearTimeout(identificadorVolteo);
+    identificadorVolteo = null;
 
     cantidadTarjetasDestapadas = 0;
     primeraTarjeta = null;
@@ -99,6 +105,8 @@ function reiniciarJuego() {
     cantidadAciertos = 0;
     temporizadorIniciado = false;
     segundosRestantes = duracionInicialSegundos;
+    entradaBloqueada = false;
+    juegoTerminado = false;
 
     mezclarImagenes();
     elementoMovimientos.innerHTML = "Movimientos: 0";
@@ -117,6 +125,7 @@ botonReiniciar.addEventListener("click", reiniciarJuego);
 
 // Muestro todas las tarjetas y las bloqueo al terminar el tiempo
 function bloquearTarjetas() {
+    entradaBloqueada = true;
     for (let indiceTarjeta = 0; indiceTarjeta <= 15; indiceTarjeta++) {
         const botonBloqueado = document.getElementById(`btn${indiceTarjeta}`);
         botonBloqueado.innerHTML = `<img src="/memorama/images/${imagenesDeTarjetas[indiceTarjeta]}" alt="">`;
@@ -127,6 +136,8 @@ function bloquearTarjetas() {
 
 // Volteo una tarjeta y reviso si forma pareja
 function destapar(indiceTarjeta) {
+    if (entradaBloqueada || juegoTerminado) return;
+
     sonidosHabilitados = true;
     reproducirSonido(sonidoClic);
 
@@ -163,6 +174,7 @@ function destapar(indiceTarjeta) {
             if (cantidadAciertos === 8) {
                 clearInterval(identificadorIntervaloTiempo);
                 identificadorIntervaloTiempo = null;
+                juegoTerminado = true;
                 elementoAciertos.innerHTML = `Aciertos: ${cantidadAciertos} 😎`;
                 elementoTiempo.innerHTML = `Excelente, solo tardaste ${duracionInicialSegundos - segundosRestantes} segundos`;
                 elementoMovimientos.innerHTML = `Movimientos: ${cantidadMovimientos} 😎`;
@@ -170,14 +182,21 @@ function destapar(indiceTarjeta) {
 
         } else {
             reproducirSonido(sonidoError);
-            setTimeout(() => {
-                primeraTarjeta.innerHTML = " ";
-                segundaTarjeta.innerHTML = " ";
-                primeraTarjeta.disabled = false;
-                segundaTarjeta.disabled = false;
+            entradaBloqueada = true;
+            identificadorVolteo = setTimeout(() => {
+                if (!juegoTerminado) {
+                    primeraTarjeta.innerHTML = " ";
+                    segundaTarjeta.innerHTML = " ";
+                    primeraTarjeta.disabled = false;
+                    segundaTarjeta.disabled = false;
+                    entradaBloqueada = false;
+                }
                 primeraTarjeta = null;
                 segundaTarjeta = null;
+                imagenPrimeraTarjeta = null;
+                imagenSegundaTarjeta = null;
                 cantidadTarjetasDestapadas = 0;
+                identificadorVolteo = null;
             }, 2000);
         }
     }
