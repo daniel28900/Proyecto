@@ -10,7 +10,7 @@ from pathlib import Path
 import app as modulo_aplicacion
 
 
-class PruebasFuncionesAdministrativas(unittest.TestCase):
+class PruebasFuncionesAdministrativas(unittest.TestCase):  # Agrupo pruebas de rutas y funciones administrativas
     def setUp(self):
         # Aíslo cada prueba en una base y carpeta temporales.
         self.directorio_temporal = tempfile.TemporaryDirectory()
@@ -44,6 +44,12 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):
                 (datetime.now().isoformat(timespec="seconds"),),
             )
             self.id_usuario = cursor.lastrowid
+            cursor.execute(
+                """INSERT INTO users (name, email, password_hash, role, created_at)
+                   VALUES ('Otra persona', 'otra@example.test', 'unused', 'user', ?)""",
+                (datetime.now().isoformat(timespec="seconds"),),
+            )
+            self.id_otra_persona = cursor.lastrowid
             conexion.commit()
 
     def tearDown(self):
@@ -58,12 +64,14 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):
         self.directorio_temporal.cleanup()
 
     def cliente_para(self, usuario_id):
+        # Creo un cliente de prueba con la sesión del usuario indicado.
         cliente = modulo_aplicacion.app.test_client()
         with cliente.session_transaction() as sesion:
             sesion["user_id"] = usuario_id
             sesion["token_formulario"] = "token-de-prueba"
         return cliente
 
+    # Compruebo que la portada incluya la información práctica para visitantes.
     def test_pagina_principal_muestra_informacion_de_inscripcion_y_ubicacion(self):
         respuesta = modulo_aplicacion.app.test_client().get("/")
 
@@ -78,6 +86,7 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):
             with self.subTest(texto=texto):
                 self.assertIn(texto.encode("utf-8"), respuesta.data)
 
+    # Verifico que los formularios rechacen nombres, correos y teléfonos inválidos.
     def test_solicitudes_rechazan_nombres_con_numeros_gmail_incorrecto_y_telefonos_con_letras(self):
         cliente = modulo_aplicacion.app.test_client()
         manana = (datetime.now().date() + timedelta(days=1)).isoformat()
@@ -177,6 +186,7 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):
                 0,
             )
 
+    # Confirmo que las inscripciones y citas válidas se guarden con sus datos.
     def test_solicitudes_validas_guardan_nombre_gmail_y_telefono(self):
         cliente = modulo_aplicacion.app.test_client()
         manana = (datetime.now().date() + timedelta(days=1)).isoformat()
@@ -220,6 +230,7 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):
             ("María López", "maria.lopez@gmail.com", "525512345678"),
         )
 
+    # Compruebo la validación del nombre tanto al crear cuenta como al editar perfil.
     def test_registro_y_perfil_rechazan_nombres_con_numeros(self):
         cliente = modulo_aplicacion.app.test_client()
         datos_registro = {
@@ -254,6 +265,7 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):
             ).fetchone()["name"]
         self.assertEqual(nombre_guardado, "Deportista")
 
+    # Verifico que la portada subida quede registrada y guardada en disco.
     def test_perfil_guarda_la_portada_con_su_variable_en_espanol(self):
         cliente = self.cliente_para(self.id_usuario)
         respuesta = cliente.post(
@@ -275,6 +287,7 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):
         self.assertIsNotNone(portada_guardada)
         self.assertTrue((modulo_aplicacion.CARPETA_SUBIDAS / portada_guardada).is_file())
 
+    # Compruebo la protección CSRF, la validación y el guardado anónimo de reseñas.
     def test_resenas_solicitan_csrf_y_guardan_opiniones_anonimas(self):
         modulo_aplicacion.app.config["WTF_CSRF_ENABLED"] = True
         cliente = modulo_aplicacion.app.test_client()
@@ -340,6 +353,7 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):
         self.assertEqual(resena["nombre"], "Anónimo")
         self.assertEqual(resena["opinion"], "Me gustó mucho.")
 
+    # Verifico que solo una administradora pueda publicar y borrar eventos.
     def test_admin_publica_eventos_y_solo_admin_puede_administrarlos(self):
         cliente_admin = self.cliente_para(self.id_administradora)
         fecha = (datetime.now().date() + timedelta(days=3)).isoformat()
@@ -376,6 +390,7 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):
         )
         self.assertNotIn(b"Torneo de prueba", cliente_admin.get("/").data)
 
+    # Compruebo que las respuestas administrativas aparezcan para quien solicitó.
     def test_admin_responde_solicitud_y_solicitante_la_ve_en_su_perfil(self):
         with closing(modulo_aplicacion.conectar_base_datos()) as conexion:
             cursor = conexion.cursor()
@@ -436,6 +451,7 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):
         self.assertIn(b"Estado y respuesta", panel_solicitudes.data)
         self.assertIn(b"Abrir correo para enviar", panel_solicitudes.data)
 
+    # Verifico que la página multimedia muestre fotos y videos, pero no texto solo.
     def test_pagina_videos_muestra_fotos_y_videos_de_la_comunidad(self):
         with closing(modulo_aplicacion.conectar_base_datos()) as conexion:
             conexion.executemany(
@@ -476,7 +492,11 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):
         self.assertIn(b"Foto de prueba", respuesta.data)
         self.assertIn(b"Video de prueba", respuesta.data)
         self.assertNotIn(b"Publicaci\xc3\xb3n solo de texto", respuesta.data)
+        self.assertNotIn(b"t7pJp6Z0yhU", respuesta.data)
+        self.assertNotIn(b"PGn7U8pl1Dw", respuesta.data)
+        self.assertNotIn(b"JAfAtZKKCCk", respuesta.data)
 
+    # Compruebo que otra cuenta normal no borre la publicación y que el dueño sí pueda.
     def test_publicacion_solo_la_puede_eliminar_su_dueno_y_se_borra_su_video(self):
         nombre_archivo = "video-prueba.mp4"
         ruta_archivo = modulo_aplicacion.CARPETA_SUBIDAS / nombre_archivo
@@ -501,8 +521,8 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):
         self.assertEqual(perfil_dueno.status_code, 200)
         self.assertIn(b"Eliminar", perfil_dueno.data)
 
-        cliente_admin = self.cliente_para(self.id_administradora)
-        respuesta_ajena = cliente_admin.post(
+        cliente_otra_persona = self.cliente_para(self.id_otra_persona)
+        respuesta_ajena = cliente_otra_persona.post(
             f"/perfil/publicaciones/{publicacion_id}/eliminar",
             data={"token_formulario": "token-de-prueba"},
         )
@@ -520,6 +540,49 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):
             self.cliente_para(self.id_administradora).get("/videos").data,
         )
 
+    # Verifico que administración pueda moderar y borrar medios de otras cuentas.
+    def test_admin_puede_borrar_publicacion_ajena_desde_videos(self):
+        nombre_archivo = "video-moderado.mp4"
+        ruta_archivo = modulo_aplicacion.CARPETA_SUBIDAS / nombre_archivo
+        ruta_archivo.write_bytes(b"contenido de prueba")
+        with closing(modulo_aplicacion.conectar_base_datos()) as conexion:
+            cursor = conexion.cursor()
+            cursor.execute(
+                """INSERT INTO publicaciones
+                   (user_id, descripcion, media_filename, media_type, created_at)
+                   VALUES (?, 'video para moderar', ?, 'video', ?)""",
+                (
+                    self.id_usuario,
+                    nombre_archivo,
+                    datetime.now().isoformat(timespec="seconds"),
+                ),
+            )
+            publicacion_id = cursor.lastrowid
+            conexion.commit()
+
+        cliente_admin = self.cliente_para(self.id_administradora)
+        pagina_videos = cliente_admin.get("/videos")
+        self.assertEqual(pagina_videos.status_code, 200)
+        self.assertIn(b"Eliminar publicaci\xc3\xb3n", pagina_videos.data)
+
+        respuesta = cliente_admin.post(
+            f"/perfil/publicaciones/{publicacion_id}/eliminar",
+            data={"token_formulario": "token-de-prueba", "origen": "videos"},
+        )
+
+        self.assertEqual(respuesta.status_code, 302)
+        self.assertEqual(respuesta.headers["Location"], "/videos")
+        self.assertFalse(ruta_archivo.exists())
+        self.assertNotIn(b"video para moderar", cliente_admin.get("/videos").data)
+        with closing(modulo_aplicacion.conectar_base_datos()) as conexion:
+            self.assertIsNone(
+                conexion.execute(
+                    "SELECT id FROM publicaciones WHERE id = ?",
+                    (publicacion_id,),
+                ).fetchone()
+            )
+
+    # Verifico que la inicialización agregue columnas a bases de datos antiguas.
     def test_iniciar_base_datos_migra_solicitudes_existentes(self):
         ruta_original = modulo_aplicacion.app.config["RUTA_BASE_DATOS"]
         ruta_migracion = Path(self.directorio_temporal.name) / "base-antigua.db"

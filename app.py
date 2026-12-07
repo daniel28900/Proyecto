@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone  # Uso para manejar fechas y 
 from hashlib import sha256  # Saco huellas seguras para los códigos
 import os  # Leo opciones de configuración del entorno
 from pathlib import Path  # Construye rutas de archivos compatibles con Windows
-import re  # Checo el formato básico del correo
+import re  # Checo el formato básico del correo y lo valide
 import secrets  # Genero tokens; aquí los uso para los códigos aleatorios
 import unicodedata  # Reconozco letras con acentos en los nombres
 import uuid  # Doy nombres únicos a los archivos que se suben
@@ -29,11 +29,11 @@ from flask_login import (
     login_user,  # Guarda el inicio de sesión en la sesión del navegador
     logout_user,  # Cierra el inicio de sesión actual
 )
-from flask_wtf import CSRFProtect, FlaskForm
-from flask_wtf.csrf import generate_csrf
+from flask_wtf import CSRFProtect, FlaskForm  # Protejo la app contra CSRF y creo formularios
+from flask_wtf.csrf import generate_csrf  # Genero un token CSRF cuando lo necesito manualmente
 from jinja2 import ChoiceLoader, FileSystemLoader  # Deja cargar el perfil desde usuario
-from wtforms import StringField, SubmitField, TextAreaField
-from wtforms.validators import DataRequired, Length, Optional, ValidationError
+from wtforms import StringField, SubmitField, TextAreaField  # Creo campos de texto y botones para los formularios
+from wtforms.validators import DataRequired, Length, Optional, ValidationError  # Valido campos y muestro errores
 from werkzeug.security import (  # Uso estas funciones para proteger contraseñas
     check_password_hash,  # Checo si la contraseña coincide
     generate_password_hash,  # Guardo la contraseña como un hash seguro
@@ -47,7 +47,9 @@ CARPETA_INGLES = Path(app.root_path) / "inglés_español"  # Guardo la carpeta b
 CARPETA_USUARIO = Path(app.root_path) / "usuario"  # Guardo la carpeta del perfil
 CARPETA_INSTANCIA = Path(app.instance_path)  # Pongo la carpeta de datos privados de Flask
 CARPETA_INSTANCIA.mkdir(parents=True, exist_ok=True)  # Armo esa carpeta si aún no existe
-CARPETA_SUBIDAS = CARPETA_INSTANCIA / "subidas"  # Guardo las fotos y videos fuera de la carpeta pública
+CARPETA_SUBIDAS = Path(
+    os.environ.get("UPLOADS_PATH") or str(CARPETA_INSTANCIA / "subidas")
+)  # Permito guardar fotos y videos en un volumen persistente
 CARPETA_SUBIDAS.mkdir(parents=True, exist_ok=True)  # Armo la carpeta de archivos subidos
 
 
@@ -70,59 +72,59 @@ app.config.update(  # Dejo listas la base de datos y la seguridad de las sesione
     SESSION_COOKIE_HTTPONLY=True,  # Así evito que JavaScript lea la cookie de sesión
     SESSION_COOKIE_SAMESITE="Lax",  # Limito el envío de cookies desde otros sitios
     MAX_CONTENT_LENGTH=100 * 1024 * 1024,  # Limito cada envío a 100 MiB
-    WTF_CSRF_FIELD_NAME="token_formulario",
+    WTF_CSRF_FIELD_NAME="token_formulario",  # Uso este nombre para el campo del token CSRF
 )  # Aquí termina la configuración de Flask
-proteccion_formularios = CSRFProtect(app)
-administrador_sesiones = LoginManager()
+proteccion_formularios = CSRFProtect(app)  # Exijo tokens CSRF en las peticiones que modifican datos
+administrador_sesiones = LoginManager()  # Preparo el administrador de sesiones de usuario
 administrador_sesiones.init_app(app)  # Conecto Flask-Login con esta aplicación
 app.jinja_loader = ChoiceLoader(  # Busco plantillas en más de una carpeta
     [app.jinja_loader, FileSystemLoader(str(CARPETA_USUARIO))]  # Agrego la carpeta del perfil
 )  # Aquí termina la configuración de plantillas
 
 
-def nombre_persona_valido(nombre, longitud_maxima):
-    nombre_limpio = nombre.strip()
-    caracteres_validos = all(
-        caracter.isalpha()
-        or unicodedata.category(caracter).startswith("M")
-        or caracter in " '-’."
-        for caracter in nombre_limpio
-    )
-    return (
-        bool(nombre_limpio)
-        and len(nombre_limpio) <= longitud_maxima
-        and any(caracter.isalpha() for caracter in nombre_limpio)
-        and caracteres_validos
-    )
+def nombre_persona_valido(nombre, longitud_maxima):  # Compruebo que el nombre contenga solo caracteres permitidos
+    nombre_limpio = nombre.strip()  # Quito espacios al inicio y al final
+    caracteres_validos = all(  # Reviso que cada carácter del nombre esté permitido
+        caracter.isalpha()  # Acepto letras, incluidas las de otros alfabetos
+        or unicodedata.category(caracter).startswith("M")  # Acepto marcas Unicode, como acentos combinados
+        or caracter in " '-’."  # Acepto espacios, apóstrofos, guiones y puntos
+        for caracter in nombre_limpio  # Aplico la comprobación a cada carácter del nombre
+    )  # El resultado es True solo si todos los caracteres pasan la revisión
+    return (  # Devuelvo si el nombre cumple todas las reglas
+        bool(nombre_limpio)  # Exijo que el nombre no esté vacío
+        and len(nombre_limpio) <= longitud_maxima  # Limito su longitud máxima
+        and any(caracter.isalpha() for caracter in nombre_limpio)  # Exijo que incluya al menos una letra
+        and caracteres_validos  # Confirmo que no contenga caracteres ajenos a los permitidos
+    )  # Aquí termina el resultado de la validación
 
 
-def correo_gmail_valido(correo):
+def correo_gmail_valido(correo):  # Acepto direcciones de Gmail con formato válido
     patron_gmail = (
         r"[a-z0-9]+(?:\.[a-z0-9]+)*(?:\+[a-z0-9][a-z0-9._-]*)?@gmail\.com"
     )
     return len(correo) <= 254 and re.fullmatch(patron_gmail, correo.lower()) is not None
 
 
-def telefono_valido(telefono):
+def telefono_valido(telefono):  # Compruebo que el teléfono tenga de 10 a 15 dígitos
     return re.fullmatch(r"[0-9]{10,15}", telefono) is not None
 
 
-class FormularioResena(FlaskForm):
-    class Meta(FlaskForm.Meta):
+class FormularioResena(FlaskForm):  # Defino los campos y validaciones del formulario de reseñas
+    class Meta(FlaskForm.Meta):  # Personalizo el nombre del campo CSRF para esta aplicación
         csrf_field_name = "token_formulario"
 
-    nombre = StringField(
+    nombre = StringField(  # El nombre es opcional; si se proporciona, tiene un límite de longitud
         validators=[Optional(), Length(max=80)],
     )
-    opinion = TextAreaField(
+    opinion = TextAreaField(  # Exijo una opinión y limito su longitud
         validators=[
             DataRequired(message="Escribe tu opinión."),
             Length(max=1000, message="La opinión no puede superar los 1000 caracteres."),
         ],
     )
-    publicar = SubmitField("Publicar")
+    publicar = SubmitField("Publicar")  # Agrego el botón que envía la reseña
 
-    def validate_nombre(self, campo):
+    def validate_nombre(self, campo):  # Aplico al nombre de la reseña las reglas del resto de la app
         if campo.data and campo.data.strip() and not nombre_persona_valido(campo.data, 80):
             raise ValidationError("El nombre solo puede incluir letras, espacios, puntos, guiones y apóstrofos.")
 
@@ -366,7 +368,7 @@ def token_formulario():  # Saco o creo el token que protege los formularios
 
 
 @app.errorhandler(413)
-def manejar_archivo_demasiado_grande(error):
+def manejar_archivo_demasiado_grande(error):  # Manejo las subidas que exceden el límite configurado
     # Regreso al perfil solo si el error ocurrió al crear una publicación.
     if request.endpoint == "crear_publicacion":
         flash("Archivo demasiado grande. El tamaño máximo es de 100 MB.", "error")
@@ -374,7 +376,7 @@ def manejar_archivo_demasiado_grande(error):
     return error  # Mantengo la respuesta normal para otros formularios demasiado grandes
 
 
-def validar_archivo_subido(archivo, categorias, limite_bytes):
+def validar_archivo_subido(archivo, categorias, limite_bytes):  # Compruebo extensión, contenido y tamaño del archivo
     # Un campo de archivo vacío es válido cuando el formulario no exige una imagen.
     if archivo is None or not archivo.filename:
         return None
@@ -417,14 +419,14 @@ def validar_archivo_subido(archivo, categorias, limite_bytes):
     return extension, tipo[0]  # Devuelvo la extensión y la categoría ya verificadas
 
 
-def guardar_archivo_subido(archivo, datos_archivo):
+def guardar_archivo_subido(archivo, datos_archivo):  # Guardo un archivo validado con un nombre generado por la app
     extension, _ = datos_archivo  # Uso la extensión validada, nunca el nombre que eligió la persona
     nombre_archivo = f"{uuid.uuid4().hex}{extension}"  # Creo un nombre aleatorio para evitar colisiones y rutas manipuladas
     archivo.save(CARPETA_SUBIDAS / nombre_archivo)  # Guardo el archivo en la carpeta privada de subidas
     return nombre_archivo  # Devuelvo el nombre que se guarda en SQLite
 
 
-def eliminar_archivo_subido(nombre_archivo):
+def eliminar_archivo_subido(nombre_archivo):  # Quito un archivo solo si su nombre no permite salir de la carpeta
     # Solo borro nombres simples dentro de la carpeta de subidas.
     if nombre_archivo and Path(nombre_archivo).name == nombre_archivo:
         ruta_archivo = CARPETA_SUBIDAS / nombre_archivo  # Armo la ruta completa del archivo
@@ -440,7 +442,7 @@ def datos_plantillas():  # Preparo datos comunes para el HTML
     }  # Aquí termina el contexto compartido
 
 
-def exigir_admin():
+def exigir_admin():  # Verifico que la cuenta actual tenga permisos de administración
     # Primero compruebo que exista una sesión y después que tenga permisos administrativos.
     if g.usuario is None:
         flash("Inicia sesión para continuar.", "error")
@@ -481,8 +483,8 @@ def principal():  # Pongo la página de inicio
     return render_template("principal.html", eventos=eventos)  # Muestro la plantilla principal
 
 
-@app.route("/admin/eventos", methods=["GET", "POST"])
-def administrar_eventos():
+@app.route("/admin/eventos", methods=["GET", "POST"])  # Permite consultar la agenda y publicar eventos
+def administrar_eventos():  # Permito a la administradora crear eventos y consultar la agenda
     # No permito consultar ni modificar la agenda sin una cuenta administradora.
     respuesta = exigir_admin()
     if respuesta is not None:
@@ -562,8 +564,8 @@ def administrar_eventos():
     )
 
 
-@app.route("/admin/eventos/<int:evento_id>/eliminar", methods=["POST"])
-def eliminar_evento(evento_id):
+@app.route("/admin/eventos/<int:evento_id>/eliminar", methods=["POST"])  # Recibe la solicitud para borrar un evento
+def eliminar_evento(evento_id):  # Elimino un evento seleccionado desde la administración
     # La ruta es exclusiva de administradores y requiere token contra envíos falsificados.
     respuesta = exigir_admin()
     if respuesta is not None:
@@ -714,13 +716,13 @@ def agendar_cita():  # Valido y guardo solicitudes para agendar una cita
     )  # Aquí termina la respuesta de la página
 
 
-@app.route("/ingles")
+@app.route("/ingles")  # Redirige desde la ruta corta de la sección bilingüe
 def redirigir_ingles():  # Llevo a la página bilingüe con la ruta principal
     return redirect(url_for("ingles_espanol"))
 
 
-@app.route("/resenas", methods=["GET", "POST"])
-def resenas():
+@app.route("/resenas", methods=["GET", "POST"])  # Muestra y recibe opiniones
+def resenas():  # Recibo reseñas y muestro las opiniones publicadas
     formulario = FormularioResena()
     if formulario.validate_on_submit():
         nombre = (formulario.nombre.data or "").strip() or "Anónimo"
@@ -743,12 +745,12 @@ def resenas():
     return render_template("resenas.html", formulario=formulario, opiniones=opiniones)
 
 
-@app.route("/ingles/")
+@app.route("/ingles/")  # Sirve la página bilingüe principal
 def ingles_espanol():  # Muestro la página con información en inglés y español
     return send_from_directory(CARPETA_INGLES, "in_es.html")  # Sirvo el archivo HTML bilingüe
 
 
-@app.route("/ingles/<path:nombre_archivo>")
+@app.route("/ingles/<path:nombre_archivo>")  # Sirve recursos de la sección bilingüe
 def archivo_ingles(nombre_archivo):  # Sirvo los audios y archivos de la página bilingüe
     return send_from_directory(CARPETA_INGLES, nombre_archivo)  # Sirvo el recurso pedido desde la carpeta de inglés
 
@@ -922,13 +924,13 @@ def archivo_saber_mas(nombre_archivo):  # Recibe el nombre del recurso solicitad
 
 
 @app.route("/subidas/<path:nombre_archivo>")  # Permito abrir archivos que ya se guardaron
-def archivo_subido(nombre_archivo):
+def archivo_subido(nombre_archivo):  # Entrego una imagen o video guardado para mostrarlo en la página
     # Entrego fotos o videos con el nombre guardado en la base de datos.
     return send_from_directory(CARPETA_SUBIDAS, nombre_archivo)  # Mantengo los archivos dentro de su carpeta segura
 
 
 @app.route("/perfil/editar", methods=["POST"])  # Recibo los cambios del nombre, foto y portada
-def editar_perfil():
+def editar_perfil():  # Actualizo los datos del perfil y reemplazo archivos si se subieron nuevos
     # Solo una persona con sesión iniciada puede cambiar su perfil.
     if g.usuario is None:
         flash("Inicia sesión para editar tu perfil.", "error")  # Explico por qué no se puede continuar
@@ -1004,7 +1006,7 @@ def editar_perfil():
 
 
 @app.route("/perfil/publicaciones", methods=["POST"])  # Recibo una publicación nueva
-def crear_publicacion():
+def crear_publicacion():  # Valido y guardo una publicación de texto, imagen o video
     # Solo las personas con sesión iniciada pueden publicar.
     if g.usuario is None:
         flash("Inicia sesión para publicar.", "error")  # Explico por qué no se puede continuar
@@ -1060,44 +1062,46 @@ def crear_publicacion():
     return redirect(url_for("perfil"))  # Vuelvo al perfil para mostrar la publicación nueva
 
 
-@app.route("/perfil/publicaciones/<int:publicacion_id>/eliminar", methods=["POST"])
-def eliminar_publicacion(publicacion_id):
+@app.route("/perfil/publicaciones/<int:publicacion_id>/eliminar", methods=["POST"])  # Recibe la eliminación de una publicación
+def eliminar_publicacion(publicacion_id):  # Borro una publicación y su archivo si pertenece a la cuenta actual
     if g.usuario is None:
         flash("Inicia sesión para eliminar una publicación.", "error")
         return redirect(url_for("iniciar_sesion"))
 
     with closing(conectar_base_datos()) as conexion:
         cursor = conexion.cursor()
-        # Limito la búsqueda al propietario para impedir borrar publicaciones ajenas.
+        # Permito borrar al dueño o a una administradora, pero no a otras cuentas.
         cursor.execute(
             """SELECT media_filename FROM publicaciones
-               WHERE id = ? AND user_id = ?""",
-            (publicacion_id, g.usuario["id"]),
+               WHERE id = ? AND (user_id = ? OR ? = 'admin')""",
+            (publicacion_id, g.usuario["id"], g.usuario["role"]),
         )
         publicacion = cursor.fetchone()
         if publicacion is None:
-            flash("No se encontró esa publicación en tu perfil.", "error")
+            flash("No se encontró esa publicación o no tienes permiso para borrarla.", "error")
             return redirect(url_for("perfil"))
 
         cursor.execute(
-            "DELETE FROM publicaciones WHERE id = ? AND user_id = ?",
-            (publicacion_id, g.usuario["id"]),
+            "DELETE FROM publicaciones WHERE id = ? AND (user_id = ? OR ? = 'admin')",
+            (publicacion_id, g.usuario["id"], g.usuario["role"]),
         )
         conexion.commit()
 
     # Borro el archivo solo después de confirmar el borrado de la publicación.
     eliminar_archivo_subido(publicacion["media_filename"])
     flash("La publicación se eliminó correctamente.", "exito")
+    if request.form.get("origen") == "videos":
+        return redirect(url_for("videos"))
     return redirect(url_for("perfil"))
 
 
-@app.route("/videos")  # Abro la página con videos de la comunidad y YouTube
-def videos():
+@app.route("/videos")  # Abro la página con las publicaciones multimedia de la comunidad
+def videos():  # Reúno las fotos y videos guardados en la base de datos
     # Reúno las fotos y los videos subidos por las cuentas de la comunidad.
     with closing(conectar_base_datos()) as conexion:
         cursor = conexion.cursor()  # Preparo la consulta de publicaciones
         cursor.execute(
-            """SELECT publicaciones.id, publicaciones.descripcion,
+            """SELECT publicaciones.id, publicaciones.user_id, publicaciones.descripcion,
                       publicaciones.media_filename, publicaciones.media_type,
                       publicaciones.created_at,
                       users.name
@@ -1108,25 +1112,9 @@ def videos():
         )
         publicaciones_comunidad = cursor.fetchall()  # Guardo las publicaciones con fotos o videos más recientes
 
-    # Muestro videos públicos relacionados con actividades del deportivo en YouTube.
-    videos_del_deportivo = (
-        {
-            "id": "t7pJp6Z0yhU",  # Identificador del video en YouTube
-            "titulo": "Deportivo Tepalcates: talleres, instalaciones y entrenamientos",  # Texto que aparece bajo el video
-        },
-        {
-            "id": "PGn7U8pl1Dw",  # Identificador del video de cachibol
-            "titulo": "Cachibol por las mañanas en el Deportivo Tepalcates",  # Descripción visible del video
-        },
-        {
-            "id": "JAfAtZKKCCk",  # Identificador de otro video de cachibol
-            "titulo": "Cachibol en el Deportivo Tepalcates, Chimalhuacán",  # Descripción visible del video
-        },
-    )
     return render_template(
         "videos.html",  # Abro la interfaz de videos y fotos
         publicaciones_comunidad=publicaciones_comunidad,  # Envío fotos y videos de la comunidad
-        videos_del_deportivo=videos_del_deportivo,  # Envío los videos seleccionados del deportivo
     )  # Aquí termina la respuesta de la página
 
 
@@ -1192,8 +1180,8 @@ def perfil():  # Muestro el perfil de la cuenta conectada
     )  # Aquí termina la respuesta del perfil
 
 
-@app.route("/admin/solicitudes")
-def administrar_solicitudes():
+@app.route("/admin/solicitudes")  # Abre el panel para revisar solicitudes
+def administrar_solicitudes():  # Muestro a la administradora las solicitudes de deporte y de cita
     # Solo una cuenta administradora puede revisar los registros recibidos.
     respuesta = exigir_admin()
     if respuesta is not None:
@@ -1221,8 +1209,8 @@ def administrar_solicitudes():
     )
 
 
-@app.route("/admin/solicitudes/<tipo>/<int:solicitud_id>", methods=["POST"])
-def actualizar_solicitud(tipo, solicitud_id):
+@app.route("/admin/solicitudes/<tipo>/<int:solicitud_id>", methods=["POST"])  # Recibe la respuesta administrativa
+def actualizar_solicitud(tipo, solicitud_id):  # Actualizo el estado y la respuesta de una solicitud
     # Protejo el cambio de estado y respuesta con permisos y token de formulario.
     respuesta = exigir_admin()
     if respuesta is not None:
@@ -1304,4 +1292,5 @@ iniciar_base_datos()  # Armo las tablas y, si hace falta, saco el primer código
 
 
 if __name__ == "__main__": 
-    app.run(debug=False)  # Inicio el servidor al ejecutar este archivo directamente
+    # Inicio el servidor únicamente cuando este archivo se ejecuta directamente.
+    app.run(debug=False)

@@ -72,6 +72,19 @@
       overflow-wrap: anywhere;
     }
 
+    .form-eliminar-publicacion {
+      margin-top: 14px;
+    }
+
+    .form-eliminar-publicacion button {
+      padding: 9px 13px;
+      border: 0;
+      border-radius: 7px;
+      background: #a3313b;
+      color: #fff;
+      cursor: pointer;
+    }
+
     .sin-publicaciones {
       grid-column: 1 / -1;
       padding: 30px;
@@ -92,7 +105,7 @@
   {% include "_site_navigation.html" %}
   <main>
     <h1>Publicaciones de Tepalcates</h1>
-    <p class="introduccion">Fotos y videos compartidos por la comunidad y momentos deportivos del Deportivo Tepalcates, Chimalhuacán.</p>
+    <p class="introduccion">Fotos y videos compartidos por la comunidad del Deportivo Tepalcates, Chimalhuacán.</p>
 
     <section aria-labelledby="videos-comunidad">
       <h2 id="videos-comunidad">Videos y fotos publicados</h2>
@@ -112,6 +125,13 @@
               {% if publicacion["descripcion"] %}
                 <p>{{ publicacion["descripcion"] }}</p>
               {% endif %}
+              {% if usuario_actual and (usuario_actual["role"] == "admin" or usuario_actual["id"] == publicacion["user_id"]) %}
+                <form class="form-eliminar-publicacion" method="post" action="{{ url_for('eliminar_publicacion', publicacion_id=publicacion['id']) }}" onsubmit="return confirm('¿Eliminar esta publicación? Esta acción no se puede deshacer.');">
+                  <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
+                  <input type="hidden" name="origen" value="videos">
+                  <button type="submit">Eliminar publicación</button>
+                </form>
+              {% endif %}
             </div>
           </article>
         {% else %}
@@ -120,25 +140,6 @@
       </div>
     </section>
 
-    <section aria-labelledby="videos-deportivos">
-      <h2 id="videos-deportivos">Videos del deportivo</h2>
-      <div class="rejilla-videos">
-        {% for video_del_deportivo in videos_del_deportivo %}
-          <article class="tarjeta-media">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/{{ video_del_deportivo['id'] }}"
-              title="{{ video_del_deportivo['titulo'] }}"
-              loading="lazy"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen></iframe>
-            <div class="detalle-media">
-              <h3>{{ video_del_deportivo["titulo"] }}</h3>
-            </div>
-          </article>
-        {% endfor %}
-      </div>
-    </section>
   </main>
 </body>
 </html>
