@@ -119,6 +119,13 @@
       color: #858b7d; /* Define el color del texto */
     } /* Cierra el bloque CSS */
 
+    .texto-ayuda {
+      display: block;
+      margin-top: 6px;
+      color: #586d7d;
+      font-size: 11px;
+    }
+
     .boton-crear-cuenta { /* Estilos para .boton-crear-cuenta */
       width: 100%; /* Define el ancho del elemento */
       min-height: 38px; /* Define la altura minima del elemento */
@@ -359,6 +366,7 @@
     }
   </style>
   <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+  <script src="{{ url_for('static', filename='form-validation.js') }}" defer></script>
 </head>
 <body>
   {% include "_site_navigation.html" %}
@@ -381,12 +389,13 @@
         <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
         <label class="campo-formulario">
           <span class="etiqueta-campo">Nombre</span>
-          <input type="text" name="nombre" placeholder="Tu nombre" autocomplete="name" maxlength="80" required>
+          <input type="text" name="nombre" placeholder="Tu nombre" autocomplete="name" maxlength="80" data-no-numeros required title="Escribe tu nombre sin números.">
         </label>
 
         <label class="campo-formulario">
           <span class="etiqueta-campo">Correo electrónico</span>
-          <input type="email" name="correo" placeholder="tu@correo.com" autocomplete="email" maxlength="254" required>
+          <input type="email" name="correo" placeholder="tu@gmail.com" autocomplete="email" maxlength="254" pattern="[^@]+@gmail[.]com" required title="Usa una dirección válida que termine en @gmail.com.">
+          <span class="texto-ayuda">Usa una dirección que termine en @gmail.com.</span>
         </label>
 
         <label class="campo-formulario">

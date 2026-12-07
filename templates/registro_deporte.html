@@ -14,7 +14,7 @@
     <div class="campos-formulario">
       <div class="campo">
         <label for="nombre">Nombre completo</label>
-        <input id="nombre" name="nombre" type="text" maxlength="100" autocomplete="name" required value="{{ request.form.get('nombre', '') }}">
+        <input id="nombre" name="nombre" type="text" maxlength="100" autocomplete="name" data-no-numeros required title="Escribe tu nombre sin números." value="{{ request.form.get('nombre', '') }}">
       </div>
       <div class="campo">
         <label for="edad">Edad</label>
@@ -23,11 +23,13 @@
       </div>
       <div class="campo">
         <label for="correo">Correo electrónico</label>
-        <input id="correo" name="correo" type="email" maxlength="254" autocomplete="email" required value="{{ request.form.get('correo', '') }}">
+        <input id="correo" name="correo" type="email" maxlength="254" autocomplete="email" pattern="[^@]+@gmail[.]com" required title="Usa una dirección válida que termine en @gmail.com." placeholder="tu@gmail.com" value="{{ request.form.get('correo', '') }}">
+        <p class="ayuda-campo">Debe ser una dirección que termine en @gmail.com.</p>
       </div>
       <div class="campo">
         <label for="telefono">Teléfono</label>
-        <input id="telefono" name="telefono" type="tel" maxlength="20" autocomplete="tel" required value="{{ request.form.get('telefono', '') }}">
+        <input id="telefono" name="telefono" type="tel" inputmode="numeric" minlength="10" maxlength="15" pattern="[0-9]{10,15}" autocomplete="tel" data-solo-digitos required title="Escribe de 10 a 15 dígitos, sin letras." value="{{ request.form.get('telefono', '') }}">
+        <p class="ayuda-campo">Solo números, de 10 a 15 dígitos.</p>
       </div>
       <div class="campo campo-completo">
         <label for="deporte">Deporte</label>

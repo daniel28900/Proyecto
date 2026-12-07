@@ -423,50 +423,51 @@
     }
 
     nav.pestanas-perfil {
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          align-items: stretch;
-          gap: 12px;
-          padding: 8px 0 12px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 12px;
+        padding: 8px 0 12px;
     }
 
     .pestanas-perfil button,
     .pestanas-perfil a {
         display: flex;
-          width: 100%;
-          min-width: 0;
-          min-height: 54px;
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        min-height: 54px;
         align-items: center;
         justify-content: center;
-          padding: 10px;
-          border: 1px solid rgba(44, 130, 161, 0.24);
-          border-radius: 10px;
-          background: #152637;
+        padding: 10px;
+        border: 1px solid rgba(44, 130, 161, 0.24);
+        border-radius: 10px;
+        background: #152637;
         color: #c1d0dc;
-          cursor: pointer;
-          transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+        cursor: pointer;
+        transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
 
     .pestanas-perfil a {
-          text-decoration: none;
+        text-decoration: none;
     }
 
     .pestanas-perfil button[aria-pressed="true"] {
-          border-color: #2c82a1;
-          border-bottom: 2px solid #34acd1;
-          background: rgba(44, 130, 161, 0.16);
+        border-color: #2c82a1;
+        border-bottom: 2px solid #34acd1;
+        background: rgba(44, 130, 161, 0.16);
     }
 
     .pestanas-perfil svg {
-          display: block;
-          flex: 0 0 22px;
+        display: block;
+        flex: 0 0 22px;
     }
 
     .pestanas-perfil a:hover,
     .pestanas-perfil a:focus-visible,
     .pestanas-perfil button:hover,
     .pestanas-perfil button:focus-visible {
-          border-color: #34acd1;
-          background: #1d3244;
+        border-color: #34acd1;
+        background: #1d3244;
         color: #34acd1;
     }
 
@@ -491,6 +492,7 @@
     }
   </style>
   <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+  <script src="{{ url_for('static', filename='form-validation.js') }}" defer></script>
 </head>
 <body>
   {% include "_site_navigation.html" %}
@@ -547,7 +549,7 @@
         <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
         <label>
           Nombre
-          <input type="text" name="nombre" maxlength="80" value="{{ usuario['name'] }}" required>
+          <input type="text" name="nombre" maxlength="80" value="{{ usuario['name'] }}" data-no-numeros required title="Escribe tu nombre sin números.">
         </label>
         <label>
           Foto de perfil

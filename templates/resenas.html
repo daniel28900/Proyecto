@@ -6,6 +6,7 @@
   <meta name="description" content="Comparte tu opinión sobre el Deportivo Tepalcates y consulta las reseñas publicadas.">
   <title>Reseñas | Deportivo Tepalcates</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+  <script src="{{ url_for('static', filename='form-validation.js') }}" defer></script>
   <style>
     body {
       margin: 0;
@@ -172,20 +173,20 @@
     <section class="panel-resena" aria-labelledby="titulo-formulario-resena">
       <h2 id="titulo-formulario-resena">Comparte tu opinión</h2>
       <form method="post" action="{{ url_for('resenas') }}">
-        {{ form.hidden_tag() }}
+        {{ formulario.hidden_tag() }}
         <label for="nombre">Tu nombre (opcional)</label>
-        {{ form.nombre(id="nombre", placeholder="Anónimo", maxlength=80, autocomplete="name") }}
-        {% for error in form.nombre.errors %}
+        {{ formulario.nombre(id="nombre", placeholder="Anónimo", maxlength=80, autocomplete="name", data_no_numeros="true", title="Escribe tu nombre sin números.") }}
+        {% for error in formulario.nombre.errors %}
           <span class="error-campo">{{ error }}</span>
         {% endfor %}
 
         <label for="opinion">Escribe tu opinión</label>
-        {{ form.opinion(id="opinion", rows=5, maxlength=1000) }}
-        {% for error in form.opinion.errors %}
+        {{ formulario.opinion(id="opinion", rows=5, maxlength=1000) }}
+        {% for error in formulario.opinion.errors %}
           <span class="error-campo">{{ error }}</span>
         {% endfor %}
 
-        {{ form.publicar(class_="boton-publicar") }}
+        {{ formulario.publicar(class_="boton-publicar") }}
       </form>
     </section>
 

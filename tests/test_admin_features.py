@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from contextlib import closing
 from datetime import datetime, timedelta
+from io import BytesIO
 from pathlib import Path
 
 import app as modulo_aplicacion
@@ -77,6 +78,203 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):
             with self.subTest(texto=texto):
                 self.assertIn(texto.encode("utf-8"), respuesta.data)
 
+    def test_solicitudes_rechazan_nombres_con_numeros_gmail_incorrecto_y_telefonos_con_letras(self):
+        cliente = modulo_aplicacion.app.test_client()
+        manana = (datetime.now().date() + timedelta(days=1)).isoformat()
+        formulario_deporte = cliente.get("/registro-deporte")
+        formulario_cita = cliente.get("/agendar-cita")
+        self.assertIn(b"data-no-numeros", formulario_deporte.data)
+        self.assertIn(b"data-solo-digitos", formulario_deporte.data)
+        self.assertIn(b"pattern=\"[^@]+@gmail[.]com\"", formulario_deporte.data)
+        self.assertIn(b"data-no-numeros", formulario_cita.data)
+        self.assertIn(b"data-solo-digitos", formulario_cita.data)
+
+        solicitudes_invalidas = (
+            (
+                "/registro-deporte",
+                {
+                    "nombre": "Ana2 Pérez",
+                    "correo": "ana@gmail.com",
+                    "telefono": "5512345678",
+                    "edad": "20",
+                    "deporte": "Fútbol",
+                },
+                "sin números",
+            ),
+            (
+                "/registro-deporte",
+                {
+                    "nombre": "Ana Pérez",
+                    "correo": "ana@example.com",
+                    "telefono": "5512345678",
+                    "edad": "20",
+                    "deporte": "Fútbol",
+                },
+                "@gmail.com",
+            ),
+            (
+                "/registro-deporte",
+                {
+                    "nombre": "Ana Pérez",
+                    "correo": "ana@gmail.com",
+                    "telefono": "55ABC45678",
+                    "edad": "20",
+                    "deporte": "Fútbol",
+                },
+                "sin letras",
+            ),
+            (
+                "/agendar-cita",
+                {
+                    "nombre": "Ana2 Pérez",
+                    "correo": "ana@gmail.com",
+                    "telefono": "5512345678",
+                    "fecha": manana,
+                    "hora": "12:00",
+                    "motivo": "Información",
+                },
+                "sin números",
+            ),
+            (
+                "/agendar-cita",
+                {
+                    "nombre": "Ana Pérez",
+                    "correo": "ana@example.com",
+                    "telefono": "5512345678",
+                    "fecha": manana,
+                    "hora": "12:00",
+                    "motivo": "Información",
+                },
+                "@gmail.com",
+            ),
+            (
+                "/agendar-cita",
+                {
+                    "nombre": "Ana Pérez",
+                    "correo": "ana@gmail.com",
+                    "telefono": "55ABC45678",
+                    "fecha": manana,
+                    "hora": "12:00",
+                    "motivo": "Información",
+                },
+                "sin letras",
+            ),
+        )
+
+        for ruta, datos, error_esperado in solicitudes_invalidas:
+            with self.subTest(ruta=ruta, error=error_esperado):
+                respuesta = cliente.post(ruta, data=datos)
+                self.assertEqual(respuesta.status_code, 200)
+                self.assertIn(error_esperado.encode("utf-8"), respuesta.data)
+
+        with closing(modulo_aplicacion.conectar_base_datos()) as conexion:
+            self.assertEqual(
+                conexion.execute("SELECT COUNT(*) FROM registros").fetchone()[0],
+                0,
+            )
+            self.assertEqual(
+                conexion.execute("SELECT COUNT(*) FROM agendacitas").fetchone()[0],
+                0,
+            )
+
+    def test_solicitudes_validas_guardan_nombre_gmail_y_telefono(self):
+        cliente = modulo_aplicacion.app.test_client()
+        manana = (datetime.now().date() + timedelta(days=1)).isoformat()
+        respuesta_deporte = cliente.post(
+            "/registro-deporte",
+            data={
+                "nombre": "José Pérez",
+                "correo": "jose.perez+deporte@gmail.com",
+                "telefono": "5512345678",
+                "edad": "20",
+                "deporte": "Fútbol",
+            },
+        )
+        respuesta_cita = cliente.post(
+            "/agendar-cita",
+            data={
+                "nombre": "María López",
+                "correo": "maria.lopez@gmail.com",
+                "telefono": "525512345678",
+                "fecha": manana,
+                "hora": "12:00",
+                "motivo": "Información",
+            },
+        )
+
+        self.assertEqual(respuesta_deporte.status_code, 302)
+        self.assertEqual(respuesta_cita.status_code, 302)
+        with closing(modulo_aplicacion.conectar_base_datos()) as conexion:
+            inscripcion = conexion.execute(
+                "SELECT nombre, correo, telefono FROM registros"
+            ).fetchone()
+            cita = conexion.execute(
+                "SELECT nombre, correo, telefono FROM agendacitas"
+            ).fetchone()
+        self.assertEqual(
+            tuple(inscripcion),
+            ("José Pérez", "jose.perez+deporte@gmail.com", "5512345678"),
+        )
+        self.assertEqual(
+            tuple(cita),
+            ("María López", "maria.lopez@gmail.com", "525512345678"),
+        )
+
+    def test_registro_y_perfil_rechazan_nombres_con_numeros(self):
+        cliente = modulo_aplicacion.app.test_client()
+        datos_registro = {
+            "nombre": "Ana2 Pérez",
+            "correo": "ana@gmail.com",
+            "codigo_invitacion": "codigo-prueba",
+            "contrasena": "contrasena-segura",
+            "confirmar_contrasena": "contrasena-segura",
+        }
+        respuesta_registro = cliente.post("/registro", data=datos_registro)
+        self.assertEqual(respuesta_registro.status_code, 400)
+        self.assertIn("sin números".encode("utf-8"), respuesta_registro.data)
+        datos_registro["nombre"] = "Ana Pérez"
+        datos_registro["correo"] = "ana@example.com"
+        respuesta_correo = cliente.post("/registro", data=datos_registro)
+        self.assertEqual(respuesta_correo.status_code, 400)
+        self.assertIn("@gmail.com".encode("utf-8"), respuesta_correo.data)
+
+        cliente_perfil = self.cliente_para(self.id_usuario)
+        respuesta_perfil = cliente_perfil.post(
+            "/perfil/editar",
+            data={
+                "token_formulario": "token-de-prueba",
+                "nombre": "Deportista 2",
+            },
+        )
+        self.assertEqual(respuesta_perfil.status_code, 302)
+        with closing(modulo_aplicacion.conectar_base_datos()) as conexion:
+            nombre_guardado = conexion.execute(
+                "SELECT name FROM users WHERE id = ?",
+                (self.id_usuario,),
+            ).fetchone()["name"]
+        self.assertEqual(nombre_guardado, "Deportista")
+
+    def test_perfil_guarda_la_portada_con_su_variable_en_espanol(self):
+        cliente = self.cliente_para(self.id_usuario)
+        respuesta = cliente.post(
+            "/perfil/editar",
+            data={
+                "token_formulario": "token-de-prueba",
+                "nombre": "Deportista",
+                "banner": (BytesIO(b"\x89PNG\r\n\x1a\n"), "portada.png"),
+            },
+            content_type="multipart/form-data",
+        )
+
+        self.assertEqual(respuesta.status_code, 302)
+        with closing(modulo_aplicacion.conectar_base_datos()) as conexion:
+            portada_guardada = conexion.execute(
+                "SELECT banner_image FROM users WHERE id = ?",
+                (self.id_usuario,),
+            ).fetchone()["banner_image"]
+        self.assertIsNotNone(portada_guardada)
+        self.assertTrue((modulo_aplicacion.CARPETA_SUBIDAS / portada_guardada).is_file())
+
     def test_resenas_solicitan_csrf_y_guardan_opiniones_anonimas(self):
         modulo_aplicacion.app.config["WTF_CSRF_ENABLED"] = True
         cliente = modulo_aplicacion.app.test_client()
@@ -88,12 +286,24 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):
 
         formulario = cliente.get("/resenas")
         self.assertEqual(formulario.status_code, 200)
+        self.assertIn(b"data-no-numeros=\"true\"", formulario.data)
         token = re.search(
             rb'name="token_formulario" type="hidden" value="([^"]+)"',
             formulario.data,
         )
         self.assertIsNotNone(token)
         token_formulario = token.group(1).decode()
+        respuesta_nombre_invalido = cliente.post(
+            "/resenas",
+            data={
+                "token_formulario": token_formulario,
+                "nombre": "Persona3",
+                "opinion": "Buena experiencia.",
+            },
+        )
+        self.assertEqual(respuesta_nombre_invalido.status_code, 200)
+        self.assertIn("sin números".encode("utf-8"), respuesta_nombre_invalido.data)
+
         for opinion_invalida, error_esperado in (
             ("   ", "Escribe tu opinión."),
             ("a" * 1001, "La opinión no puede superar los 1000 caracteres."),
@@ -225,6 +435,47 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):
         self.assertIn(b"Inscripciones a deportes", panel_solicitudes.data)
         self.assertIn(b"Estado y respuesta", panel_solicitudes.data)
         self.assertIn(b"Abrir correo para enviar", panel_solicitudes.data)
+
+    def test_pagina_videos_muestra_fotos_y_videos_de_la_comunidad(self):
+        with closing(modulo_aplicacion.conectar_base_datos()) as conexion:
+            conexion.executemany(
+                """INSERT INTO publicaciones
+                   (user_id, descripcion, media_filename, media_type, created_at)
+                   VALUES (?, ?, ?, ?, ?)""",
+                (
+                    (
+                        self.id_usuario,
+                        "Foto de prueba",
+                        "foto-prueba.jpg",
+                        "imagen",
+                        "2026-12-06T10:00:00",
+                    ),
+                    (
+                        self.id_usuario,
+                        "Video de prueba",
+                        "video-prueba.mp4",
+                        "video",
+                        "2026-12-06T09:00:00",
+                    ),
+                    (
+                        self.id_usuario,
+                        "Publicación solo de texto",
+                        None,
+                        None,
+                        "2026-12-06T08:00:00",
+                    ),
+                ),
+            )
+            conexion.commit()
+
+        respuesta = modulo_aplicacion.app.test_client().get("/videos")
+
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertIn(b"/subidas/foto-prueba.jpg", respuesta.data)
+        self.assertIn(b"/subidas/video-prueba.mp4", respuesta.data)
+        self.assertIn(b"Foto de prueba", respuesta.data)
+        self.assertIn(b"Video de prueba", respuesta.data)
+        self.assertNotIn(b"Publicaci\xc3\xb3n solo de texto", respuesta.data)
 
     def test_publicacion_solo_la_puede_eliminar_su_dueno_y_se_borra_su_video(self):
         nombre_archivo = "video-prueba.mp4"

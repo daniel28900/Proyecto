@@ -38,15 +38,16 @@
       gap: 20px;
     }
 
-    .tarjeta-video {
+    .tarjeta-media {
       overflow: hidden;
       border: 1px solid rgba(44, 130, 161, 0.18);
       border-radius: 14px;
       background: #152637;
     }
 
-    .tarjeta-video video,
-    .tarjeta-video iframe {
+    .tarjeta-media img,
+    .tarjeta-media video,
+    .tarjeta-media iframe {
       display: block;
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -55,23 +56,23 @@
       object-fit: contain;
     }
 
-    .detalle-video {
+    .detalle-media {
       padding: 14px 16px 18px;
     }
 
-    .detalle-video h3,
-    .detalle-video p {
+    .detalle-media h3,
+    .detalle-media p {
       margin: 0;
     }
 
-    .detalle-video p {
+    .detalle-media p {
       margin-top: 7px;
       color: #c1d0dc;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
 
-    .sin-videos {
+    .sin-publicaciones {
       grid-column: 1 / -1;
       padding: 30px;
       border: 1px dashed rgba(44, 130, 161, 0.25);
@@ -91,26 +92,30 @@
   {% include "_site_navigation.html" %}
   <main>
     <h1>Publicaciones de Tepalcates</h1>
-    <p class="introduccion">Videos compartidos por la comunidad y momentos deportivos del Deportivo Tepalcates, Chimalhuacán.</p>
+    <p class="introduccion">Fotos y videos compartidos por la comunidad y momentos deportivos del Deportivo Tepalcates, Chimalhuacán.</p>
 
     <section aria-labelledby="videos-comunidad">
       <h2 id="videos-comunidad">Videos y fotos publicados</h2>
       <div class="rejilla-videos">
-        {% for video_publicado in videos_publicados %}
-          <article class="tarjeta-video">
-            <video controls preload="metadata" playsinline>
-              <source src="{{ url_for('archivo_subido', nombre_archivo=video_publicado['media_filename']) }}">
-              Tu navegador no puede reproducir este video.
-            </video>
-            <div class="detalle-video">
-              <h3>{{ video_publicado["name"] }}</h3>
-              {% if video_publicado["descripcion"] %}
-                <p>{{ video_publicado["descripcion"] }}</p>
+        {% for publicacion in publicaciones_comunidad %}
+          <article class="tarjeta-media">
+            {% if publicacion["media_type"] == "imagen" %}
+              <img src="{{ url_for('archivo_subido', nombre_archivo=publicacion['media_filename']) }}" alt="Foto publicada por {{ publicacion['name'] }}" loading="lazy">
+            {% elif publicacion["media_type"] == "video" %}
+              <video controls preload="metadata" playsinline>
+                <source src="{{ url_for('archivo_subido', nombre_archivo=publicacion['media_filename']) }}">
+                Tu navegador no puede reproducir este video.
+              </video>
+            {% endif %}
+            <div class="detalle-media">
+              <h3>{{ publicacion["name"] }}</h3>
+              {% if publicacion["descripcion"] %}
+                <p>{{ publicacion["descripcion"] }}</p>
               {% endif %}
             </div>
           </article>
         {% else %}
-          <p class="sin-videos">Todavía no hay videos publicados por la comunidad.</p>
+          <p class="sin-publicaciones">Todavía no hay fotos o videos publicados por la comunidad.</p>
         {% endfor %}
       </div>
     </section>
@@ -118,17 +123,17 @@
     <section aria-labelledby="videos-deportivos">
       <h2 id="videos-deportivos">Videos del deportivo</h2>
       <div class="rejilla-videos">
-        {% for video_youtube in videos_youtube %}
-          <article class="tarjeta-video">
+        {% for video_del_deportivo in videos_del_deportivo %}
+          <article class="tarjeta-media">
             <iframe
-              src="https://www.youtube-nocookie.com/embed/{{ video_youtube['id'] }}"
-              title="{{ video_youtube['titulo'] }}"
+              src="https://www.youtube-nocookie.com/embed/{{ video_del_deportivo['id'] }}"
+              title="{{ video_del_deportivo['titulo'] }}"
               loading="lazy"
               referrerpolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen></iframe>
-            <div class="detalle-video">
-              <h3>{{ video_youtube["titulo"] }}</h3>
+            <div class="detalle-media">
+              <h3>{{ video_del_deportivo["titulo"] }}</h3>
             </div>
           </article>
         {% endfor %}

@@ -6,6 +6,7 @@ import os  # Leo opciones de configuración del entorno
 from pathlib import Path  # Construye rutas de archivos compatibles con Windows
 import re  # Checo el formato básico del correo
 import secrets  # Genero tokens; aquí los uso para los códigos aleatorios
+import unicodedata  # Reconozco letras con acentos en los nombres
 import uuid  # Doy nombres únicos a los archivos que se suben
 
 from flask import (  # Uso varias herramientas de Flask para crear rutas y páginas
@@ -32,7 +33,7 @@ from flask_wtf import CSRFProtect, FlaskForm
 from flask_wtf.csrf import generate_csrf
 from jinja2 import ChoiceLoader, FileSystemLoader  # Deja cargar el perfil desde usuario
 from wtforms import StringField, SubmitField, TextAreaField
-from wtforms.validators import DataRequired, Length, Optional
+from wtforms.validators import DataRequired, Length, Optional, ValidationError
 from werkzeug.security import (  # Uso estas funciones para proteger contraseñas
     check_password_hash,  # Checo si la contraseña coincide
     generate_password_hash,  # Guardo la contraseña como un hash seguro
@@ -79,6 +80,33 @@ app.jinja_loader = ChoiceLoader(  # Busco plantillas en más de una carpeta
 )  # Aquí termina la configuración de plantillas
 
 
+def nombre_persona_valido(nombre, longitud_maxima):
+    nombre_limpio = nombre.strip()
+    caracteres_validos = all(
+        caracter.isalpha()
+        or unicodedata.category(caracter).startswith("M")
+        or caracter in " '-’."
+        for caracter in nombre_limpio
+    )
+    return (
+        bool(nombre_limpio)
+        and len(nombre_limpio) <= longitud_maxima
+        and any(caracter.isalpha() for caracter in nombre_limpio)
+        and caracteres_validos
+    )
+
+
+def correo_gmail_valido(correo):
+    patron_gmail = (
+        r"[a-z0-9]+(?:\.[a-z0-9]+)*(?:\+[a-z0-9][a-z0-9._-]*)?@gmail\.com"
+    )
+    return len(correo) <= 254 and re.fullmatch(patron_gmail, correo.lower()) is not None
+
+
+def telefono_valido(telefono):
+    return re.fullmatch(r"[0-9]{10,15}", telefono) is not None
+
+
 class FormularioResena(FlaskForm):
     class Meta(FlaskForm.Meta):
         csrf_field_name = "token_formulario"
@@ -94,14 +122,18 @@ class FormularioResena(FlaskForm):
     )
     publicar = SubmitField("Publicar")
 
+    def validate_nombre(self, campo):
+        if campo.data and campo.data.strip() and not nombre_persona_valido(campo.data, 80):
+            raise ValidationError("El nombre solo puede incluir letras, espacios, puntos, guiones y apóstrofos.")
+
 
 # Compatible con Flask-Login y las plantillas actuales
 class Usuario(UserMixin):
-    def __init__(self, id, name, email, role):  # Guardo los datos que identifican a la cuenta
-        self.id = id  # Guardo el número único de la cuenta
-        self.name = name  # Guardo el nombre que se muestra en el sitio
-        self.email = email  # Guardo el correo de la cuenta
-        self.role = role  # Guardo si la cuenta es administradora o usuaria
+    def __init__(self, identificador, nombre, correo, rol):  # Guardo los datos que identifican a la cuenta
+        self.id = identificador  # Guardo el número único de la cuenta
+        self.name = nombre  # Guardo el nombre que se muestra en el sitio
+        self.email = correo  # Guardo el correo de la cuenta
+        self.role = rol  # Guardo si la cuenta es administradora o usuaria
 
     def __getitem__(self, campo):  # Permito leer los datos como si fueran un diccionario
         return getattr(self, campo)  # Devuelvo el atributo que pidió la plantilla
@@ -579,15 +611,14 @@ def registro_deporte():  # Valido y guardo solicitudes para practicar un deporte
         edad_texto = request.form.get("edad", "").strip()  # Leo la edad como texto antes de convertirla
         deporte = request.form.get("deporte", "").strip()  # Leo el deporte que seleccionó la persona
         comentario = request.form.get("comentario", "").strip()  # Leo el comentario opcional
-        digitos_telefono = re.sub(r"\D", "", telefono)  # Cuento solo los números del teléfono
 
         # Reviso cada campo antes de guardar la inscripción.
-        if not nombre or len(nombre) > 100:
-            flash("Escribe tu nombre (máximo 100 caracteres).", "error")
-        elif len(correo) > 254 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", correo):
-            flash("Escribe un correo electrónico válido.", "error")
-        elif not re.fullmatch(r"[+\d\s()-]{10,20}", telefono) or not 10 <= len(digitos_telefono) <= 15:
-            flash("Escribe un teléfono válido con lada.", "error")
+        if not nombre_persona_valido(nombre, 100):
+            flash("Escribe un nombre de hasta 100 caracteres y sin números.", "error")
+        elif not correo_gmail_valido(correo):
+            flash("Usa un correo válido que termine en @gmail.com.", "error")
+        elif not telefono_valido(telefono):
+            flash("Escribe un teléfono de 10 a 15 dígitos, sin letras.", "error")
         elif edad_texto and (not edad_texto.isdigit() or not 3 <= int(edad_texto) <= 120):
             flash("La edad debe estar entre 3 y 120 años.", "error")
         elif deporte not in deportes:
@@ -629,7 +660,6 @@ def agendar_cita():  # Valido y guardo solicitudes para agendar una cita
         fecha = request.form.get("fecha", "").strip()  # Leo la fecha que seleccionó la persona
         hora = request.form.get("hora", "").strip()  # Leo la hora seleccionada
         motivo = request.form.get("motivo", "").strip()  # Leo el motivo de la cita
-        digitos_telefono = re.sub(r"\D", "", telefono)  # Cuento solo los números del teléfono
 
         # Convierto fecha y hora al tipo de dato que permite compararlas.
         try:
@@ -641,12 +671,12 @@ def agendar_cita():  # Valido y guardo solicitudes para agendar una cita
 
         ahora = datetime.now()  # Guardo la fecha y hora actuales para comprobar que la cita sea futura
         # Reviso los datos en orden y aviso cuál campo debe corregirse.
-        if not nombre or len(nombre) > 100:
-            flash("Escribe tu nombre (máximo 100 caracteres).", "error")
-        elif len(correo) > 254 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", correo):
-            flash("Escribe un correo electrónico válido.", "error")
-        elif not re.fullmatch(r"[+\d\s()-]{10,20}", telefono) or not 10 <= len(digitos_telefono) <= 15:
-            flash("Escribe un teléfono válido con lada.", "error")
+        if not nombre_persona_valido(nombre, 100):
+            flash("Escribe un nombre de hasta 100 caracteres y sin números.", "error")
+        elif not correo_gmail_valido(correo):
+            flash("Usa un correo válido que termine en @gmail.com.", "error")
+        elif not telefono_valido(telefono):
+            flash("Escribe un teléfono de 10 a 15 dígitos, sin letras.", "error")
         elif fecha_cita is None or hora_cita is None:
             flash("Selecciona una fecha y hora válidas.", "error")
         elif fecha_cita < ahora.date() or (
@@ -691,10 +721,10 @@ def redirigir_ingles():  # Llevo a la página bilingüe con la ruta principal
 
 @app.route("/resenas", methods=["GET", "POST"])
 def resenas():
-    form = FormularioResena()
-    if form.validate_on_submit():
-        nombre = (form.nombre.data or "").strip() or "Anónimo"
-        opinion = form.opinion.data.strip()
+    formulario = FormularioResena()
+    if formulario.validate_on_submit():
+        nombre = (formulario.nombre.data or "").strip() or "Anónimo"
+        opinion = formulario.opinion.data.strip()
         with closing(conectar_base_datos()) as conexion:
             conexion.execute(
                 "INSERT INTO resenas (nombre, opinion, created_at) VALUES (?, ?, ?)",
@@ -710,7 +740,7 @@ def resenas():
                FROM resenas
                ORDER BY created_at DESC, id DESC"""
         ).fetchall()
-    return render_template("resenas.html", form=form, opiniones=opiniones)
+    return render_template("resenas.html", formulario=formulario, opiniones=opiniones)
 
 
 @app.route("/ingles/")
@@ -738,13 +768,10 @@ def registro():  # Aquí reviso y guardo las cuentas nuevas
     contrasena = request.form.get("contrasena", "")  # Leo la contraseña
     confirmar_contrasena = request.form.get("confirmar_contrasena", "")  # Leo la confirmación de contraseña
 
-    if not nombre or len(nombre) > 80:  # No deja pasar nombres vacíos o muy largos
-        return error_registro("Escribe un nombre de hasta 80 caracteres.")  # Muestro el error del nombre
-    if (  # Aquí empieza la comprobación del formato del correo
-        len(correo) > 254  # No deja pasar correos demasiado largos
-        or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", correo)  # No deja pasar correos con formato incorrecto
-    ):  # Aquí termina la condición del correo
-        return error_registro("Escribe un correo electrónico válido.")  # Muestro el error del correo
+    if not nombre_persona_valido(nombre, 80):
+        return error_registro("Escribe un nombre de hasta 80 caracteres y sin números.")
+    if not correo_gmail_valido(correo):
+        return error_registro("Usa un correo válido que termine en @gmail.com.")
     if len(contrasena) < 10 or len(contrasena) > 128:  # Pongo un límite para la contraseña
         return error_registro("La contraseña debe tener entre 10 y 128 caracteres.")  # Aviso el límite requerido
     if contrasena != confirmar_contrasena:  # Checo que ambas contraseñas coincidan
@@ -908,16 +935,16 @@ def editar_perfil():
         return redirect(url_for("iniciar_sesion"))  # Pido que inicie sesión
 
     nombre = request.form.get("nombre", "").strip()  # Leo el nombre nuevo y quito espacios exteriores
-    if not nombre or len(nombre) > 80:
-        flash("Escribe un nombre de hasta 80 caracteres.", "error")  # Aviso si falta el nombre o es muy largo
+    if not nombre_persona_valido(nombre, 80):
+        flash("Escribe un nombre de hasta 80 caracteres y sin números.", "error")
         return redirect(url_for("perfil"))  # Regreso al perfil para que lo corrija
 
     foto = request.files.get("foto_perfil")  # Leo la nueva foto, si la persona eligió una
-    banner = request.files.get("banner")  # Leo la nueva portada, si la persona eligió una
+    portada = request.files.get("banner")  # Leo la nueva portada, si la persona eligió una
     try:
         # Acepto solo imágenes válidas y de hasta 12 MiB para cada parte del perfil.
         datos_foto = validar_archivo_subido(foto, {"imagen"}, 12 * 1024 * 1024)
-        datos_banner = validar_archivo_subido(banner, {"imagen"}, 12 * 1024 * 1024)
+        datos_portada = validar_archivo_subido(portada, {"imagen"}, 12 * 1024 * 1024)
     except ValueError as error:
         flash(str(error), "error")  # Muestro por qué el archivo no se puede usar
         return redirect(url_for("perfil"))  # Regreso al perfil sin cambiar los datos
@@ -925,8 +952,8 @@ def editar_perfil():
     archivos_nuevos = []  # Registro los archivos nuevos para guardarlos en SQLite y limpiar si hay un error
     if datos_foto:
         archivos_nuevos.append((foto, guardar_archivo_subido(foto, datos_foto)))  # Guardo la foto nueva con un nombre seguro
-    if datos_banner:
-        archivos_nuevos.append((banner, guardar_archivo_subido(banner, datos_banner)))  # Guardo la portada con un nombre seguro
+    if datos_portada:
+        archivos_nuevos.append((portada, guardar_archivo_subido(portada, datos_portada)))  # Guardo la portada con un nombre seguro
 
     try:
         # Actualizo el perfil y conservo la foto anterior si no se subió una nueva.
@@ -947,7 +974,7 @@ def editar_perfil():
                     next((nombre_archivo for archivo, nombre_archivo in archivos_nuevos
                           if archivo is foto), None),  # Guardo la foto nueva, o dejo la anterior si no se cambió
                     next((nombre_archivo for archivo, nombre_archivo in archivos_nuevos
-                          if archivo is banner), None),  # Guardo la portada nueva, o dejo la anterior
+                          if archivo is portada), None),  # Guardo la portada nueva, o dejo la anterior
                     g.usuario["id"],  # Limito el cambio a la cuenta que inició sesión
                 ),
             )
@@ -1066,22 +1093,23 @@ def eliminar_publicacion(publicacion_id):
 
 @app.route("/videos")  # Abro la página con videos de la comunidad y YouTube
 def videos():
-    # Reúno los videos subidos por las cuentas de la comunidad.
+    # Reúno las fotos y los videos subidos por las cuentas de la comunidad.
     with closing(conectar_base_datos()) as conexion:
-        cursor = conexion.cursor()  # Preparo la consulta de videos
+        cursor = conexion.cursor()  # Preparo la consulta de publicaciones
         cursor.execute(
             """SELECT publicaciones.id, publicaciones.descripcion,
-                      publicaciones.media_filename, publicaciones.created_at,
+                      publicaciones.media_filename, publicaciones.media_type,
+                      publicaciones.created_at,
                       users.name
                FROM publicaciones
                JOIN users ON users.id = publicaciones.user_id
-               WHERE publicaciones.media_type = 'video'
+               WHERE publicaciones.media_type IN ('imagen', 'video')
                ORDER BY publicaciones.created_at DESC"""
         )
-        videos_publicados = cursor.fetchall()  # Guardo todos los videos, empezando por los más recientes
+        publicaciones_comunidad = cursor.fetchall()  # Guardo las publicaciones con fotos o videos más recientes
 
     # Muestro videos públicos relacionados con actividades del deportivo en YouTube.
-    videos_youtube = (
+    videos_del_deportivo = (
         {
             "id": "t7pJp6Z0yhU",  # Identificador del video en YouTube
             "titulo": "Deportivo Tepalcates: talleres, instalaciones y entrenamientos",  # Texto que aparece bajo el video
@@ -1096,9 +1124,9 @@ def videos():
         },
     )
     return render_template(
-        "videos.html",  # Abro la interfaz de videos
-        videos_publicados=videos_publicados,  # Envío los videos que subieron las personas
-        videos_youtube=videos_youtube,  # Envío los videos seleccionados de YouTube
+        "videos.html",  # Abro la interfaz de videos y fotos
+        publicaciones_comunidad=publicaciones_comunidad,  # Envío fotos y videos de la comunidad
+        videos_del_deportivo=videos_del_deportivo,  # Envío los videos seleccionados del deportivo
     )  # Aquí termina la respuesta de la página
 
 

@@ -1069,16 +1069,16 @@
 </div>
 
 <script>
-  const banner = document.getElementById('banner-cookies');
-  const btnAceptar = document.getElementById('btn-aceptar-cookies');
+  const panelCookies = document.getElementById('banner-cookies');
+  const botonAceptarCookies = document.getElementById('btn-aceptar-cookies');
 
   if (!localStorage.getItem('cookiesAceptadas')) {
-    banner.style.display = 'flex';
+    panelCookies.style.display = 'flex';
   }
 
-  btnAceptar.addEventListener('click', () => {
+  botonAceptarCookies.addEventListener('click', () => {
     localStorage.setItem('cookiesAceptadas', 'true');
-    banner.style.display = 'none';
+    panelCookies.style.display = 'none';
   });
 </script>
 
