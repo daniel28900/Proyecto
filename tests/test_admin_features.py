@@ -451,7 +451,16 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):  # Agrupo pruebas de r
         self.assertIn(b"Estado y respuesta", panel_solicitudes.data)
         self.assertIn(b"Abrir correo para enviar", panel_solicitudes.data)
 
-    # Verifico que la página multimedia muestre fotos y videos, pero no texto solo.
+    # Verifico que sin publicaciones solo se vean los seis videos fijos de YouTube.
+    def test_pagina_videos_no_muestra_publicaciones_que_no_se_han_subido(self):
+        respuesta = modulo_aplicacion.app.test_client().get("/videos")
+
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertEqual(respuesta.data.count(b"youtube-nocookie.com/embed/"), 6)
+        self.assertIn("Todavía no hay fotos o videos publicados".encode("utf-8"), respuesta.data)
+        self.assertNotIn(b"/subidas/", respuesta.data)
+
+    # Verifico que la página multimedia muestre los seis videos y medios publicados.
     def test_pagina_videos_muestra_fotos_y_videos_de_la_comunidad(self):
         with closing(modulo_aplicacion.conectar_base_datos()) as conexion:
             conexion.executemany(
@@ -492,9 +501,17 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):  # Agrupo pruebas de r
         self.assertIn(b"Foto de prueba", respuesta.data)
         self.assertIn(b"Video de prueba", respuesta.data)
         self.assertNotIn(b"Publicaci\xc3\xb3n solo de texto", respuesta.data)
-        self.assertNotIn(b"t7pJp6Z0yhU", respuesta.data)
-        self.assertNotIn(b"PGn7U8pl1Dw", respuesta.data)
-        self.assertNotIn(b"JAfAtZKKCCk", respuesta.data)
+        self.assertEqual(respuesta.data.count(b"youtube-nocookie.com/embed/"), 6)
+        for id_video in (
+            b"RGwmITNn0VI",
+            b"bS8DnHFcLq4",
+            b"h7fiIfzfcfU",
+            b"JAfAtZKKCCk",
+            b"PGn7U8pl1Dw",
+            b"IKVLDM2Zej8",
+        ):
+            with self.subTest(id_video=id_video):
+                self.assertIn(id_video, respuesta.data)
 
     # Compruebo que otra cuenta normal no borre la publicación y que el dueño sí pueda.
     def test_publicacion_solo_la_puede_eliminar_su_dueno_y_se_borra_su_video(self):

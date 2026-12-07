@@ -105,7 +105,27 @@
   {% include "_site_navigation.html" %}
   <main>
     <h1>Publicaciones de Tepalcates</h1>
-    <p class="introduccion">Fotos y videos compartidos por la comunidad del Deportivo Tepalcates, Chimalhuacán.</p>
+    <p class="introduccion">Videos de YouTube del deportivo y fotos o videos publicados por la comunidad.</p>
+
+    <section aria-labelledby="videos-deportivos">
+      <h2 id="videos-deportivos">Videos de YouTube del Deportivo Tepalcates</h2>
+      <div class="rejilla-videos">
+        {% for video_del_deportivo in videos_del_deportivo %}
+          <article class="tarjeta-media">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/{{ video_del_deportivo['id'] }}"
+              title="{{ video_del_deportivo['titulo'] }}"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+            <div class="detalle-media">
+              <h3>{{ video_del_deportivo["titulo"] }}</h3>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
 
     <section aria-labelledby="videos-comunidad">
       <h2 id="videos-comunidad">Videos y fotos publicados</h2>

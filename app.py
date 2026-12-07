@@ -1112,9 +1112,38 @@ def videos():  # Reúno las fotos y videos guardados en la base de datos
         )
         publicaciones_comunidad = cursor.fetchall()  # Guardo las publicaciones con fotos o videos más recientes
 
+    # Mantengo una selección fija de videos de YouTube relacionados con Tepalcates.
+    videos_del_deportivo = (
+        {
+            "id": "RGwmITNn0VI",
+            "titulo": "Cachibol en el Deportivo Tepalcates",
+        },
+        {
+            "id": "bS8DnHFcLq4",
+            "titulo": "Cachibol durante la Semana del Deporte en Tepalcates",
+        },
+        {
+            "id": "h7fiIfzfcfU",
+            "titulo": "Cachibol con amigos en el Deportivo Tepalcates",
+        },
+        {
+            "id": "JAfAtZKKCCk",
+            "titulo": "Cachibol en Tepalcates, Chimalhuacán",
+        },
+        {
+            "id": "PGn7U8pl1Dw",
+            "titulo": "Cachibol por la mañana en Tepalcates",
+        },
+        {
+            "id": "IKVLDM2Zej8",
+            "titulo": "Cachibol en el Deportivo Tepalcates",
+        },
+    )
+
     return render_template(
         "videos.html",  # Abro la interfaz de videos y fotos
         publicaciones_comunidad=publicaciones_comunidad,  # Envío fotos y videos de la comunidad
+        videos_del_deportivo=videos_del_deportivo,  # Envío los seis videos seleccionados de YouTube
     )  # Aquí termina la respuesta de la página
 
 
