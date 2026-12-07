@@ -994,11 +994,15 @@
       } /* Cierra el bloque CSS */
 
       .carrusel-deportivo { /* Estilos para .carrusel-deportivo */
-        height: 320px; /* Define la altura del elemento */
+        height: clamp(220px, 56.25vw, 380px); /* Mantiene una proporción panorámica en teléfono */
+      } /* Cierra el bloque CSS */
+
+      .pista-carrusel { /* Ajusta el carrusel para mostrar una foto completa en móvil */
+        width: 1300%; /* Cada imagen ocupa todo el ancho visible */
       } /* Cierra el bloque CSS */
 
       .foto-carrusel { /* Estilos para .foto-carrusel */
-        object-fit: contain; /* Ajusta la imagen dentro de su espacio */
+        object-fit: cover; /* Aprovecha el ancho de la pantalla sin dejar franjas vacías */
       } /* Cierra el bloque CSS */
 
       .rejilla-deportes { /* Estilos para .rejilla-deportes */
@@ -1132,6 +1136,12 @@
         formar amistades. En Tepalcates queremos que todas las personas encuentren
         un motivo para ponerse en movimiento y sentirse parte de un equipo.
         Buscamos que todas las personas se integren de manera colaborativa.
+      </p>
+      <p>
+        La oferta deportiva que se presenta aquí incluye actividades de cancha,
+        natación, atletismo, gimnasia y artes marciales. Los grupos y requisitos
+        pueden cambiar; revisa la información de inscripción y confirma la
+        disponibilidad directamente con el deportivo.
       </p>
     </div>
     <div class="tarjeta-acerca">

@@ -258,6 +258,14 @@ def iniciar_base_datos():  # Aquí armo las tablas y dejo lista la invitación i
                 created_at TEXT NOT NULL -- Fecha y hora en que se publicó
             );
 
+            CREATE TABLE IF NOT EXISTS comentarios_videos (
+                id INTEGER PRIMARY KEY,
+                publicacion_id INTEGER NOT NULL REFERENCES publicaciones(id) ON DELETE CASCADE,
+                nombre TEXT NOT NULL,
+                comentario TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            );
+
             CREATE TABLE IF NOT EXISTS eventos (
                 id INTEGER PRIMARY KEY,
                 titulo TEXT NOT NULL,
@@ -279,6 +287,8 @@ def iniciar_base_datos():  # Aquí armo las tablas y dejo lista la invitación i
             -- Acelera la búsqueda de publicaciones recientes de cada cuenta.
             CREATE INDEX IF NOT EXISTS publicaciones_usuario_fecha
                 ON publicaciones (user_id, created_at DESC);
+            CREATE INDEX IF NOT EXISTS comentarios_video_fecha
+                ON comentarios_videos (publicacion_id, created_at, id);
             CREATE INDEX IF NOT EXISTS eventos_fecha_hora
                 ON eventos (fecha, hora);
             """  # Aquí termina el conjunto de instrucciones SQL
@@ -1111,6 +1121,24 @@ def videos():  # Reúno las fotos y videos guardados en la base de datos
                ORDER BY publicaciones.created_at DESC"""
         )
         publicaciones_comunidad = cursor.fetchall()  # Guardo las publicaciones con fotos o videos más recientes
+        videos_comunidad = [
+            publicacion
+            for publicacion in publicaciones_comunidad
+            if publicacion["media_type"] == "video"
+        ]
+        comentarios_por_video = {video["id"]: [] for video in videos_comunidad}
+        if comentarios_por_video:
+            ids_videos = tuple(comentarios_por_video)
+            marcadores = ", ".join("?" for _ in ids_videos)
+            cursor.execute(
+                f"""SELECT publicacion_id, nombre, comentario, created_at
+                    FROM comentarios_videos
+                    WHERE publicacion_id IN ({marcadores})
+                    ORDER BY created_at ASC, id ASC""",
+                ids_videos,
+            )
+            for comentario in cursor.fetchall():
+                comentarios_por_video[comentario["publicacion_id"]].append(comentario)
 
     # Mantengo una selección fija de videos de YouTube relacionados con Tepalcates.
     videos_del_deportivo = (
@@ -1144,7 +1172,51 @@ def videos():  # Reúno las fotos y videos guardados en la base de datos
         "videos.html",  # Abro la interfaz de videos y fotos
         publicaciones_comunidad=publicaciones_comunidad,  # Envío fotos y videos de la comunidad
         videos_del_deportivo=videos_del_deportivo,  # Envío los seis videos seleccionados de YouTube
+        comentarios_por_video=comentarios_por_video,
     )  # Aquí termina la respuesta de la página
+
+
+@app.route(
+    "/videos/publicaciones/<int:publicacion_id>/comentarios",
+    methods=["POST"],
+)
+def comentar_video(publicacion_id):
+    nombre = request.form.get("nombre", "").strip()
+    comentario = request.form.get("comentario", "").strip()
+
+    if not nombre or len(nombre) > 80 or not nombre_persona_valido(nombre, 80):
+        flash(
+            "Escribe un nombre válido de hasta 80 caracteres, usando letras y espacios.",
+            "error",
+        )
+        return redirect(url_for("videos", _anchor=f"publicacion-{publicacion_id}"))
+    if not comentario:
+        flash("Escribe un comentario antes de publicarlo.", "error")
+        return redirect(url_for("videos", _anchor=f"publicacion-{publicacion_id}"))
+    if len(comentario) > 1000:
+        flash("El comentario no puede tener más de 1000 caracteres.", "error")
+        return redirect(url_for("videos", _anchor=f"publicacion-{publicacion_id}"))
+
+    with closing(conectar_base_datos()) as conexion:
+        cursor = conexion.cursor()
+        cursor.execute(
+            "SELECT media_type FROM publicaciones WHERE id = ?",
+            (publicacion_id,),
+        )
+        publicacion = cursor.fetchone()
+        if publicacion is None or publicacion["media_type"] != "video":
+            abort(404)
+
+        cursor.execute(
+            """INSERT INTO comentarios_videos
+               (publicacion_id, nombre, comentario, created_at)
+               VALUES (?, ?, ?, ?)""",
+            (publicacion_id, nombre, comentario, hora_actual().isoformat(timespec="seconds")),
+        )
+        conexion.commit()
+
+    flash("Tu comentario se publicó correctamente.", "exito")
+    return redirect(url_for("videos", _anchor=f"publicacion-{publicacion_id}"))
 
 
 @app.route("/perfil")  # Deja abrir el perfil sin barra final

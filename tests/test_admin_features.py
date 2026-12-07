@@ -82,9 +82,12 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):  # Agrupo pruebas de r
             "Documentos habituales",
             "Calle Comalito",
             "5044-7448",
+            "natación, atletismo, gimnasia y artes marciales",
         ):
             with self.subTest(texto=texto):
                 self.assertIn(texto.encode("utf-8"), respuesta.data)
+        self.assertIn(b"width: 1300%", respuesta.data)
+        self.assertIn(b"height: clamp(220px, 56.25vw, 380px)", respuesta.data)
 
     # Verifico que los formularios rechacen nombres, correos y teléfonos inválidos.
     def test_solicitudes_rechazan_nombres_con_numeros_gmail_incorrecto_y_telefonos_con_letras(self):
@@ -512,6 +515,132 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):  # Agrupo pruebas de r
         ):
             with self.subTest(id_video=id_video):
                 self.assertIn(id_video, respuesta.data)
+
+    # Compruebo que visitantes puedan comentar videos y que el contenido se escape al mostrarse.
+    def test_visitantes_pueden_comentar_videos_con_csrf_y_sin_comentar_fotos(self):
+        with closing(modulo_aplicacion.conectar_base_datos()) as conexion:
+            cursor = conexion.cursor()
+            cursor.executemany(
+                """INSERT INTO publicaciones
+                   (user_id, descripcion, media_filename, media_type, created_at)
+                   VALUES (?, '', ?, ?, ?)""",
+                (
+                    (
+                        self.id_usuario,
+                        "video-comentarios.mp4",
+                        "video",
+                        "2026-12-06T09:00:00",
+                    ),
+                    (
+                        self.id_usuario,
+                        "foto-sin-comentarios.jpg",
+                        "imagen",
+                        "2026-12-06T08:00:00",
+                    ),
+                ),
+            )
+            conexion.commit()
+
+        modulo_aplicacion.app.config["WTF_CSRF_ENABLED"] = True
+        cliente = modulo_aplicacion.app.test_client()
+        sin_token = cliente.post(
+            "/videos/publicaciones/1/comentarios",
+            data={"nombre": "Visitante", "comentario": "Buen partido."},
+        )
+        self.assertEqual(sin_token.status_code, 400)
+
+        pagina = cliente.get("/videos")
+        token = re.search(
+            rb'name="token_formulario" value="([^"]+)"',
+            pagina.data,
+        )
+        self.assertIsNotNone(token)
+        token_formulario = token.group(1).decode()
+        respuesta = cliente.post(
+            "/videos/publicaciones/1/comentarios",
+            data={
+                "token_formulario": token_formulario,
+                "nombre": "Visitante",
+                "comentario": "<script>alert('x')</script>",
+            },
+            follow_redirects=True,
+        )
+
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertIn(b"Visitante", respuesta.data)
+        self.assertIn(b"&lt;script&gt;alert(&#39;x&#39;)&lt;/script&gt;", respuesta.data)
+        self.assertNotIn(b"<script>alert('x')</script>", respuesta.data)
+        self.assertEqual(respuesta.data.count(b'name="nombre"'), 1)
+        with closing(modulo_aplicacion.conectar_base_datos()) as conexion:
+            comentario = conexion.execute(
+                "SELECT nombre, comentario FROM comentarios_videos"
+            ).fetchone()
+        self.assertEqual(comentario["nombre"], "Visitante")
+        self.assertEqual(comentario["comentario"], "<script>alert('x')</script>")
+
+    # Compruebo los límites del comentario y que el borrado del video elimine sus comentarios.
+    def test_comentarios_validan_campos_y_se_eliminan_con_el_video(self):
+        with closing(modulo_aplicacion.conectar_base_datos()) as conexion:
+            cursor = conexion.cursor()
+            cursor.execute(
+                """INSERT INTO publicaciones
+                   (user_id, descripcion, media_filename, media_type, created_at)
+                   VALUES (?, '', 'video-cascada.mp4', 'video', ?)""",
+                (self.id_usuario, datetime.now().isoformat(timespec="seconds")),
+            )
+            publicacion_id = cursor.lastrowid
+            cursor.execute(
+                """INSERT INTO publicaciones
+                   (user_id, descripcion, media_filename, media_type, created_at)
+                   VALUES (?, '', 'foto-no-comentable.jpg', 'imagen', ?)""",
+                (self.id_usuario, datetime.now().isoformat(timespec="seconds")),
+            )
+            foto_id = cursor.lastrowid
+            conexion.commit()
+
+        cliente = modulo_aplicacion.app.test_client()
+        for datos in (
+            {"nombre": "Visitante", "comentario": "   "},
+            {"nombre": "Visitante", "comentario": "a" * 1001},
+            {"nombre": "Visitante2", "comentario": "Comentario"},
+            {"nombre": "", "comentario": "Comentario"},
+        ):
+            with self.subTest(datos=datos):
+                cliente.post(
+                    f"/videos/publicaciones/{publicacion_id}/comentarios",
+                    data=datos,
+                )
+        self.assertEqual(
+            cliente.post(
+                f"/videos/publicaciones/{foto_id}/comentarios",
+                data={"nombre": "Visitante", "comentario": "No corresponde."},
+            ).status_code,
+            404,
+        )
+        with closing(modulo_aplicacion.conectar_base_datos()) as conexion:
+            self.assertEqual(
+                conexion.execute("SELECT COUNT(*) FROM comentarios_videos").fetchone()[0],
+                0,
+            )
+
+        cliente_dueno = self.cliente_para(self.id_usuario)
+        cliente_dueno.post(
+            f"/videos/publicaciones/{publicacion_id}/comentarios",
+            data={
+                "token_formulario": "token-de-prueba",
+                "nombre": "Visitante",
+                "comentario": "Comentario persistido.",
+            },
+        )
+        cliente_dueno.post(
+            f"/perfil/publicaciones/{publicacion_id}/eliminar",
+            data={"token_formulario": "token-de-prueba"},
+        )
+        with closing(modulo_aplicacion.conectar_base_datos()) as conexion:
+            self.assertEqual(
+                conexion.execute("SELECT COUNT(*) FROM comentarios_videos").fetchone()[0],
+                0,
+            )
 
     # Compruebo que otra cuenta normal no borre la publicación y que el dueño sí pueda.
     def test_publicacion_solo_la_puede_eliminar_su_dueno_y_se_borra_su_video(self):
