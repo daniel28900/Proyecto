@@ -1383,7 +1383,18 @@
             </div>
             <span class="etiqueta-evento">Próximamente</span>
           </article>
-        {% else %}
+        {% endfor %}
+        {% for aviso in avisos_informativos %}
+          <article class="caja-evento">
+            <div>
+              <p class="fecha-evento">Información importante</p>
+              <h3>{{ aviso["titulo"] }}</h3>
+              <p>{{ aviso["descripcion"] }}</p>
+            </div>
+            <span class="etiqueta-evento">Aviso</span>
+          </article>
+        {% endfor %}
+        {% if not eventos and not avisos_informativos %}
           <article class="caja-evento">
             <div>
               <h3>Próximamente: encuentro deportivo</h3>
@@ -1391,7 +1402,7 @@
             </div>
             <span class="etiqueta-evento">¡Mantente al tanto!</span>
           </article>
-        {% endfor %}
+        {% endif %}
       </div>
     </div>
   </div>

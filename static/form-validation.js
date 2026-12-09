@@ -1,4 +1,5 @@
 function limpiarCamposValidados() {
+  // Corrijo los valores guardados por el navegador al volver a abrir un formulario.
   document.querySelectorAll("[data-no-numeros]").forEach((campo) => {
     campo.value = campo.value.replace(/[0-9]/g, "");
   });
@@ -8,6 +9,7 @@ function limpiarCamposValidados() {
   });
 }
 
+// Filtro los caracteres inválidos mientras la persona escribe.
 document.addEventListener("input", (evento) => {
   const campo = evento.target;
   if (!(campo instanceof HTMLInputElement)) {

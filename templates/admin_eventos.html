@@ -130,7 +130,7 @@
   {% include "_site_navigation.html" %}
   <main>
     <h1>Eventos y actividades</h1>
-    <p>Publica avisos con fecha, horario, lugar y descripción. Los próximos eventos aparecerán en la página principal.</p>
+    <p>Publica eventos y avisos informativos para que aparezcan en la página principal.</p>
 
     {% with mensajes = get_flashed_messages(with_categories=true) %}
       {% for categoria, mensaje in mensajes %}
@@ -164,6 +164,24 @@
         </label>
         <div class="campo-completo">
           <button type="submit">Publicar en la página principal</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-nueva-informacion">
+      <h2 id="titulo-nueva-informacion">Publicar información</h2>
+      <form class="form-evento" method="post" action="{{ url_for('publicar_informacion') }}">
+        <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
+        <label class="campo-completo">
+          Título
+          <input type="text" name="titulo_informacion" maxlength="120" required>
+        </label>
+        <label class="campo-completo">
+          Información
+          <textarea name="descripcion_informacion" maxlength="2000" required></textarea>
+        </label>
+        <div class="campo-completo">
+          <button type="submit">Publicar información en la página principal</button>
         </div>
       </form>
     </section>
@@ -205,6 +223,39 @@
         </div>
       {% else %}
         <p>Aún no hay eventos publicados.</p>
+      {% endif %}
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-informacion-publicada">
+      <h2 id="titulo-informacion-publicada">Información publicada</h2>
+      {% if avisos_informativos %}
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Título</th>
+                <th scope="col">Información</th>
+                <th scope="col">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for aviso in avisos_informativos %}
+                <tr>
+                  <td>{{ aviso["titulo"] }}</td>
+                  <td class="descripcion">{{ aviso["descripcion"] }}</td>
+                  <td>
+                    <form method="post" action="{{ url_for('eliminar_aviso_informativo', aviso_id=aviso['id']) }}" onsubmit="return confirm('¿Eliminar esta información de la página principal?');">
+                      <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
+                      <button class="boton-eliminar" type="submit">Eliminar</button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p>Aún no hay información publicada.</p>
       {% endif %}
     </section>
   </main>

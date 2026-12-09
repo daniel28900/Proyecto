@@ -327,9 +327,9 @@
         document.querySelectorAll(".boton-palabra").forEach((boton) => {
             // Preparo el archivo de audio que usa este botón
             const nombre = boton.dataset.sonido;
-            const audio = new Audio("sound/" + nombre + ".mp3");
-            audio.preload = "auto";
-            sonidos[nombre] = audio;
+            const sonido = new Audio("sound/" + nombre + ".mp3");
+            sonido.preload = "auto";
+            sonidos[nombre] = sonido;
 
             boton.addEventListener("click", () => {
                 // Detengo otros audios antes de reproducir esta palabra
@@ -338,7 +338,7 @@
                     sonido.currentTime = 0;
                 });
 
-                audio.play().catch(() => {});
+                sonido.play().catch(() => {});
             });
         });
 

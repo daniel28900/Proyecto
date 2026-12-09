@@ -275,6 +275,91 @@
       text-align: center; /* Alinea el texto */
     } /* Cierra el bloque CSS */
 
+    .seccion-nutricion {
+      background: linear-gradient(180deg, rgba(21, 38, 55, 0.82), rgba(13, 23, 34, 0.2));
+    }
+
+    .bloques-nutricion {
+      display: grid;
+      gap: 22px;
+    }
+
+    .bloque-nutricion {
+      padding: clamp(18px, 3vw, 28px);
+      border: 1px solid rgba(44, 130, 161, 0.2);
+      border-radius: 18px;
+      background: #152637;
+    }
+
+    .bloque-nutricion h3 {
+      margin: 0 0 12px;
+      color: #34acd1;
+      font-size: clamp(20px, 2.5vw, 26px);
+    }
+
+    .bloque-nutricion p,
+    .bloque-nutricion li {
+      color: #c1d0dc;
+    }
+
+    .bloque-nutricion p + h3 {
+      margin-top: 24px;
+    }
+
+    .lista-nutricion {
+      display: grid;
+      gap: 12px;
+      padding-left: 22px;
+    }
+
+    .tabla-nutricion-contenedor {
+      overflow-x: auto;
+      margin-top: 16px;
+      border: 1px solid rgba(44, 130, 161, 0.22);
+      border-radius: 12px;
+    }
+
+    .tabla-nutricion {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      color: #c1d0dc;
+      text-align: left;
+    }
+
+    .tabla-nutricion caption {
+      padding: 12px 14px;
+      color: #f2f7fa;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .tabla-nutricion th,
+    .tabla-nutricion td {
+      padding: 14px;
+      border-bottom: 1px solid rgba(44, 130, 161, 0.2);
+      vertical-align: top;
+    }
+
+    .tabla-nutricion th {
+      color: #34acd1;
+      background: rgba(44, 130, 161, 0.1);
+    }
+
+    .tabla-nutricion tbody tr:last-child th,
+    .tabla-nutricion tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .aviso-nutricion {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-left: 4px solid #34acd1;
+      border-radius: 0 12px 12px 0;
+      background: rgba(44, 130, 161, 0.1);
+      color: #c1d0dc;
+    }
+
     .pie-contenido { /* Estilos para .pie-contenido */
       padding-top: 0; /* Define el espacio interior de arriba */
       color: #c1d0dc; /* Define el color del texto */
@@ -616,6 +701,230 @@
       condición de salud, consulta con un profesional qué actividad es adecuada
       para ti.
     </p>
+  </section>
+
+  <!-- Presento ejemplos de alimentación y tablas orientativas con sus límites. -->
+  <section class="seccion seccion-nutricion" id="alimentacion" aria-labelledby="titulo-alimentacion">
+    <div class="encabezado-seccion">
+      <span class="etiqueta">También importa lo que comes</span>
+      <h2 id="titulo-alimentacion">Alimentación para acompañar tu actividad física</h2>
+      <p>
+        Un plan deportivo suele organizarse en 4 o 5 tiempos de comida con
+        carbohidratos para energía, proteína para recuperación y grasas
+        saludables. Estas ideas son referencias generales para personas adultas
+        y no sustituyen un plan personalizado.
+      </p>
+    </div>
+
+    <div class="bloques-nutricion">
+      <article class="bloque-nutricion">
+        <h3>Distribución diaria por tiempo de comida</h3>
+        <p>
+          Este ejemplo puede servir para organizar el día alrededor del
+          entrenamiento; no es necesario comer exactamente estos alimentos.
+        </p>
+        <ul class="lista-nutricion">
+          <li>
+            <strong>Desayuno (energía sostenida):</strong> 2 o 3 huevos enteros
+            (o 1 huevo y 3 claras) con espinaca o nopales; 2 tortillas de maíz
+            o 2 rebanadas de pan integral; 1/3 de aguacate y una taza de fruta,
+            como papaya, plátano o fresas.
+          </li>
+          <li>
+            <strong>Colación antes de entrenar (60 a 90 minutos antes):</strong>
+            un plátano o una manzana con una cucharada de crema de cacahuate
+            natural, o una taza de avena cocida con agua o leche y canela. Si
+            entrenas muy temprano y falta poco tiempo, puedes elegir algo fácil
+            de digerir, como un plátano o pan tostado con miel.
+          </li>
+          <li>
+            <strong>Comida fuerte (recuperación y energía):</strong> una porción
+            de 150 a 180 g de pollo, pescado, atún o carne magra; una taza de
+            arroz integral o pasta, o media taza de frijoles; y dos tazas de
+            verduras variadas con aceite de oliva o aguacate.
+          </li>
+          <li>
+            <strong>Colación después de entrenar:</strong> yogur natural sin
+            azúcar, requesón o queso panela con fruta y un puño pequeño de
+            nueces o almendras; otra opción es un licuado de leche, fruta y
+            avena.
+          </li>
+          <li>
+            <strong>Cena ligera:</strong> una proteína como atún, pollo, queso
+            panela o claras de huevo (como referencia, 120 a 150 g), acompañada
+            de verduras y 1 o 2 tostadas horneadas o tortillas de maíz.
+          </li>
+        </ul>
+      </article>
+
+      <article class="bloque-nutricion">
+        <h3>Reglas prácticas de porciones y nutrientes</h3>
+        <ul class="lista-nutricion">
+          <li>
+            <strong>Proteína:</strong> algunas pautas para personas adultas que
+            entrenan manejan de 1.4 a 2.0 g por kg de peso al día; no es una
+            meta adecuada para todas las personas. Repártela en las comidas con
+            opciones como huevo, pescado, pollo, leguminosas o lácteos.
+          </li>
+          <li>
+            <strong>Método del plato:</strong> una guía visual es servir 1/2
+            plato de verduras, 1/4 de proteína y 1/4 de carbohidratos como arroz,
+            tortilla, papa, pasta o frijoles. En días de actividad intensa,
+            algunas personas necesitan más carbohidratos.
+          </li>
+          <li>
+            <strong>Hidratación:</strong> de 2 a 3 litros de agua simple al día
+            es una referencia general, pero las necesidades cambian según la
+            persona, el clima y el ejercicio. Para sesiones de más de 60 a 75
+            minutos o con mucho sudor, consulta si necesitas reponer
+            electrolitos; no te fuerces a beber.
+          </li>
+          <li>
+            <strong>Límites seguros:</strong> evita recortar la comida de forma
+            extrema o eliminar grupos de alimentos. Si tienes diabetes,
+            hipertensión, una condición renal u otra necesidad médica, consulta
+            con un profesional antes de cambiar tu alimentación.
+          </li>
+        </ul>
+        <h3>Intercambios rápidos</h3>
+        <div class="tabla-nutricion-contenedor">
+          <table class="tabla-nutricion">
+            <caption>Ejemplos aproximados de alimentos intercambiables</caption>
+            <thead>
+              <tr>
+                <th scope="col">Grupo</th>
+                <th scope="col">Opciones equivalentes aproximadas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Proteínas</th>
+                <td>150 g de pollo, una lata de atún en agua, 3 huevos, 150 g de pescado o 120 g de queso panela.</td>
+              </tr>
+              <tr>
+                <th scope="row">Carbohidratos</th>
+                <td>2 tortillas de maíz, 1/2 taza de arroz cocido, 1/2 taza de frijoles o lentejas, una papa mediana o 2 rebanadas de pan integral.</td>
+              </tr>
+              <tr>
+                <th scope="row">Grasas saludables</th>
+                <td>1/3 de aguacate, una cucharada de aceite de oliva, 10 almendras, 7 mitades de nuez o una cucharada de crema de cacahuate.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="bloque-nutricion">
+        <h3>Requerimientos diarios estimados</h3>
+        <p>
+          La siguiente tabla reúne ejemplos aproximados para personas adultas
+          con actividad moderada. La estatura es solo una referencia: estas
+          cifras no calculan las necesidades individuales.
+        </p>
+        <div class="tabla-nutricion-contenedor">
+          <table class="tabla-nutricion">
+            <caption>Ejemplos de calorías y macronutrientes según peso corporal</caption>
+            <thead>
+              <tr>
+                <th scope="col">Peso corporal</th>
+                <th scope="col">Estatura de referencia</th>
+                <th scope="col">Calorías diarias de ejemplo</th>
+                <th scope="col">Proteína (1.6–1.8 g/kg)</th>
+                <th scope="col">Carbohidratos (3.5–4.5 g/kg)</th>
+                <th scope="col">Grasas (0.8–1.0 g/kg)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">50 kg</th>
+                <td>1.50–1.60 m</td>
+                <td>1,650–1,850 kcal</td>
+                <td>80–90 g</td>
+                <td>175–225 g</td>
+                <td>40–50 g</td>
+              </tr>
+              <tr>
+                <th scope="row">60 kg</th>
+                <td>1.58–1.68 m</td>
+                <td>1,950–2,200 kcal</td>
+                <td>96–108 g</td>
+                <td>210–270 g</td>
+                <td>48–60 g</td>
+              </tr>
+              <tr>
+                <th scope="row">70 kg</th>
+                <td>1.65–1.75 m</td>
+                <td>2,250–2,550 kcal</td>
+                <td>112–126 g</td>
+                <td>245–315 g</td>
+                <td>56–70 g</td>
+              </tr>
+              <tr>
+                <th scope="row">80 kg</th>
+                <td>1.72–1.82 m</td>
+                <td>2,550–2,900 kcal</td>
+                <td>128–144 g</td>
+                <td>280–360 g</td>
+                <td>64–80 g</td>
+              </tr>
+              <tr>
+                <th scope="row">90 kg</th>
+                <td>1.78–1.88 m</td>
+                <td>2,850–3,250 kcal</td>
+                <td>144–162 g</td>
+                <td>315–405 g</td>
+                <td>72–90 g</td>
+              </tr>
+              <tr>
+                <th scope="row">100 kg o más</th>
+                <td>1.83 m o más</td>
+                <td>3,150–3,600 kcal</td>
+                <td>160–180 g</td>
+                <td>350–450 g</td>
+                <td>80–100 g</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Cómo interpretar estos ejemplos</h3>
+        <ul class="lista-nutricion">
+          <li>
+            La estatura por sí sola no determina qué fila te corresponde; la
+            edad, composición corporal, salud y entrenamiento también importan.
+          </li>
+          <li>
+            Para ganar masa o reducir grasa, cualquier cambio de energía debe
+            ser gradual y personalizado. Evita usar una cifra mínima de
+            calorías universal o hacer restricciones sin orientación
+            profesional.
+          </li>
+          <li>
+            Los aumentos o déficits calóricos son ejemplos que deben ajustarse
+            individualmente. No tomes como regla una cifra como sumar 250–350
+            kcal para ganar masa o restar 300–400 kcal para reducir grasa.
+          </li>
+        </ul>
+        <h3>Equivalencia aproximada de nutrientes en alimentos</h3>
+        <p>
+          Los gramos de proteína, carbohidratos o grasa no equivalen al peso
+          total del alimento, crudo o cocido. Estas cifras también son
+          aproximadas:
+        </p>
+        <ul class="lista-nutricion">
+          <li>100 g de pechuga de pollo o carne magra aportan aproximadamente 22–25 g de proteína.</li>
+          <li>Un huevo entero aporta cerca de 6 g de proteína y 5 g de grasa.</li>
+          <li>Una tortilla de maíz o 1/3 de taza de arroz cocido aportan alrededor de 15 g de carbohidratos.</li>
+          <li>Una cucharada de aceite de oliva o 1/3 de aguacate aportan aproximadamente 10–14 g de grasa.</li>
+        </ul>
+        <p class="aviso-nutricion">
+          <strong>Importante:</strong> esta tabla es ilustrativa, no es una
+          prescripción ni garantiza que esas cantidades sean adecuadas para ti.
+          No está pensada para menores de edad. Si tienes una condición de
+          salud, estás embarazada o necesitas un plan para cambiar tu peso,
+          consulta con un profesional de nutrición o salud.
+        </p>
+      </article>
+    </div>
   </section>
 
   <footer class="seccion pie-contenido">

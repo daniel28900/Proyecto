@@ -89,6 +89,24 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):  # Agrupo pruebas de r
         self.assertIn(b"width: 1300%", respuesta.data)
         self.assertIn(b"height: clamp(220px, 56.25vw, 380px)", respuesta.data)
 
+    def test_saber_mas_muestra_guia_nutricional_debajo_de_las_rutinas(self):
+        respuesta = modulo_aplicacion.app.test_client().get("/saber-mas/")
+        self.addCleanup(respuesta.close)
+        contenido = respuesta.data.decode("utf-8")
+
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertLess(contenido.index('id="rutinas"'), contenido.index('id="alimentacion"'))
+        self.assertEqual(contenido.count('<table class="tabla-nutricion">'), 2)
+        for texto in (
+            "Intercambios rápidos",
+            "Requerimientos diarios estimados",
+            "50 kg",
+            "100 kg o más",
+            "No está pensada para menores de edad.",
+        ):
+            with self.subTest(texto=texto):
+                self.assertIn(texto, contenido)
+
     # Verifico que los formularios rechacen nombres, correos y teléfonos inválidos.
     def test_solicitudes_rechazan_nombres_con_numeros_gmail_incorrecto_y_telefonos_con_letras(self):
         cliente = modulo_aplicacion.app.test_client()
@@ -393,6 +411,43 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):  # Agrupo pruebas de r
         )
         self.assertNotIn(b"Torneo de prueba", cliente_admin.get("/").data)
 
+    def test_admin_publica_informacion_en_inicio_y_puede_eliminarla(self):
+        cliente_admin = self.cliente_para(self.id_administradora)
+        respuesta = cliente_admin.post(
+            "/admin/informacion",
+            data={
+                "token_formulario": "token-de-prueba",
+                "titulo_informacion": "Inscripciones de verano",
+                "descripcion_informacion": "Consulta los requisitos en recepción.",
+            },
+            follow_redirects=True,
+        )
+
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertIn(b"Inscripciones de verano", respuesta.data)
+        self.assertIn(b"Consulta los requisitos en recepci\xc3\xb3n.", cliente_admin.get("/").data)
+        self.assertEqual(
+            self.cliente_para(self.id_usuario).post(
+                "/admin/informacion",
+                data={
+                    "token_formulario": "token-de-prueba",
+                    "titulo_informacion": "Aviso no autorizado",
+                    "descripcion_informacion": "No debe publicarse.",
+                },
+            ).status_code,
+            403,
+        )
+        with closing(modulo_aplicacion.conectar_base_datos()) as conexion:
+            aviso_id = conexion.execute(
+                "SELECT id FROM avisos_informativos WHERE titulo = ?",
+                ("Inscripciones de verano",),
+            ).fetchone()["id"]
+        cliente_admin.post(
+            f"/admin/informacion/{aviso_id}/eliminar",
+            data={"token_formulario": "token-de-prueba"},
+        )
+        self.assertNotIn(b"Inscripciones de verano", cliente_admin.get("/").data)
+
     # Compruebo que las respuestas administrativas aparezcan para quien solicitó.
     def test_admin_responde_solicitud_y_solicitante_la_ve_en_su_perfil(self):
         with closing(modulo_aplicacion.conectar_base_datos()) as conexion:
@@ -449,12 +504,53 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):  # Agrupo pruebas de r
         self.assertEqual(perfil_admin.status_code, 200)
         panel_solicitudes = cliente_admin.get("/admin/solicitudes")
         self.assertEqual(panel_solicitudes.status_code, 200)
-        self.assertIn(b"<table>", panel_solicitudes.data)
+        self.assertIn(b'<table class="tabla-deporte">', panel_solicitudes.data)
+        self.assertIn(b'<table class="tabla-cita">', panel_solicitudes.data)
         self.assertIn(b"Inscripciones a deportes", panel_solicitudes.data)
         self.assertIn(b"Estado y respuesta", panel_solicitudes.data)
         self.assertIn(b"Abrir correo para enviar", panel_solicitudes.data)
+        for campo in (
+            "Nombre",
+            "Correo",
+            "Teléfono",
+            "Deporte",
+            "Edad",
+            "Comentario",
+            "Fecha solicitada",
+            "Motivo",
+            "Acción",
+        ):
+            with self.subTest(campo=campo):
+                self.assertIn(campo.encode("utf-8"), panel_solicitudes.data)
 
-    # Verifico que sin publicaciones solo se vean los seis videos fijos de YouTube.
+        # Verifico que una cuenta normal no pueda eliminar una solicitud.
+        respuesta_sin_permisos = self.cliente_para(self.id_usuario).post(
+            f"/admin/solicitudes/deporte/{solicitud_id}/eliminar",
+            data={"token_formulario": "token-de-prueba"},
+        )
+        self.assertEqual(respuesta_sin_permisos.status_code, 403)
+        # Confirmo que la administración pueda borrar solicitudes de ambos tipos.
+        cliente_admin.post(
+            f"/admin/solicitudes/deporte/{solicitud_id}/eliminar",
+            data={"token_formulario": "token-de-prueba"},
+        )
+        cliente_admin.post(
+            f"/admin/solicitudes/cita/{cita_id}/eliminar",
+            data={"token_formulario": "token-de-prueba"},
+        )
+        with closing(modulo_aplicacion.conectar_base_datos()) as conexion:
+            cantidad_inscripciones = conexion.execute(
+                "SELECT COUNT(*) FROM registros WHERE id = ?",
+                (solicitud_id,),
+            ).fetchone()[0]
+            cantidad_citas = conexion.execute(
+                "SELECT COUNT(*) FROM agendacitas WHERE id = ?",
+                (cita_id,),
+            ).fetchone()[0]
+        self.assertEqual(cantidad_inscripciones, 0)
+        self.assertEqual(cantidad_citas, 0)
+
+    # Verifico que sin publicaciones se vean los videos deportivos de YouTube.
     def test_pagina_videos_no_muestra_publicaciones_que_no_se_han_subido(self):
         respuesta = modulo_aplicacion.app.test_client().get("/videos")
 
@@ -463,7 +559,7 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):  # Agrupo pruebas de r
         self.assertIn("Todavía no hay fotos o videos publicados".encode("utf-8"), respuesta.data)
         self.assertNotIn(b"/subidas/", respuesta.data)
 
-    # Verifico que la página multimedia muestre los seis videos y medios publicados.
+    # Verifico que la página multimedia muestre deportes variados y medios publicados.
     def test_pagina_videos_muestra_fotos_y_videos_de_la_comunidad(self):
         with closing(modulo_aplicacion.conectar_base_datos()) as conexion:
             conexion.executemany(
@@ -507,14 +603,17 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):  # Agrupo pruebas de r
         self.assertEqual(respuesta.data.count(b"youtube-nocookie.com/embed/"), 6)
         for id_video in (
             b"RGwmITNn0VI",
-            b"bS8DnHFcLq4",
+            b"_wnMXlLKU38",
             b"h7fiIfzfcfU",
-            b"JAfAtZKKCCk",
-            b"PGn7U8pl1Dw",
-            b"IKVLDM2Zej8",
+            b"rKDuO9cUuaE",
+            b"w14hPxq7CRI",
+            b"t7pJp6Z0yhU",
         ):
             with self.subTest(id_video=id_video):
                 self.assertIn(id_video, respuesta.data)
+        for deporte in (b"nataci\xc3\xb3n", b"F\xc3\xbatbol", b"B\xc3\xa1squetbol"):
+            with self.subTest(deporte=deporte):
+                self.assertIn(deporte, respuesta.data)
 
     # Compruebo que visitantes puedan comentar videos y que el contenido se escape al mostrarse.
     def test_visitantes_pueden_comentar_videos_con_csrf_y_sin_comentar_fotos(self):

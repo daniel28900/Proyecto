@@ -99,19 +99,19 @@ def nombre_persona_valido(nombre, longitud_maxima):  # Compruebo que el nombre c
 
 
 def correo_gmail_valido(correo):  # Acepto direcciones de Gmail con formato válido
-    patron_gmail = (
+    patron_gmail = (  # Permito puntos entre palabras y alias con signo + antes de @gmail.com
         r"[a-z0-9]+(?:\.[a-z0-9]+)*(?:\+[a-z0-9][a-z0-9._-]*)?@gmail\.com"
     )
-    return len(correo) <= 254 and re.fullmatch(patron_gmail, correo.lower()) is not None
+    return len(correo) <= 254 and re.fullmatch(patron_gmail, correo.lower()) is not None  # Compruebo longitud y formato completo
 
 
 def telefono_valido(telefono):  # Compruebo que el teléfono tenga de 10 a 15 dígitos
-    return re.fullmatch(r"[0-9]{10,15}", telefono) is not None
+    return re.fullmatch(r"[0-9]{10,15}", telefono) is not None  # Acepto solo de 10 a 15 números, sin letras ni símbolos
 
 
 class FormularioResena(FlaskForm):  # Defino los campos y validaciones del formulario de reseñas
     class Meta(FlaskForm.Meta):  # Personalizo el nombre del campo CSRF para esta aplicación
-        csrf_field_name = "token_formulario"
+        csrf_field_name = "token_formulario"  # Mantengo el nombre de token configurado para todos los formularios
 
     nombre = StringField(  # El nombre es opcional; si se proporciona, tiene un límite de longitud
         validators=[Optional(), Length(max=80)],
@@ -125,11 +125,12 @@ class FormularioResena(FlaskForm):  # Defino los campos y validaciones del formu
     publicar = SubmitField("Publicar")  # Agrego el botón que envía la reseña
 
     def validate_nombre(self, campo):  # Aplico al nombre de la reseña las reglas del resto de la app
+        # Solo valido el nombre cuando la persona decide escribirlo.
         if campo.data and campo.data.strip() and not nombre_persona_valido(campo.data, 80):
             raise ValidationError("El nombre solo puede incluir letras, espacios, puntos, guiones y apóstrofos.")
 
 
-# Compatible con Flask-Login y las plantillas actuales
+# Represento una cuenta con los atributos que Flask-Login y las plantillas esperan.
 class Usuario(UserMixin):
     def __init__(self, identificador, nombre, correo, rol):  # Guardo los datos que identifican a la cuenta
         self.id = identificador  # Guardo el número único de la cuenta
@@ -156,11 +157,13 @@ def conectar_base_datos():  # Abro una conexión a la base de datos SQLite
 
 @administrador_sesiones.user_loader
 def cargar_usuario(id_usuario):  # Busco en SQLite la cuenta que Flask-Login necesita
+    # La sesión puede contener texto inválido; en ese caso no hay una cuenta que cargar.
     try:
         id_usuario = int(id_usuario)  # Convierto el identificador de sesión en número
     except (TypeError, ValueError):
         return None  # Una sesión con identificador inválido no corresponde a una cuenta
 
+    # Busco únicamente los datos necesarios para reconstruir la cuenta autenticada.
     with closing(conectar_base_datos()) as conexion:
         cursor = conexion.cursor()  # Preparo la consulta para buscar a la persona
         cursor.execute(
@@ -220,33 +223,33 @@ def iniciar_base_datos():  # Aquí armo las tablas y dejo lista la invitación i
                 ON invitations (expires_at, used_at); -- Así encuentro rápido los códigos vigentes
 
             CREATE TABLE IF NOT EXISTS registros (
-                id INTEGER PRIMARY KEY,
-                user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
-                nombre TEXT NOT NULL,
-                correo TEXT NOT NULL,
-                telefono TEXT NOT NULL,
-                edad INTEGER,
-                deporte TEXT NOT NULL,
-                comentario TEXT NOT NULL DEFAULT '',
-                estado TEXT NOT NULL DEFAULT 'pendiente'
-                    CHECK (estado IN ('pendiente', 'aprobada', 'denegada')),
-                respuesta TEXT NOT NULL DEFAULT '',
-                created_at TEXT NOT NULL
+                id INTEGER PRIMARY KEY, -- Identifica cada solicitud de inscripción
+                user_id INTEGER REFERENCES users(id) ON DELETE SET NULL, -- Conserva la solicitud aunque se elimine la cuenta
+                nombre TEXT NOT NULL, -- Nombre de quien desea inscribirse
+                correo TEXT NOT NULL, -- Correo para responder a la solicitud
+                telefono TEXT NOT NULL, -- Teléfono de contacto
+                edad INTEGER, -- Edad opcional de la persona
+                deporte TEXT NOT NULL, -- Deporte que eligió
+                comentario TEXT NOT NULL DEFAULT '', -- Comentario opcional del formulario
+                estado TEXT NOT NULL DEFAULT 'pendiente' -- Estado inicial de la solicitud
+                    CHECK (estado IN ('pendiente', 'aprobada', 'denegada')), -- Limita los estados posibles
+                respuesta TEXT NOT NULL DEFAULT '', -- Respuesta opcional de administración
+                created_at TEXT NOT NULL -- Fecha en que se recibió la solicitud
             );
 
             CREATE TABLE IF NOT EXISTS agendacitas (
-                id INTEGER PRIMARY KEY,
-                user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
-                nombre TEXT NOT NULL,
-                correo TEXT NOT NULL,
-                telefono TEXT NOT NULL,
-                fecha TEXT NOT NULL,
-                hora TEXT NOT NULL,
-                motivo TEXT NOT NULL,
-                estado TEXT NOT NULL DEFAULT 'pendiente'
-                    CHECK (estado IN ('pendiente', 'aprobada', 'denegada')),
-                respuesta TEXT NOT NULL DEFAULT '',
-                created_at TEXT NOT NULL
+                id INTEGER PRIMARY KEY, -- Identifica cada solicitud de cita
+                user_id INTEGER REFERENCES users(id) ON DELETE SET NULL, -- Relaciona la cita con una cuenta si existe
+                nombre TEXT NOT NULL, -- Nombre de contacto
+                correo TEXT NOT NULL, -- Correo para responder
+                telefono TEXT NOT NULL, -- Teléfono de contacto
+                fecha TEXT NOT NULL, -- Día solicitado para la cita
+                hora TEXT NOT NULL, -- Hora solicitada
+                motivo TEXT NOT NULL, -- Motivo de la cita
+                estado TEXT NOT NULL DEFAULT 'pendiente' -- Estado inicial de la cita
+                    CHECK (estado IN ('pendiente', 'aprobada', 'denegada')), -- Limita los estados posibles
+                respuesta TEXT NOT NULL DEFAULT '', -- Respuesta opcional de administración
+                created_at TEXT NOT NULL -- Fecha en que se recibió la solicitud
             );
 
             CREATE TABLE IF NOT EXISTS publicaciones (
@@ -259,29 +262,38 @@ def iniciar_base_datos():  # Aquí armo las tablas y dejo lista la invitación i
             );
 
             CREATE TABLE IF NOT EXISTS comentarios_videos (
-                id INTEGER PRIMARY KEY,
-                publicacion_id INTEGER NOT NULL REFERENCES publicaciones(id) ON DELETE CASCADE,
-                nombre TEXT NOT NULL,
-                comentario TEXT NOT NULL,
-                created_at TEXT NOT NULL
+                id INTEGER PRIMARY KEY, -- Identifica cada comentario
+                publicacion_id INTEGER NOT NULL REFERENCES publicaciones(id) ON DELETE CASCADE, -- Elimina comentarios junto con su video
+                nombre TEXT NOT NULL, -- Nombre mostrado junto al comentario
+                comentario TEXT NOT NULL, -- Texto que escribió la persona
+                created_at TEXT NOT NULL -- Fecha en que se publicó
             );
 
             CREATE TABLE IF NOT EXISTS eventos (
+                id INTEGER PRIMARY KEY, -- Identifica cada evento
+                titulo TEXT NOT NULL, -- Título que se muestra en la agenda
+                descripcion TEXT NOT NULL, -- Información del evento
+                fecha TEXT NOT NULL, -- Día en que se realizará
+                hora TEXT, -- Hora opcional del evento
+                lugar TEXT NOT NULL DEFAULT '', -- Lugar, si se especificó
+                created_by INTEGER REFERENCES users(id) ON DELETE SET NULL, -- Administrador que lo publicó
+                created_at TEXT NOT NULL -- Fecha en que se creó el registro
+            );
+
+            -- Guardo por separado los avisos generales que no tienen fecha de evento.
+            CREATE TABLE IF NOT EXISTS avisos_informativos (
                 id INTEGER PRIMARY KEY,
                 titulo TEXT NOT NULL,
                 descripcion TEXT NOT NULL,
-                fecha TEXT NOT NULL,
-                hora TEXT,
-                lugar TEXT NOT NULL DEFAULT '',
                 created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
                 created_at TEXT NOT NULL
             );
 
             CREATE TABLE IF NOT EXISTS resenas (
-                id INTEGER PRIMARY KEY,
-                nombre TEXT NOT NULL,
-                opinion TEXT NOT NULL,
-                created_at TEXT NOT NULL
+                id INTEGER PRIMARY KEY, -- Identifica cada reseña
+                nombre TEXT NOT NULL, -- Nombre mostrado o "Anónimo"
+                opinion TEXT NOT NULL, -- Opinión compartida
+                created_at TEXT NOT NULL -- Fecha en que se recibió la reseña
             );
 
             -- Acelera la búsqueda de publicaciones recientes de cada cuenta.
@@ -291,18 +303,23 @@ def iniciar_base_datos():  # Aquí armo las tablas y dejo lista la invitación i
                 ON comentarios_videos (publicacion_id, created_at, id);
             CREATE INDEX IF NOT EXISTS eventos_fecha_hora
                 ON eventos (fecha, hora);
+            CREATE INDEX IF NOT EXISTS avisos_informativos_fecha
+                ON avisos_informativos (created_at DESC, id DESC);
             """  # Aquí termina el conjunto de instrucciones SQL
         )  # Corro la creación de tablas e índice
         for tabla in ("registros", "agendacitas"):
+            # Reviso las columnas antes de actualizar bases de datos existentes.
             cursor.execute(f"PRAGMA table_info({tabla})")
             columnas_solicitud = {fila["name"] for fila in cursor.fetchall()}
             if "estado" not in columnas_solicitud:
+                # Agrego el estado inicial sin borrar las solicitudes guardadas.
                 cursor.execute(
                     f"""ALTER TABLE {tabla}
                         ADD COLUMN estado TEXT NOT NULL DEFAULT 'pendiente'
                         CHECK (estado IN ('pendiente', 'aprobada', 'denegada'))"""
                 )
             if "respuesta" not in columnas_solicitud:
+                # Agrego un espacio para la respuesta administrativa si falta.
                 cursor.execute(
                     f"ALTER TABLE {tabla} ADD COLUMN respuesta TEXT NOT NULL DEFAULT ''"
                 )
@@ -312,7 +329,7 @@ def iniciar_base_datos():  # Aquí armo las tablas y dejo lista la invitación i
             cursor.execute("ALTER TABLE users ADD COLUMN profile_image TEXT")  # Agrego la foto sin borrar cuentas existentes
         if "banner_image" not in columnas_usuario:
             cursor.execute("ALTER TABLE users ADD COLUMN banner_image TEXT")  # Agrego la portada a bases de datos antiguas
-        conexion.commit()
+        conexion.commit()  # Confirmo la creación y actualización de las tablas
         fecha = hora_actual()  # Saco la hora para revisar la invitación inicial
         cursor.execute(  # Busco una cuenta administradora ya creada
             "SELECT 1 FROM users WHERE role = 'admin' LIMIT 1"  # Con saber si existe basta
@@ -362,6 +379,7 @@ def iniciar_base_datos():  # Aquí armo las tablas y dejo lista la invitación i
 
 @app.before_request  # Corro esta función antes de cada petición web
 def cargar_usuario_sesion():  # Migra sesiones anteriores y carga la cuenta
+    # Traslado sesiones antiguas al sistema de autenticación actual una sola vez.
     id_anterior = session.pop("user_id", None)  # Busco el identificador usado por la versión anterior del inicio de sesión
     if id_anterior is not None and not current_user.is_authenticated:
         usuario = cargar_usuario(id_anterior)  # Recupero la cuenta antigua desde SQLite
@@ -374,7 +392,7 @@ def cargar_usuario_sesion():  # Migra sesiones anteriores y carga la cuenta
 
 
 def token_formulario():  # Saco o creo el token que protege los formularios
-    return generate_csrf()
+    return generate_csrf()  # Devuelvo un token para incluirlo en los formularios
 
 
 @app.errorhandler(413)
@@ -466,10 +484,10 @@ def exigir_admin():  # Verifico que la cuenta actual tenga permisos de administr
 @app.route("/principal")  # Conecto esta ruta con la página principal
 @app.route("/")  # También permite abrir la página en la raíz
 def principal():  # Pongo la página de inicio
-    # Cargo solo los eventos vigentes para que la portada muestre la agenda actual.
-    ahora = datetime.now()
-    with closing(conectar_base_datos()) as conexion:
-        cursor = conexion.cursor()
+    # Cargo los eventos vigentes y los avisos generales para la portada.
+    ahora = datetime.now()  # Uso la hora actual para ocultar eventos que ya pasaron
+    with closing(conectar_base_datos()) as conexion:  # Cierro SQLite al terminar de consultar
+        cursor = conexion.cursor()  # Preparo las consultas de la portada
         cursor.execute(
             """SELECT id, titulo, descripcion, fecha, hora, lugar
                FROM eventos
@@ -481,8 +499,15 @@ def principal():  # Pongo la página de inicio
                 ahora.strftime("%H:%M"),
             ),
         )
-        eventos = cursor.fetchall()
+        eventos = cursor.fetchall()  # Guardo la agenda vigente ordenada por fecha
+        cursor.execute(
+            """SELECT id, titulo, descripcion, created_at
+               FROM avisos_informativos
+               ORDER BY created_at DESC, id DESC"""
+        )
+        avisos_informativos = cursor.fetchall()  # Guardo los avisos más recientes
 
+    # Preparo las fechas para mostrarlas en formato día/mes/año.
     eventos = [
         {
             **dict(evento),
@@ -490,7 +515,11 @@ def principal():  # Pongo la página de inicio
         }
         for evento in eventos
     ]
-    return render_template("principal.html", eventos=eventos)  # Muestro la plantilla principal
+    return render_template(
+        "principal.html",
+        eventos=eventos,
+        avisos_informativos=avisos_informativos,
+    )  # Muestro la plantilla principal
 
 
 @app.route("/admin/eventos", methods=["GET", "POST"])  # Permite consultar la agenda y publicar eventos
@@ -567,11 +596,52 @@ def administrar_eventos():  # Permito a la administradora crear eventos y consul
             (datetime.now().date().isoformat(),),
         )
         eventos = cursor.fetchall()
+        cursor.execute(
+            """SELECT id, titulo, descripcion, created_at
+               FROM avisos_informativos
+               ORDER BY created_at DESC, id DESC"""
+        )
+        avisos_informativos = cursor.fetchall()
     return render_template(
         "admin_eventos.html",
         eventos=eventos,
+        avisos_informativos=avisos_informativos,
         fecha_minima=datetime.now().date().isoformat(),
     )
+
+
+@app.route("/admin/informacion", methods=["POST"])
+def publicar_informacion():
+    # Solo permito a la administración publicar textos dentro de los límites establecidos.
+    respuesta = exigir_admin()
+    if respuesta is not None:
+        return respuesta
+
+    titulo = request.form.get("titulo_informacion", "").strip()  # Leo y limpio el título enviado
+    descripcion = request.form.get("descripcion_informacion", "").strip()  # Leo y limpio la información enviada
+    if not titulo or len(titulo) > 120:
+        flash("Escribe un título de hasta 120 caracteres para la información.", "error")
+        return redirect(url_for("administrar_eventos"))
+    if not descripcion or len(descripcion) > 2000:
+        flash("Escribe una descripción de hasta 2000 caracteres.", "error")
+        return redirect(url_for("administrar_eventos"))
+
+    with closing(conectar_base_datos()) as conexion:
+        cursor = conexion.cursor()
+        cursor.execute(
+            """INSERT INTO avisos_informativos
+               (titulo, descripcion, created_by, created_at)
+               VALUES (?, ?, ?, ?)""",
+            (
+                titulo,
+                descripcion,
+                g.usuario["id"],
+                hora_actual().isoformat(timespec="seconds"),
+            ),
+        )
+        conexion.commit()
+    flash("La información quedó publicada en la página principal.", "exito")
+    return redirect(url_for("administrar_eventos"))
 
 
 @app.route("/admin/eventos/<int:evento_id>/eliminar", methods=["POST"])  # Recibe la solicitud para borrar un evento
@@ -590,6 +660,25 @@ def eliminar_evento(evento_id):  # Elimino un evento seleccionado desde la admin
         flash("El evento se eliminó de la página principal.", "exito")
     else:
         flash("No se encontró ese evento.", "error")
+    return redirect(url_for("administrar_eventos"))
+
+
+@app.route("/admin/informacion/<int:aviso_id>/eliminar", methods=["POST"])
+def eliminar_aviso_informativo(aviso_id):
+    # Compruebo permisos antes de borrar el aviso de la página principal.
+    respuesta = exigir_admin()
+    if respuesta is not None:
+        return respuesta
+    with closing(conectar_base_datos()) as conexion:
+        cursor = conexion.cursor()
+        cursor.execute("DELETE FROM avisos_informativos WHERE id = ?", (aviso_id,))
+        eliminado = cursor.rowcount > 0
+        conexion.commit()
+
+    if eliminado:
+        flash("La información se eliminó de la página principal.", "exito")
+    else:
+        flash("No se encontró esa información.", "error")
     return redirect(url_for("administrar_eventos"))
 
 
@@ -733,10 +822,11 @@ def redirigir_ingles():  # Llevo a la página bilingüe con la ruta principal
 
 @app.route("/resenas", methods=["GET", "POST"])  # Muestra y recibe opiniones
 def resenas():  # Recibo reseñas y muestro las opiniones publicadas
-    formulario = FormularioResena()
+    formulario = FormularioResena()  # Preparo los campos y la protección CSRF
     if formulario.validate_on_submit():
-        nombre = (formulario.nombre.data or "").strip() or "Anónimo"
-        opinion = formulario.opinion.data.strip()
+        nombre = (formulario.nombre.data or "").strip() or "Anónimo"  # Uso un nombre genérico si dejaron el campo vacío
+        opinion = formulario.opinion.data.strip()  # Quito espacios sobrantes de la opinión
+        # Consulto las opiniones existentes para mostrarlas de la más reciente a la más antigua.
         with closing(conectar_base_datos()) as conexion:
             conexion.execute(
                 "INSERT INTO resenas (nombre, opinion, created_at) VALUES (?, ?, ?)",
@@ -1140,31 +1230,31 @@ def videos():  # Reúno las fotos y videos guardados en la base de datos
             for comentario in cursor.fetchall():
                 comentarios_por_video[comentario["publicacion_id"]].append(comentario)
 
-    # Mantengo una selección fija de videos de YouTube relacionados con Tepalcates.
+    # Incluyo videos de varios deportes practicados en Tepalcates.
     videos_del_deportivo = (
         {
             "id": "RGwmITNn0VI",
             "titulo": "Cachibol en el Deportivo Tepalcates",
         },
         {
-            "id": "bS8DnHFcLq4",
-            "titulo": "Cachibol durante la Semana del Deporte en Tepalcates",
+            "id": "_wnMXlLKU38",
+            "titulo": "Torneo de natación en el Deportivo Tepalcates",
         },
         {
             "id": "h7fiIfzfcfU",
             "titulo": "Cachibol con amigos en el Deportivo Tepalcates",
         },
         {
-            "id": "JAfAtZKKCCk",
-            "titulo": "Cachibol en Tepalcates, Chimalhuacán",
+            "id": "rKDuO9cUuaE",
+            "titulo": "Fútbol: semifinal en Deportivo El Tepalcate",
         },
         {
-            "id": "PGn7U8pl1Dw",
-            "titulo": "Cachibol por la mañana en Tepalcates",
+            "id": "w14hPxq7CRI",
+            "titulo": "Básquetbol: final CIBAOM en Deportivo Tepalcates",
         },
         {
-            "id": "IKVLDM2Zej8",
-            "titulo": "Cachibol en el Deportivo Tepalcates",
+            "id": "t7pJp6Z0yhU",
+            "titulo": "Deportivo Tepalcates: talleres, instalaciones y entrenamientos",
         },
     )
 
@@ -1181,9 +1271,10 @@ def videos():  # Reúno las fotos y videos guardados en la base de datos
     methods=["POST"],
 )
 def comentar_video(publicacion_id):
-    nombre = request.form.get("nombre", "").strip()
-    comentario = request.form.get("comentario", "").strip()
+    nombre = request.form.get("nombre", "").strip()  # Leo el nombre y quito espacios exteriores
+    comentario = request.form.get("comentario", "").strip()  # Leo el texto del comentario
 
+    # Rechazo nombres vacíos o demasiado largos antes de guardar el comentario.
     if not nombre or len(nombre) > 80 or not nombre_persona_valido(nombre, 80):
         flash(
             "Escribe un nombre válido de hasta 80 caracteres, usando letras y espacios.",
@@ -1197,6 +1288,7 @@ def comentar_video(publicacion_id):
         flash("El comentario no puede tener más de 1000 caracteres.", "error")
         return redirect(url_for("videos", _anchor=f"publicacion-{publicacion_id}"))
 
+    # Compruebo que la publicación exista y sea un video antes de asociarle el comentario.
     with closing(conectar_base_datos()) as conexion:
         cursor = conexion.cursor()
         cursor.execute(
@@ -1324,8 +1416,8 @@ def actualizar_solicitud(tipo, solicitud_id):  # Actualizo el estado y la respue
     if tabla_solicitud is None:
         abort(404)
 
-    nuevo_estado = request.form.get("estado", "").strip()
-    respuesta_admin = request.form.get("respuesta", "").strip()
+    nuevo_estado = request.form.get("estado", "").strip()  # Leo el estado elegido en el panel
+    respuesta_admin = request.form.get("respuesta", "").strip()  # Leo el texto de respuesta administrativa
     if nuevo_estado not in {"pendiente", "aprobada", "denegada"}:
         abort(400, description="Selecciona un estado válido.")
     if len(respuesta_admin) > 1000:
@@ -1343,6 +1435,37 @@ def actualizar_solicitud(tipo, solicitud_id):  # Actualizo el estado y la respue
 
     if actualizado:
         flash("Se guardaron el estado y la respuesta.", "exito")
+    else:
+        flash("No se encontró esa solicitud.", "error")
+    return redirect(url_for("administrar_solicitudes"))
+
+
+@app.route(
+    "/admin/solicitudes/<tipo>/<int:solicitud_id>/eliminar",
+    methods=["POST"],
+)
+def eliminar_solicitud(tipo, solicitud_id):
+    # Compruebo permisos antes de elegir una tabla permitida para borrar.
+    respuesta = exigir_admin()
+    if respuesta is not None:
+        return respuesta
+
+    tablas_solicitudes = {"deporte": "registros", "cita": "agendacitas"}
+    tabla_solicitud = tablas_solicitudes.get(tipo)
+    if tabla_solicitud is None:
+        abort(404)
+
+    with closing(conectar_base_datos()) as conexion:
+        cursor = conexion.cursor()
+        cursor.execute(
+            f"DELETE FROM {tabla_solicitud} WHERE id = ?",
+            (solicitud_id,),
+        )
+        eliminada = cursor.rowcount > 0
+        conexion.commit()
+
+    if eliminada:
+        flash("La solicitud se eliminó correctamente.", "exito")
     else:
         flash("No se encontró esa solicitud.", "error")
     return redirect(url_for("administrar_solicitudes"))

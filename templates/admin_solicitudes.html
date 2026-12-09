@@ -42,10 +42,17 @@
 
     table {
       width: 100%;
-      min-width: 1180px;
       table-layout: fixed;
       border-collapse: collapse;
       text-align: left;
+    }
+
+    .tabla-deporte {
+      min-width: 1600px;
+    }
+
+    .tabla-cita {
+      min-width: 1600px;
     }
 
     th, td {
@@ -54,10 +61,25 @@
       vertical-align: top;
     }
 
-    th:nth-child(1) { width: 20%; }
-    th:nth-child(2) { width: 21%; }
-    th:nth-child(3) { width: 14%; }
-    th:nth-child(4) { width: 45%; }
+    .tabla-deporte th:nth-child(1) { width: 150px; }
+    .tabla-deporte th:nth-child(2) { width: 220px; }
+    .tabla-deporte th:nth-child(3) { width: 130px; }
+    .tabla-deporte th:nth-child(4) { width: 140px; }
+    .tabla-deporte th:nth-child(5) { width: 75px; }
+    .tabla-deporte th:nth-child(6) { width: 210px; }
+    .tabla-deporte th:nth-child(7) { width: 150px; }
+    .tabla-deporte th:nth-child(8) { width: 390px; }
+    .tabla-deporte th:nth-child(9) { width: 120px; }
+
+    .tabla-cita th:nth-child(1) { width: 150px; }
+    .tabla-cita th:nth-child(2) { width: 220px; }
+    .tabla-cita th:nth-child(3) { width: 130px; }
+    .tabla-cita th:nth-child(4) { width: 130px; }
+    .tabla-cita th:nth-child(5) { width: 90px; }
+    .tabla-cita th:nth-child(6) { width: 220px; }
+    .tabla-cita th:nth-child(7) { width: 150px; }
+    .tabla-cita th:nth-child(8) { width: 390px; }
+    .tabla-cita th:nth-child(9) { width: 120px; }
 
     th {
       color: #34acd1;
@@ -76,13 +98,6 @@
     td.detalle {
       white-space: pre-wrap;
       overflow-wrap: anywhere;
-    }
-
-    td.detalle strong {
-      display: inline-block;
-      max-width: 100%;
-      white-space: nowrap;
-      overflow-wrap: normal;
     }
 
     td.detalle p {
@@ -141,6 +156,15 @@
       border: 1px solid #34acd1;
     }
 
+    .boton-eliminar {
+      width: 100%;
+      background: #8b3540;
+    }
+
+    .boton-eliminar:hover {
+      background: #a23d4b;
+    }
+
     .aviso {
       padding: 12px 15px;
       border-radius: 8px;
@@ -187,32 +211,34 @@
       {% endfor %}
     {% endwith %}
 
+    <!-- Cada dato de la inscripción tiene su columna y su acción para eliminarla. -->
     <section class="panel" aria-labelledby="titulo-solicitudes-deporte">
       <h2 id="titulo-solicitudes-deporte">Inscripciones a deportes</h2>
       {% if solicitudes_deporte %}
         <div class="tabla-contenedor">
-          <table>
+          <table class="tabla-deporte">
             <thead>
               <tr>
-                <th scope="col">Persona</th>
-                <th scope="col">Inscripción</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Correo</th>
+                <th scope="col">Teléfono</th>
+                <th scope="col">Deporte</th>
+                <th scope="col">Edad</th>
+                <th scope="col">Comentario</th>
                 <th scope="col">Recibida</th>
                 <th scope="col">Estado y respuesta</th>
+                <th scope="col">Acción</th>
               </tr>
             </thead>
             <tbody>
               {% for solicitud in solicitudes_deporte %}
                 <tr>
-                  <td class="contacto">
-                    <strong>{{ solicitud["nombre"] }}</strong><br>
-                    <a href="mailto:{{ solicitud['correo'] }}">{{ solicitud["correo"] }}</a><br>
-                    {{ solicitud["telefono"] }}
-                  </td>
-                  <td class="detalle">
-                    <strong>{{ solicitud["deporte"] }}</strong>
-                    {% if solicitud["edad"] %}<br>Edad: {{ solicitud["edad"] }}{% endif %}
-                    {% if solicitud["comentario"] %}<p>{{ solicitud["comentario"] }}</p>{% endif %}
-                  </td>
+                  <td>{{ solicitud["nombre"] }}</td>
+                  <td class="contacto"><a href="mailto:{{ solicitud['correo'] }}">{{ solicitud["correo"] }}</a></td>
+                  <td>{{ solicitud["telefono"] }}</td>
+                  <td>{{ solicitud["deporte"] }}</td>
+                  <td>{{ solicitud["edad"] or "No indicada" }}</td>
+                  <td class="detalle">{{ solicitud["comentario"] or "Sin comentario" }}</td>
                   <td><time datetime="{{ solicitud['created_at'] }}">{{ solicitud["created_at"][:16].replace("T", " ") }}</time></td>
                   <td>
                     <span class="estado-actual">Estado: {{ solicitud["estado"]|capitalize }}</span>
@@ -235,6 +261,12 @@
                     <p class="nota-correo">Guarda primero los cambios; el correo incluirá el estado y el comentario guardados.</p>
                     <a class="enlace-correo" href="mailto:{{ solicitud['correo']|urlencode }}?subject={{ 'Respuesta a tu inscripción deportiva'|urlencode }}&amp;body={{ ('Estado: ' ~ (solicitud['estado']|capitalize) ~ '\n\n' ~ solicitud['respuesta'])|urlencode }}">Abrir correo para enviar</a>
                   </td>
+                  <td>
+                    <form method="post" action="{{ url_for('eliminar_solicitud', tipo='deporte', solicitud_id=solicitud['id']) }}" onsubmit="return confirm('¿Eliminar esta solicitud de inscripción?');">
+                      <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
+                      <button class="boton-eliminar" type="submit">Eliminar</button>
+                    </form>
+                  </td>
                 </tr>
               {% endfor %}
             </tbody>
@@ -245,31 +277,34 @@
       {% endif %}
     </section>
 
+    <!-- Separo también los datos de las citas para facilitar su revisión. -->
     <section class="panel" aria-labelledby="titulo-solicitudes-cita">
       <h2 id="titulo-solicitudes-cita">Solicitudes de cita</h2>
       {% if solicitudes_cita %}
         <div class="tabla-contenedor">
-          <table>
+          <table class="tabla-cita">
             <thead>
               <tr>
-                <th scope="col">Persona</th>
-                <th scope="col">Cita solicitada</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Correo</th>
+                <th scope="col">Teléfono</th>
+                <th scope="col">Fecha solicitada</th>
+                <th scope="col">Hora</th>
+                <th scope="col">Motivo</th>
                 <th scope="col">Recibida</th>
                 <th scope="col">Estado y respuesta</th>
+                <th scope="col">Acción</th>
               </tr>
             </thead>
             <tbody>
               {% for solicitud in solicitudes_cita %}
                 <tr>
-                  <td class="contacto">
-                    <strong>{{ solicitud["nombre"] }}</strong><br>
-                    <a href="mailto:{{ solicitud['correo'] }}">{{ solicitud["correo"] }}</a><br>
-                    {{ solicitud["telefono"] }}
-                  </td>
-                  <td class="detalle">
-                    <strong>{{ solicitud["fecha"] }} · {{ solicitud["hora"] }}</strong>
-                    <p>{{ solicitud["motivo"] }}</p>
-                  </td>
+                  <td>{{ solicitud["nombre"] }}</td>
+                  <td class="contacto"><a href="mailto:{{ solicitud['correo'] }}">{{ solicitud["correo"] }}</a></td>
+                  <td>{{ solicitud["telefono"] }}</td>
+                  <td>{{ solicitud["fecha"] }}</td>
+                  <td>{{ solicitud["hora"] }}</td>
+                  <td class="detalle">{{ solicitud["motivo"] }}</td>
                   <td><time datetime="{{ solicitud['created_at'] }}">{{ solicitud["created_at"][:16].replace("T", " ") }}</time></td>
                   <td>
                     <span class="estado-actual">Estado: {{ solicitud["estado"]|capitalize }}</span>
@@ -291,6 +326,12 @@
                     </form>
                     <p class="nota-correo">Guarda primero los cambios; el correo incluirá el estado y el comentario guardados.</p>
                     <a class="enlace-correo" href="mailto:{{ solicitud['correo']|urlencode }}?subject={{ 'Respuesta a tu solicitud de cita'|urlencode }}&amp;body={{ ('Estado: ' ~ (solicitud['estado']|capitalize) ~ '\n\n' ~ solicitud['respuesta'])|urlencode }}">Abrir correo para enviar</a>
+                  </td>
+                  <td>
+                    <form method="post" action="{{ url_for('eliminar_solicitud', tipo='cita', solicitud_id=solicitud['id']) }}" onsubmit="return confirm('¿Eliminar esta solicitud de cita?');">
+                      <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
+                      <button class="boton-eliminar" type="submit">Eliminar</button>
+                    </form>
                   </td>
                 </tr>
               {% endfor %}
