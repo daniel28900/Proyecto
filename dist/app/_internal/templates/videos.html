@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videos | Deportivo Tepalcates</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+  <style>
+    body {
+      margin: 0;
+      background: #0d1722;
+      color: #f2f7fa;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    main {
+      width: min(1100px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 48px 0 70px;
+    }
+
+    h1, h2 {
+      color: #34acd1;
+    }
+
+    h1 {
+      margin-bottom: 8px;
+    }
+
+    .introduccion {
+      margin: 0 0 34px;
+      color: #c1d0dc;
+    }
+
+    .mensajes {
+      margin: 0 0 24px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #1d3244;
+    }
+
+    .mensajes p {
+      margin: 0;
+    }
+
+    .mensajes .error {
+      color: #ffb4b4;
+    }
+
+    .mensajes .exito {
+      color: #a7e8c1;
+    }
+
+    .rejilla-videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 20px;
+    }
+
+    .tarjeta-media {
+      overflow: hidden;
+      border: 1px solid rgba(44, 130, 161, 0.18);
+      border-radius: 14px;
+      background: #152637;
+    }
+
+    .tarjeta-media img,
+    .tarjeta-media video,
+    .tarjeta-media iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      background: #091521;
+      object-fit: contain;
+    }
+
+    .detalle-media {
+      padding: 14px 16px 18px;
+    }
+
+    .detalle-media h3,
+    .detalle-media p {
+      margin: 0;
+    }
+
+    .detalle-media p {
+      margin-top: 7px;
+      color: #c1d0dc;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .comentarios {
+      padding: 0 16px 18px;
+    }
+
+    .comentarios h4 {
+      margin: 0 0 12px;
+      color: #34acd1;
+    }
+
+    .lista-comentarios {
+      display: grid;
+      gap: 10px;
+      margin: 0 0 16px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .comentario {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #0d1d2b;
+      overflow-wrap: anywhere;
+    }
+
+    .comentario p {
+      margin: 5px 0 0;
+      color: #c1d0dc;
+      white-space: pre-wrap;
+    }
+
+    .comentario time {
+      color: #9eb4c3;
+      font-size: 12px;
+    }
+
+    .form-comentario {
+      display: grid;
+      gap: 10px;
+    }
+
+    .form-comentario label {
+      display: grid;
+      gap: 5px;
+      color: #c1d0dc;
+      font-size: 14px;
+    }
+
+    .form-comentario input,
+    .form-comentario textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #416176;
+      border-radius: 7px;
+      background: #0d1722;
+      color: #f2f7fa;
+      font: inherit;
+    }
+
+    .form-comentario textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .form-comentario button {
+      justify-self: start;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 7px;
+      background: #267894;
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .form-eliminar-publicacion {
+      margin-top: 14px;
+    }
+
+    .form-eliminar-publicacion button {
+      padding: 9px 13px;
+      border: 0;
+      border-radius: 7px;
+      background: #a3313b;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .sin-publicaciones {
+      grid-column: 1 / -1;
+      padding: 30px;
+      border: 1px dashed rgba(44, 130, 161, 0.25);
+      border-radius: 12px;
+      color: #c1d0dc;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding-top: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  {% include "_site_navigation.html" %}
+  <main>
+    <h1>Publicaciones de Tepalcates</h1>
+    <p class="introduccion">Videos de YouTube del deportivo y fotos o videos publicados por la comunidad.</p>
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% if mensajes %}
+        <div class="mensajes" role="status">
+          {% for categoria, mensaje in mensajes %}
+            <p class="{{ categoria }}">{{ mensaje }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <section aria-labelledby="videos-deportivos">
+      <h2 id="videos-deportivos">Videos de YouTube del Deportivo Tepalcates</h2>
+      <div class="rejilla-videos">
+        {% for video_del_deportivo in videos_del_deportivo %}
+          <article class="tarjeta-media">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/{{ video_del_deportivo['id'] }}"
+              title="{{ video_del_deportivo['titulo'] }}"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+            <div class="detalle-media">
+              <h3>{{ video_del_deportivo["titulo"] }}</h3>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section aria-labelledby="videos-comunidad">
+      <h2 id="videos-comunidad">Videos y fotos publicados</h2>
+      <div class="rejilla-videos">
+        {% for publicacion in publicaciones_comunidad %}
+          <article class="tarjeta-media" id="publicacion-{{ publicacion['id'] }}">
+            {% if publicacion["media_type"] == "imagen" %}
+              <img src="{{ url_for('archivo_subido', nombre_archivo=publicacion['media_filename']) }}" alt="Foto publicada por {{ publicacion['name'] }}" loading="lazy">
+            {% elif publicacion["media_type"] == "video" %}
+              <video controls preload="metadata" playsinline>
+                <source src="{{ url_for('archivo_subido', nombre_archivo=publicacion['media_filename']) }}">
+                Tu navegador no puede reproducir este video.
+              </video>
+            {% endif %}
+            <div class="detalle-media">
+              <h3>{{ publicacion["name"] }}</h3>
+              {% if publicacion["descripcion"] %}
+                <p>{{ publicacion["descripcion"] }}</p>
+              {% endif %}
+              {% if usuario_actual and (usuario_actual["role"] == "admin" or usuario_actual["id"] == publicacion["user_id"]) %}
+                <form class="form-eliminar-publicacion" method="post" action="{{ url_for('eliminar_publicacion', publicacion_id=publicacion['id']) }}" onsubmit="return confirm('¿Eliminar esta publicación? Esta acción no se puede deshacer.');">
+                  <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
+                  <input type="hidden" name="origen" value="videos">
+                  <button type="submit">Eliminar publicación</button>
+                </form>
+              {% endif %}
+            </div>
+            {% if publicacion["media_type"] == "video" %}
+              <section class="comentarios" aria-labelledby="comentarios-{{ publicacion['id'] }}">
+                <h4 id="comentarios-{{ publicacion['id'] }}">Comentarios</h4>
+                <ul class="lista-comentarios">
+                  {% for comentario in comentarios_por_video[publicacion["id"]] %}
+                    <li class="comentario">
+                      <strong>{{ comentario["nombre"] }}</strong>
+                      <time datetime="{{ comentario['created_at'] }}">{{ comentario["created_at"] }}</time>
+                      <p>{{ comentario["comentario"] }}</p>
+                    </li>
+                  {% else %}
+                    <li class="comentario">Aún no hay comentarios. ¡Sé la primera persona en comentar!</li>
+                  {% endfor %}
+                </ul>
+                <form class="form-comentario" method="post" action="{{ url_for('comentar_video', publicacion_id=publicacion['id']) }}">
+                  <input type="hidden" name="token_formulario" value="{{ token_formulario() }}">
+                  <label>
+                    Tu nombre
+                    <input type="text" name="nombre" maxlength="80" autocomplete="name" required>
+                  </label>
+                  <label>
+                    Comentario
+                    <textarea name="comentario" maxlength="1000" required></textarea>
+                  </label>
+                  <button type="submit">Publicar comentario</button>
+                </form>
+              </section>
+            {% endif %}
+          </article>
+        {% else %}
+          <p class="sin-publicaciones">Todavía no hay fotos o videos publicados por la comunidad.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
