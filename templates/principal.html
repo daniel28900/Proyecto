@@ -885,6 +885,85 @@
       line-height: 1.7; /* Define la separacion entre renglones */
     } /* Cierra el bloque CSS */
 
+    .espacios-deportivos {
+      background: linear-gradient(180deg, var(--color-fondo-panel), var(--color-fondo-oscuro));
+    }
+
+    .galeria-espacios {
+      display: grid;
+      gap: 14px;
+    }
+
+    .fila-espacios {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 14px;
+      transition: grid-template-columns 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tarjeta-espacio {
+      position: relative;
+      min-width: 0;
+      aspect-ratio: 1.2 / 1;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid rgba(44, 130, 161, 0.3);
+      border-radius: 12px;
+      background: var(--color-fondo-tarjeta);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .tarjeta-espacio img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (hover: hover) and (pointer: fine) and (min-width: 761px) {
+      .fila-espacios:has(.tarjeta-espacio:nth-child(1):hover) {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+      }
+
+      .fila-espacios:has(.tarjeta-espacio:nth-child(2):hover) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr) minmax(0, 1fr);
+      }
+
+      .fila-espacios:has(.tarjeta-espacio:nth-child(3):hover) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
+      }
+
+      .fila-espacios:has(.tarjeta-espacio:nth-child(4):hover) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 3fr);
+      }
+
+      .tarjeta-espacio:hover {
+        z-index: 1;
+        border-color: var(--color-azul-claro);
+        box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    .tarjeta-espacio figcaption {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 34px 16px 15px;
+      background: linear-gradient(transparent, rgba(5, 14, 22, 0.9));
+      color: var(--color-texto-claro);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fila-espacios,
+      .tarjeta-espacio {
+        transition: none;
+      }
+    }
+
     .eventos { /* Estilos para .eventos */
       background: var(--color-fondo-panel); /* Define el fondo del elemento */
       color: var(--color-texto-claro); /* Define el color del texto */
@@ -1009,6 +1088,15 @@
         grid-template-columns: 1fr; /* Define las columnas de la cuadricula */
       } /* Cierra el bloque CSS */
 
+      .galeria-espacios {
+        gap: 10px;
+      }
+
+      .fila-espacios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
       .rejilla-inscripcion,
       .rejilla-ubicacion {
         grid-template-columns: 1fr;
@@ -1047,6 +1135,11 @@
       .portada { /* Estilos para .portada */
         padding-top: 43px; /* Define el espacio interior de arriba */
       } /* Cierra el bloque CSS */
+
+      .tarjeta-espacio figcaption {
+        padding: 28px 10px 11px;
+        font-size: 13px;
+      }
 
       h1 { /* Estilos para h1 */
         letter-spacing: -2px; /* Define el espacio entre letras */
@@ -1358,6 +1451,78 @@
       <a class="boton boton-contorno" href="#contacto">Sé parte</a>
     </div>
   </div>
+
+  <section class="espacios-deportivos" id="instalaciones">
+    <div class="seccion">
+      <div class="encabezado-seccion">
+        <p class="etiqueta">Explora el deportivo</p>
+        <h2>Espacios para cada jugada</h2>
+        <p>Un recorrido visual por las canchas, gimnasios y otras instalaciones del Deportivo Tepalcates.</p>
+      </div>
+      <div class="galeria-espacios">
+        <div class="fila-espacios">
+          <figure class="tarjeta-espacio">
+            <img src="{{ url_for('static', filename='cancha_principal.jpg') }}" alt="Cancha principal de fútbol y pista de atletismo" loading="lazy" decoding="async">
+            <figcaption>Cancha principal</figcaption>
+          </figure>
+          <figure class="tarjeta-espacio">
+            <img src="{{ url_for('static', filename='alberca.jpg') }}" alt="Alberca techada del Deportivo Tepalcates" loading="lazy" decoding="async">
+            <figcaption>Alberca</figcaption>
+          </figure>
+          <figure class="tarjeta-espacio">
+            <img src="{{ url_for('static', filename='pista_atletismo.jpg') }}" alt="Pista de atletismo alrededor de la cancha" loading="lazy" decoding="async">
+            <figcaption>Pista de atletismo</figcaption>
+          </figure>
+          <figure class="tarjeta-espacio">
+            <img src="{{ url_for('static', filename='futbol_segunda.jpg') }}" alt="Segunda cancha de fútbol" loading="lazy" decoding="async">
+            <figcaption>Cancha de fútbol</figcaption>
+          </figure>
+        </div>
+        <div class="fila-espacios">
+          <figure class="tarjeta-espacio">
+            <img src="{{ url_for('static', filename='canchas_basket.jpg') }}" alt="Canchas de básquetbol al aire libre" loading="lazy" decoding="async">
+            <figcaption>Básquetbol al aire libre</figcaption>
+          </figure>
+          <figure class="tarjeta-espacio">
+            <img src="{{ url_for('static', filename='basket_gimnasio.jpg') }}" alt="Cancha de básquetbol techada" loading="lazy" decoding="async">
+            <figcaption>Básquetbol techado</figcaption>
+          </figure>
+          <figure class="tarjeta-espacio">
+            <img src="{{ url_for('static', filename='gimnasio_polivalente.jpg') }}" alt="Fachada del gimnasio polivalente" loading="lazy" decoding="async">
+            <figcaption>Gimnasio polivalente</figcaption>
+          </figure>
+          <figure class="tarjeta-espacio">
+            <img src="{{ url_for('static', filename='gimnasio_polivalente_interior.jpg') }}" alt="Interior del gimnasio polivalente" loading="lazy" decoding="async">
+            <figcaption>Gimnasia</figcaption>
+          </figure>
+        </div>
+        <div class="fila-espacios">
+          <figure class="tarjeta-espacio">
+            <img src="{{ url_for('static', filename='gimnasio_duela.jpg') }}" alt="Gimnasio con cancha de duela" loading="lazy" decoding="async">
+            <figcaption>Cancha de duela</figcaption>
+          </figure>
+          <figure class="tarjeta-espacio">
+            <img src="{{ url_for('static', filename='fronton.jpg') }}" alt="Frontón del Deportivo Tepalcates" loading="lazy" decoding="async">
+            <figcaption>Frontón</figcaption>
+          </figure>
+          <figure class="tarjeta-espacio">
+            <img src="{{ url_for('static', filename='skate.jpg') }}" alt="Zona de skate del deportivo" loading="lazy" decoding="async">
+            <figcaption>Skatepark</figcaption>
+          </figure>
+          <figure class="tarjeta-espacio">
+            <img src="{{ url_for('static', filename='canchas_libres.jpg') }}" alt="Espacio abierto para actividades deportivas" loading="lazy" decoding="async">
+            <figcaption>Espacios al aire libre</figcaption>
+          </figure>
+        </div>
+        <div class="fila-espacios">
+          <figure class="tarjeta-espacio">
+            <img src="{{ url_for('static', filename='oficina.jpg') }}" alt="Oficinas del IMCUFIDECh en el deportivo" loading="lazy" decoding="async">
+            <figcaption>Oficinas e informes</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Avisos de próximos eventos ------------------------------------------------------------------------------------------------------------------------------>
   <div class="eventos" id="eventos">

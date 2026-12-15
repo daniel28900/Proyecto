@@ -88,6 +88,63 @@ class PruebasFuncionesAdministrativas(unittest.TestCase):  # Agrupo pruebas de r
                 self.assertIn(texto.encode("utf-8"), respuesta.data)
         self.assertIn(b"width: 1300%", respuesta.data)
         self.assertIn(b"height: clamp(220px, 56.25vw, 380px)", respuesta.data)
+        contenido = respuesta.data.decode("utf-8")
+        self.assertLess(contenido.index('id="comunidad"'), contenido.index('id="instalaciones"'))
+        self.assertLess(contenido.index('id="instalaciones"'), contenido.index('id="eventos"'))
+        self.assertIn(".fila-espacios:has(.tarjeta-espacio:nth-child(1):hover)", contenido)
+        self.assertIn("transition: grid-template-columns 0.5s cubic-bezier(0.22, 1, 0.36, 1)", contenido)
+        self.assertEqual(contenido.count('<div class="fila-espacios">'), 4)
+        for imagen in (
+            "alberca.jpg",
+            "basket_gimnasio.jpg",
+            "cancha_principal.jpg",
+            "canchas_basket.jpg",
+            "canchas_libres.jpg",
+            "oficina.jpg",
+            "pista_atletismo.jpg",
+            "futbol_segunda.jpg",
+            "fronton.jpg",
+            "skate.jpg",
+            "gimnasio_polivalente.jpg",
+            "gimnasio_polivalente_interior.jpg",
+            "gimnasio_duela.jpg",
+        ):
+            with self.subTest(imagen=imagen):
+                self.assertIn(f"/static/{imagen}".encode("utf-8"), respuesta.data)
+
+    def test_saber_mas_muestra_informacion_preventiva_antes_de_los_consejos(self):
+        respuesta = modulo_aplicacion.app.test_client().get("/saber-mas/")
+        self.addCleanup(respuesta.close)
+        contenido = respuesta.data.decode("utf-8")
+
+        self.assertEqual(respuesta.status_code, 200)
+        posiciones = (
+            contenido.index('id="drogas"'),
+            contenido.index('id="informacion-prevencion"'),
+            contenido.index('id="prevencion"'),
+        )
+        self.assertEqual(posiciones, tuple(sorted(posiciones)))
+        self.assertEqual(contenido.count('<article class="tarjeta-dato">'), 6)
+        for texto in (
+            "El consumo puede afectar más de un área de tu vida",
+            "memoria, la",
+            "Cambios que merecen atención",
+            "¿Sabías que…?",
+            "No registró 60 minutos de actividad física moderada o intensa",
+            "25–30",
+            "3 de 10",
+            "La cifra corresponde a Estados Unidos",
+            "60 min+",
+            "8–10 h",
+            "el entorno social también influye",
+            "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+            "https://www.nimh.nih.gov/health/publications/espanol/el-cerebro-de-los-adolescentes-7-cosas",
+            "https://www.cdc.gov/physical-activity-basics/guidelines/children.html",
+            "https://www.cdc.gov/sleep/about/index.html",
+            "El deporte puede ser parte del cuidado, pero no es un tratamiento.",
+        ):
+            with self.subTest(texto=texto):
+                self.assertIn(texto, contenido)
 
     def test_saber_mas_muestra_guia_nutricional_debajo_de_las_rutinas(self):
         respuesta = modulo_aplicacion.app.test_client().get("/saber-mas/")

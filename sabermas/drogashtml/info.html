@@ -184,6 +184,170 @@
       color: #34acd1; /* Define el color del texto */
     } /* Cierra el bloque CSS */
 
+    .seccion-informacion {
+      background: linear-gradient(135deg, rgba(44, 130, 161, 0.1), transparent 62%);
+    }
+
+    .panel-informacion {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: clamp(28px, 5vw, 64px);
+      align-items: start;
+      padding: clamp(24px, 4vw, 42px);
+      border: 1px solid rgba(44, 130, 161, 0.22);
+      border-radius: 24px;
+      background: linear-gradient(145deg, #152637, #102638);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    .intro-informacion h2 {
+      margin-bottom: 16px;
+      color: #34acd1;
+      font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+
+    .intro-informacion > p,
+    .recordatorio-informacion {
+      color: #c1d0dc;
+    }
+
+    .recordatorio-informacion {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(44, 130, 161, 0.12);
+    }
+
+    .recordatorio-informacion strong {
+      color: #34acd1;
+    }
+
+    .lista-impactos {
+      padding: 0;
+      list-style: none;
+    }
+
+    .lista-impactos li {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .lista-impactos li:first-child {
+      padding-top: 0;
+    }
+
+    .lista-impactos li:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .numero-impacto {
+      color: #34acd1;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .lista-impactos strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #f2f7fa;
+      font-size: 18px;
+    }
+
+    .lista-impactos p {
+      color: #c1d0dc;
+    }
+
+    .nota-deporte {
+      margin-top: 20px;
+      padding: 20px 24px;
+      border-left: 4px solid #34acd1;
+      border-radius: 0 16px 16px 0;
+      background: rgba(44, 130, 161, 0.09);
+      color: #c1d0dc;
+    }
+
+    .nota-deporte strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #34acd1;
+    }
+
+    .datos-curiosos {
+      margin-top: clamp(30px, 5vw, 48px);
+    }
+
+    .encabezado-datos {
+      margin-bottom: 18px;
+    }
+
+    .encabezado-datos h3 {
+      color: #f2f7fa;
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.2;
+    }
+
+    .rejilla-datos {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .tarjeta-dato {
+      display: flex;
+      flex-direction: column;
+      min-height: 250px;
+      padding: 22px;
+      border: 1px solid rgba(44, 130, 161, 0.22);
+      border-radius: 18px;
+      background: linear-gradient(145deg, #1d3244, #152637);
+    }
+
+    .valor-dato {
+      color: #34acd1;
+      font-size: clamp(34px, 4vw, 48px);
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .tarjeta-dato h4 {
+      margin: 14px 0 8px;
+      color: #f2f7fa;
+      font-size: 18px;
+    }
+
+    .tarjeta-dato p {
+      color: #c1d0dc;
+      font-size: 15px;
+    }
+
+    .fuente-dato {
+      display: inline-block;
+      margin-top: 16px;
+      color: #67d4f2;
+      font-size: 13px;
+      font-weight: 700;
+      text-underline-offset: 3px;
+    }
+
+    .dato-extra {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(44, 130, 161, 0.12);
+      color: #c1d0dc;
+    }
+
+    .dato-extra strong {
+      color: #34acd1;
+    }
+
     .seccion-rutinas { /* Estilos para .seccion-rutinas */
       width: 100%; /* Define el ancho del elemento */
       background: linear-gradient(180deg, rgba(21, 38, 55, 0.82), rgba(13, 23, 34, 0.2)); /* Define el fondo del elemento */
@@ -373,6 +537,18 @@
         grid-template-columns: 1fr; /* Define las columnas de la cuadricula */
       } /* Cierra el bloque CSS */
 
+      .panel-informacion {
+        grid-template-columns: 1fr;
+      }
+
+      .rejilla-datos {
+        grid-template-columns: 1fr;
+      }
+
+      .tarjeta-dato {
+        min-height: 0;
+      }
+
       .foto-drogas img { /* Estilos para .foto-drogas img */
         min-height: 0; /* Define la altura minima del elemento */
         max-height: 380px; /* Limita la altura maxima del elemento */
@@ -479,6 +655,153 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="seccion seccion-informacion" id="informacion-prevencion" aria-labelledby="titulo-informacion-prevencion">
+    <div class="panel-informacion">
+      <div class="intro-informacion">
+        <span class="etiqueta">Información para decidir</span>
+        <h2 id="titulo-informacion-prevencion">El consumo puede afectar más de un área de tu vida</h2>
+        <p>
+          Los efectos dependen de la sustancia, la cantidad, la frecuencia y la
+          persona. En la adolescencia, cuando el cerebro sigue desarrollándose,
+          algunas sustancias pueden afectar especialmente la memoria, la
+          concentración y la toma de decisiones.
+        </p>
+        <div class="recordatorio-informacion">
+          <strong>Tenlo presente:</strong> notar cambios no confirma por sí solo
+          que alguien consuma, pero sí puede ser una razón para acercarse y
+          conversar sin juzgar.
+        </div>
+      </div>
+
+      <ol class="lista-impactos">
+        <li>
+          <span class="numero-impacto">01</span>
+          <div>
+            <strong>Bienestar físico y emocional</strong>
+            <p>
+              Algunas sustancias pueden alterar el sueño, el ánimo, la
+              coordinación y la salud; el tipo de efecto cambia según lo que se
+              consuma y cómo.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="numero-impacto">02</span>
+          <div>
+            <strong>Estudio, decisiones y relaciones</strong>
+            <p>
+              Las dificultades para concentrarse o controlar impulsos pueden
+              afectar las actividades diarias, la convivencia y los proyectos
+              personales.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="numero-impacto">03</span>
+          <div>
+            <strong>Cambios que merecen atención</strong>
+            <p>
+              Aislarse, dejar actividades que antes se disfrutaban o notar
+              cambios persistentes en el sueño, el ánimo o la escuela son
+              motivos para preguntar cómo está la persona y ofrecer apoyo.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="datos-curiosos" aria-labelledby="titulo-datos-curiosos">
+      <div class="encabezado-datos">
+        <span class="etiqueta">Datos para recordar</span>
+        <h3 id="titulo-datos-curiosos">¿Sabías que…?</h3>
+      </div>
+      <div class="rejilla-datos">
+        <article class="tarjeta-dato">
+          <span class="valor-dato">86%</span>
+          <h4>de adolescentes de 11 a 17 años</h4>
+          <p>
+            No registró 60 minutos de actividad física moderada o intensa en
+            cada uno de los siete días de la semana. Es un dato mundial, no
+            exclusivo de México.
+          </p>
+          <a class="fuente-dato" href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener noreferrer">
+            Fuente: Organización Mundial de la Salud
+          </a>
+        </article>
+        <article class="tarjeta-dato">
+          <span class="valor-dato">25–30</span>
+          <h4>años: el cerebro sigue madurando</h4>
+          <p>
+            La corteza prefrontal, relacionada con planificar y tomar
+            decisiones, es una de las últimas áreas en madurar.
+          </p>
+          <a class="fuente-dato" href="https://www.nimh.nih.gov/health/publications/espanol/el-cerebro-de-los-adolescentes-7-cosas" target="_blank" rel="noopener noreferrer">
+            Fuente: Instituto Nacional de Salud Mental
+          </a>
+        </article>
+        <article class="tarjeta-dato">
+          <span class="valor-dato">3 de 10</span>
+          <h4>personas que consumen cannabis</h4>
+          <p>
+            Es la estimación del CDC para quienes presentan un trastorno por
+            consumo de cannabis. La cifra corresponde a Estados Unidos; el
+            riesgo aumenta al empezar durante la adolescencia o consumir con
+            frecuencia.
+          </p>
+          <a class="fuente-dato" href="https://www.cdc.gov/cannabis/health-effects/cannabis-and-teens.html" target="_blank" rel="noopener noreferrer">
+            Fuente: Centros para el Control y la Prevención de Enfermedades
+          </a>
+        </article>
+        <article class="tarjeta-dato">
+          <span class="valor-dato">60 min+</span>
+          <h4>de actividad física al día</h4>
+          <p>
+            Es la recomendación para niñas, niños y adolescentes de 6 a 17 años.
+            Caminar, jugar y practicar un deporte también cuentan.
+          </p>
+          <a class="fuente-dato" href="https://www.cdc.gov/physical-activity-basics/guidelines/children.html" target="_blank" rel="noopener noreferrer">
+            Fuente: Centros para el Control y la Prevención de Enfermedades
+          </a>
+        </article>
+        <article class="tarjeta-dato">
+          <span class="valor-dato">8–10 h</span>
+          <h4>de sueño para jóvenes de 13 a 17 años</h4>
+          <p>
+            Esa es la cantidad diaria recomendada por el CDC. Dormir lo
+            suficiente ayuda a cuidar la atención y la memoria.
+          </p>
+          <a class="fuente-dato" href="https://www.cdc.gov/sleep/about/index.html" target="_blank" rel="noopener noreferrer">
+            Fuente: Centros para el Control y la Prevención de Enfermedades
+          </a>
+        </article>
+        <article class="tarjeta-dato">
+          <span class="valor-dato">PARES</span>
+          <h4>el entorno social también influye</h4>
+          <p>
+            Durante la adolescencia las amistades pueden pesar más en algunas
+            decisiones. Esa influencia también puede ser positiva: sumarse a un
+            equipo o club es una forma de conectar con otras personas.
+          </p>
+          <a class="fuente-dato" href="https://www.nimh.nih.gov/health/publications/espanol/el-cerebro-de-los-adolescentes-7-cosas" target="_blank" rel="noopener noreferrer">
+            Fuente: Instituto Nacional de Salud Mental
+          </a>
+        </article>
+      </div>
+      <p class="dato-extra">
+        <strong>Otro dato:</strong> el Instituto Nacional de Salud Mental señala
+        que hacer ejercicio y participar en actividades creativas puede
+        fortalecer los circuitos cerebrales durante la adolescencia.
+      </p>
+    </div>
+
+    <aside class="nota-deporte">
+      <strong>El deporte puede ser parte del cuidado, pero no es un tratamiento.</strong>
+      Mantenerse activo y convivir en un espacio seguro ayuda a construir hábitos
+      y redes de apoyo. Si existe consumo o cuesta dejarlo, hablar con una persona
+      adulta de confianza y buscar orientación profesional también es importante.
+    </aside>
   </section>
 
   <!-- Información para prevenir riesgos y tomar decisiones -->
